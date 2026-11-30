@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { Tab } from "@mui/material";
+import { Tab, useMediaQuery } from "@mui/material";
 import { TabContext } from "@mui/lab";
 import { TabList } from "@mui/lab";
 import { TabPanel } from "@mui/lab";
@@ -39,6 +39,7 @@ import {
 } from "../index";
 import Button from "../../../../../../components/Button";
 import ManageExpenseDA from "./ManageExpenseDA";
+import Select from "react-select";
 
 
 const manageExpenseValidationSchema = Yup.object({
@@ -46,7 +47,7 @@ const manageExpenseValidationSchema = Yup.object({
   city: Yup.string().required("City is required"),
   category: Yup.string().required("Category is required"),
   expenseDetails: Yup.object().when('category', {
-    is: (category) => ['Food', 'Travel', 'Lodging', 'Gifts', 'Stationary', 'Other'].includes(category),
+    is: (category) => ['Food', 'Customer Food', 'Travel', 'Lodging', 'Gifts', 'Stationary', 'Other'].includes(category),
     then: (schema) => schema.shape({
       receipts: Yup.array()
         .min(1, "At least one receipt is required")
@@ -60,6 +61,7 @@ const Expense = () => {
   const [value, setValue] = useState("1");
   const [selectedCity, setSelectedCity] = useState("");
   const empId = sessionStorage.getItem("empId");
+  const isSmallScreen = useMediaQuery("(max-width: 900px)");
 
   const {
     loading,
@@ -175,7 +177,7 @@ const Expense = () => {
         } else if (category === "Lodging") {
           const isSuccess = await createExpenseLodging(formData);
           if (isSuccess) handleSuccess();
-        } else if (category === "Food") {
+        } else if (category === "Food" || category === "Customer Food") {
           const isSuccess = await createExpenseFood(formData);
           if (isSuccess) handleSuccess();
         } else if (category === "Gifts") {
@@ -288,27 +290,6 @@ const Expense = () => {
     setValue(newValue);
   };
 
-  const handleCityChange = (e) => {
-    const selectedValue = e.target.value;
-    setSelectedCity(selectedValue);
-
-    manageExpenseFormik.setFieldValue("city", selectedValue);
-    manageExpenseFormik.setFieldTouched("city", true);
-
-    if (selectedValue) {
-      manageExpenseFormik.setFieldValue("category", "");
-    } else {
-      manageExpenseFormik.setFieldValue("category", "");
-      resetCategory();
-    }
-  };
-
-  const handleExpenseChange = (e) => {
-    const value = e.target.value;
-    manageExpenseFormik.setFieldValue("category", value);
-    manageExpenseFormik.setFieldTouched("category", true);
-  };
-
   const handleChildDataChange = (data) => {
     manageExpenseFormik.setFieldValue("expenseDetails", data);
   };
@@ -341,24 +322,31 @@ const Expense = () => {
               borderColor: "divider",
               borderRadius: 4,
               backgroundColor: "white",
-              height: 60,
-              marginBottom: 2,
+              overflowX: "auto",
+              "&::-webkit-scrollbar": {
+                height: 4,
+              },
+              "&::-webkit-scrollbar-thumb": {
+                backgroundColor: "#ccc",
+                borderRadius: 2,
+              },
             }}
           >
             <TabList
               onChange={handleChange}
-              centered
+              variant={isSmallScreen ? "scrollable" : "standard"}
+              scrollButtons={isSmallScreen ? "auto" : false}
+              centered={!isSmallScreen}
               sx={{
                 width: "100%",
-                height: 60,
                 display: "flex",
-                justifyContent: "space-around",
+                justifyContent: "flex-start",
                 alignItems: "center",
-                paddingLeft: 8,
-                paddingRight: 8,
+                gap: { xs: 1, sm: 2 },
+                padding: { xs: 1, sm: 2 },
                 "& .MuiTabs-indicator": {
-                  height: "6px",
-                  borderRadius: "6px 6px 0 0",
+                  height: { xs: "3px", sm: "4px" },
+                  borderRadius: "3px 3px 0 0",
                   background:
                     "linear-gradient(90deg, #6a11cb 0%, #2575fc 100%)",
                   transition: "all 0.3s",
@@ -372,37 +360,46 @@ const Expense = () => {
               <Tab
                 icon={<CalendarMonthIcon />}
                 iconPosition="start"
-                label="Calender"
+                label="Calendar"
                 value="1"
-                sx={{ flex: 1, minWidth: 0 }}
+                sx={{
+                  minWidth: { xs: 95, sm: 110, md: 120 },
+                  py: { xs: 1, sm: 1.5 },
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                }}
               />
               <Tab
                 icon={<ReceiptLongIcon />}
                 iconPosition="start"
                 label="Manage Expense"
                 value="2"
-                sx={{ flex: 1, minWidth: 0 }}
+                sx={{
+                  minWidth: { xs: 140, sm: 150, md: 160 },
+                  py: { xs: 1, sm: 1.5 },
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                }}
               />
-              {/* <Tab
-                icon={<PaymentsIcon />}
-                iconPosition="start"
-                label="Advance Expense"
-                value="3"
-                sx={{ flex: 1, minWidth: 0 }}
-              /> */}
               <Tab
                 icon={<VisibilityIcon />}
                 iconPosition="start"
                 label="View Status"
                 value="4"
-                sx={{ flex: 1, minWidth: 0 }}
+                sx={{
+                  minWidth: { xs: 110, sm: 120, md: 130 },
+                  py: { xs: 1, sm: 1.5 },
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                }}
               />
               <Tab
                 icon={<HistoryIcon />}
                 iconPosition="start"
                 label="Expense History"
                 value="5"
-                sx={{ flex: 1, minWidth: 0 }}
+                sx={{
+                  minWidth: { xs: 130, sm: 140, md: 150 },
+                  py: { xs: 1, sm: 1.5 },
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                }}
               />
             </TabList>
           </Box>
@@ -519,41 +516,74 @@ const Expense = () => {
                     <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
                       <FaCity className="text-indigo-500" /> City
                     </label>
-                    <select
-                      className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 col-span-2 bg-gray-50 focus:bg-white focus:border-[#318bb1] focus:ring-2 focus:ring-[#b3d8ee] transition-all duration-200 shadow-sm hover:border-[#709EB1] outline-none"
-                      value={manageExpenseFormik.values.city}
-                      onChange={handleCityChange}
-                    >
-                      <option value="" disabled>
-                        Select City
-                      </option>
-                      {cityHQ.map((c, index) => (
-                        <option key={index} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="col-span-2">
+                      <Select
+                        options={cityHQ.map((c) => ({ label: c, value: c }))}
+                        value={
+                          manageExpenseFormik.values.city
+                            ? { label: manageExpenseFormik.values.city, value: manageExpenseFormik.values.city }
+                            : null
+                        }
+                        onChange={(option) => {
+                          manageExpenseFormik.setFieldValue("city", option?.value || "");
+                          setSelectedCity(option?.value || "");
+                          manageExpenseFormik.setFieldValue("category", "");
+                        }}
+                        placeholder="Select City"
+                        isClearable
+                        menuPortalTarget={document.body}
+                        menuPosition="fixed"
+                        menuShouldScrollIntoView={false}
+                        styles={{
+                          container: (base) => ({ ...base, minWidth: 150 }),
+                          control: (base) => ({
+                            ...base,
+                            minHeight: 40,
+                            borderRadius: "0.75rem",
+                            borderColor: "#d1d5db",
+                            "&:hover": { borderColor: "#709EB1" },
+                          }),
+                          menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                        }}
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-3 items-center">
                     <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
                       <MdCategory className="text-yellow-500" /> Expense Category
                     </label>
-                    <select
-                      className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 col-span-2 bg-gray-50 focus:bg-white focus:border-[#318bb1] focus:ring-2 focus:ring-[#b3d8ee] transition-all duration-200 shadow-sm hover:border-[#709EB1] outline-none"
-                      value={manageExpenseFormik.values.category}
-                      onChange={handleExpenseChange}
-                      disabled={!selectedCity}
-                    >
-                      <option value="" disabled>
-                        Select Category
-                      </option>
-                      {category.map((c, index) => (
-                        <option key={index} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="col-span-2">
+                      <Select
+                        options={category.map((c) => ({ label: c, value: c }))}
+                        value={
+                          manageExpenseFormik.values.category
+                            ? { label: manageExpenseFormik.values.category, value: manageExpenseFormik.values.category }
+                            : null
+                        }
+                        onChange={(option) => {
+                          manageExpenseFormik.setFieldValue("category", option?.value || "");
+                        }}
+                        placeholder="Select Category"
+                        isClearable
+                        isDisabled={!selectedCity}
+                        menuPortalTarget={document.body}
+                        menuPosition="fixed"
+                        menuShouldScrollIntoView={false}
+                        styles={{
+                          container: (base) => ({ ...base, minWidth: 150 }),
+                          control: (base) => ({
+                            ...base,
+                            minHeight: 40,
+                            borderRadius: "0.75rem",
+                            borderColor: "#d1d5db",
+                            "&:hover": { borderColor: "#709EB1" },
+                            ...(!selectedCity ? { backgroundColor: "#f3f4f6", cursor: "not-allowed" } : {}),
+                          }),
+                          menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -566,7 +596,7 @@ const Expense = () => {
                       travelLimit={travelLimit}
                     />
                   )}
-                  {manageExpenseFormik.values.category === "Food" && (
+                  {(manageExpenseFormik.values.category === "Food" || manageExpenseFormik.values.category === "Customer Food") && (
                     <ManageExpenseFood
                       handleDataChange={handleChildDataChange}
                       formik={manageExpenseFormik}
