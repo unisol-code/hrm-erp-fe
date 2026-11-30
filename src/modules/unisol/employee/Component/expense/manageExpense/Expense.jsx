@@ -47,7 +47,7 @@ const manageExpenseValidationSchema = Yup.object({
   city: Yup.string().required("City is required"),
   category: Yup.string().required("Category is required"),
   expenseDetails: Yup.object().when('category', {
-    is: (category) => ['Food', 'Customer Food', 'Travel', 'Lodging', 'Gifts', 'Stationary', 'Other'].includes(category),
+    is: (category) => ['Food',  'Travel', 'Lodging', 'Gifts', 'Stationary', 'Other'].includes(category),
     then: (schema) => schema.shape({
       receipts: Yup.array()
         .min(1, "At least one receipt is required")
@@ -177,7 +177,7 @@ const Expense = () => {
         } else if (category === "Lodging") {
           const isSuccess = await createExpenseLodging(formData);
           if (isSuccess) handleSuccess();
-        } else if (category === "Food" || category === "Customer Food") {
+        } else if (category === "Food" ) {
           const isSuccess = await createExpenseFood(formData);
           if (isSuccess) handleSuccess();
         } else if (category === "Gifts") {
@@ -596,7 +596,7 @@ const Expense = () => {
                       travelLimit={travelLimit}
                     />
                   )}
-                  {(manageExpenseFormik.values.category === "Food" || manageExpenseFormik.values.category === "Customer Food") && (
+                  {(manageExpenseFormik.values.category === "Food") && (
                     <ManageExpenseFood
                       handleDataChange={handleChildDataChange}
                       formik={manageExpenseFormik}
