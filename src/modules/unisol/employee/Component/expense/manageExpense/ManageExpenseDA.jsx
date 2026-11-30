@@ -347,11 +347,11 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
         <div className="flex flex-col gap-6">
 
             {/* Description */}
-            <div className="grid grid-cols-[190px_minmax(0,1fr)] items-start gap-4">
-                <label className="text-lg font-semibold text-[#3b4a5a] pt-2">
+            <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
+                <label className="text-lg font-semibold text-[#3b4a5a] pt-2 md:w-[190px] md:flex-shrink-0 md:pt-0">
                     Description Of Expense
                 </label>
-                <div className="relative">
+                <div className="relative w-full md:ml-0">
                     <textarea
                         placeholder="Enter description"
                         rows={3}
@@ -371,8 +371,8 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
             </div>
 
             {/* Bill Number */}
-            <div className="grid grid-cols-[190px_minmax(0,1fr)] items-center gap-4">
-                <label className="text-lg font-semibold text-[#3b4a5a]">
+            <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                <label className="text-lg font-semibold text-[#3b4a5a] md:w-[190px] md:flex-shrink-0">
                     Bill Number
                 </label>
                 <input
@@ -383,18 +383,18 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                     onChange={handleInputChange}
                     className="w-full h-[48px] px-4 rounded-xl border-2 border-gray-300
                     bg-white text-gray-800 focus:border-[#318bb1]
-                    focus:ring-4 focus:ring-[#b3d8ee] outline-none shadow-sm"
+                    focus:ring-4 focus:ring-[#b3d8ee] outline-none shadow-sm md:ml-0"
                 />
             </div>
 
             {/* Attach Receipt */}
-            <div className="grid grid-cols-[190px_minmax(0,1fr)] items-start gap-4">
-                <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2 pt-2">
+            <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
+                <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2 pt-2 md:w-[190px] md:flex-shrink-0 md:pt-0">
                     <FaPaperclip className="text-gray-500" />
                     Attach Receipt
                 </label>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3 w-full md:ml-0">
                     <Button
                         component="label"
                         sx={{
@@ -408,7 +408,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                                 backgroundColor: "#b3d8ee"
                             }
                         }}
-                        className="!w-[110px] !h-[48px] !px-2"
+                        className="!w-full md:!w-[110px] !h-[48px] !px-2"
                     >
                         Upload
                         <VisuallyHiddenInput
@@ -425,13 +425,13 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                             <img
                                 src={receipt.preview}
                                 alt="Receipt Preview"
-                                className="w-12 h-12 rounded-lg border border-gray-300 object-cover shadow"
+                                className="w-20 h-20 rounded-xl border-2 border-gray-200 object-cover shadow-md transition-all duration-200 group-hover:border-primary group-hover:shadow-lg"
                             />
                             <button
                                 type="button"
-                                className="absolute -top-2 -right-2 bg-red-500 text-white
-                                w-5 h-5 rounded-full text-xs shadow hover:bg-red-700"
+                                className="absolute -top-2 -right-2 bg-red-600 text-white w-6 h-6 rounded-full text-sm font-bold shadow-lg hover:bg-red-700 hover:scale-110 transition-all duration-200 flex items-center justify-center opacity-0 group-hover:opacity-100 z-10"
                                 onClick={() => handleDeleteImage(index)}
+                                title="Remove receipt"
                             >
                                 ×
                             </button>
@@ -441,19 +441,19 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
 
                 {formik.touched.expenseDetails?.receipts &&
                     formik.errors.expenseDetails?.receipts && (
-                        <p className="col-start-2 text-sm text-red-600">
+                        <p className="md:col-start-2 text-sm text-red-600 md:ml-[190px]">
                             {formik.errors.expenseDetails.receipts}
                         </p>
                     )}
             </div>
 
             {/* Apply HR */}
-            <div className="grid grid-cols-[190px_minmax(0,1fr)] items-center gap-4">
-                <label className="text-lg font-semibold text-[#3b4a5a]">
+            <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                <label className="text-lg font-semibold text-[#3b4a5a] md:w-[190px] md:flex-shrink-0">
                     Apply HR <span className="text-red-500">*</span>
                 </label>
 
-                <div className="relative">
+                <div className="relative w-full md:ml-0">
                     <select
                         name="applyTo"
                         value={dailyAllowanceData.applyTo}
@@ -497,41 +497,26 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
         {/* RIGHT COLUMN */}
         <div className="flex flex-col gap-6">
 
-            {/* Limit Exceeded Alert */}
-            <div className="relative overflow-hidden bg-gradient-to-r
-                from-red-50 via-orange-50 to-red-50 border-2 border-red-300
-                rounded-xl shadow-md">
-
-                <div className="absolute top-0 left-0 w-2 h-full
-                    bg-gradient-to-b from-red-500 to-orange-500" />
-
-                <div className="flex items-center gap-3 p-5">
-                    <div className="flex-shrink-0 w-11 h-11 rounded-full
-                        bg-red-100 flex items-center justify-center">
-                        <FaExclamationTriangle className="text-red-600 text-xl" />
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                        <h3 className="text-red-800 font-bold text-lg">
-                            Limit Exceeded - Receipt Required
-                        </h3>
-                        <p className="text-red-700 text-sm mt-1 leading-5">
-                            You have exceeded the daily allowance limit.
-                            Please attach at least one receipt to proceed.
-                        </p>
-                    </div>
-                </div>
-            </div>
+           <div className="flex items-start gap-3 p-4 bg-amber-50 border-amber-500 rounded-r-md">
+  <FaExclamationTriangle className="text-amber-600 text-lg mt-0.5 flex-shrink-0" />
+  <div className="flex-1 min-w-0">
+    <h3 className="text-amber-900 font-semibold text-sm">
+      Limit Exceeded – Receipt Required
+    </h3>
+    <p className="text-amber-800 text-sm mt-1 leading-5">
+      You have exceeded the daily allowance limit. Please attach at least one receipt to proceed.
+    </p>
+  </div>
+</div>
 
             {/* Limit Exceed Explanation */}
-            <div className="grid grid-cols-[190px_minmax(0,1fr)] items-start gap-4">
-                <label className="text-lg font-semibold text-[#3b4a5a]
-                    flex items-start gap-2 pt-2">
+            <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-6">
+                <label className="text-lg font-semibold text-[#3b4a5a] flex items-start gap-2 pt-2 md:w-[190px] md:flex-shrink-0 md:pt-0">
                     <FaExclamationTriangle className="text-red-500 mt-1 flex-shrink-0" />
                     Limit Exceed Explanation
                 </label>
 
-                <div className="relative">
+                <div className="relative w-full md:ml-0">
                     <textarea
                         placeholder="Provide an explanation for exceeding the limit..."
                         rows={4}

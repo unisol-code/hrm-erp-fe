@@ -20,6 +20,7 @@ import {
   FaPaperclip,
   FaExclamationTriangle,
 } from "react-icons/fa";
+import Select from "react-select";
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -97,10 +98,6 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
       ...prev,
       receipts: prev.receipts.filter((_, i) => i !== index),
     }));
-  };
-
-  const handlePaymentTypeChange = (e) => {
-    setPaymentType(e.target.value);
   };
 
   const handleAmountChange = (e) => {
@@ -190,22 +187,36 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaCarSide className="text-orange-500" /> Mode of Transportation
           </label>
-          <select
-            className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 bg-gray-50 focus:bg-white focus:border-[#318bb1] focus:ring-2 focus:ring-[#b3d8ee] transition-all duration-200 shadow-sm hover:border-[#709EB1] outline-none col-span-2"
-            name="modeOfTransport"
-            value={travelData.modeOfTransport}
-            onChange={handleInputChange}
-            placeholder="Select mode of transportation"
-          >
-            <option value="" disabled>
-              Select here
-            </option>
-            {modeOfTransport?.map((trans, index) => (
-              <option key={index} value={trans}>
-                {trans}
-              </option>
-            ))}
-          </select>
+          <div className="col-span-2">
+            <Select
+              options={modeOfTransport?.map((trans) => ({ label: trans, value: trans }))}
+              value={
+                travelData.modeOfTransport
+                  ? { label: travelData.modeOfTransport, value: travelData.modeOfTransport }
+                  : null
+              }
+              onChange={(option) =>
+                setTravelData((prev) => ({
+                  ...prev,
+                  modeOfTransport: option?.value || "",
+                }))
+              }
+              placeholder="Select mode of transportation"
+              isClearable
+              menuPortalTarget={document.body}
+              styles={{
+                container: (base) => ({ ...base, minWidth: 150 }),
+                control: (base) => ({
+                  ...base,
+                  minHeight: 40,
+                  borderRadius: "0.75rem",
+                  borderColor: "#d1d5db",
+                  "&:hover": { borderColor: "#709EB1" },
+                }),
+                menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+              }}
+            />
+          </div>
         </div>
         {travelData?.modeOfTransport === "Other" && (
           <div className="grid grid-cols-3 items-center gap-4">
@@ -227,15 +238,34 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             <FaRupeeSign className="text-yellow-600" /> Amount
           </label>
           <div className="col-span-2 flex items-center border border-gray-300 h-[40px] rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-[#318bb1] focus-within:ring-2 focus-within:ring-[#b3d8ee] transition-all duration-200 shadow-sm hover:border-[#709EB1]">
-            <select
-              className="bg-gray-100 text-gray-700 h-full w-[90px] border-r border-gray-300 px-2 focus:outline-none rounded-l-xl"
-              name="paymentType"
-              value={paymentType}
-              onChange={handlePaymentTypeChange}
-            >
-              <option value="online">Online</option>
-              <option value="cash">Cash</option>
-            </select>
+            <div className="w-[90px] border-r border-gray-300 rounded-l-xl overflow-visible">
+              <Select
+                options={[
+                  { label: "Online", value: "online" },
+                  { label: "Cash", value: "cash" },
+                ]}
+                value={{ label: paymentType === "online" ? "Online" : "Cash", value: paymentType }}
+                onChange={(option) => setPaymentType(option?.value || "online")}
+                placeholder="Type"
+                isClearable={false}
+                menuPortalTarget={document.body}
+                styles={{
+                  container: (base) => ({ ...base, minWidth: 0, width: 90 }),
+                  control: (base) => ({
+                    ...base,
+                    minHeight: 38,
+                    height: 38,
+                    borderRadius: "0.75rem 0 0 0.75rem",
+                    borderColor: "transparent",
+                    backgroundColor: "#f3f4f6",
+                    boxShadow: "none",
+                    "&:hover": { borderColor: "transparent", backgroundColor: "#f3f4f6" },
+                  }),
+                  singleValue: (base) => ({ ...base, fontSize: "0.875rem", color: "#374151" }),
+                  menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                }}
+              />
+            </div>
             <input
               type="number"
               placeholder="0.00"
@@ -345,27 +375,44 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             )}
           </div>
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+<div className="grid grid-cols-3 items-center gap-4">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <IoIosPaper className="text-indigo-500" /> Apply to HR
           </label>
-          <select
-            name="applyTo"
-            value={travelData.applyTo}
-            onChange={handleInputChange}
-            onBlur={formik.handleBlur}
-            className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 col-span-2 bg-gray-50 focus:bg-white focus:border-[#318bb1] focus:ring-2 focus:ring-[#b3d8ee] transition-all duration-200 shadow-sm hover:border-[#709EB1] outline-none"
-          >
-            <option value="" disabled>
-              Select HR Name
-            </option>
-            {userForApply?.map((hr) => (  // Changed from hrManagers to userForApply based on your console.log
-              <option key={hr._id} value={hr._id}>
-                {hr.fullName}
-              </option>
-            ))}
-          </select>
-          {renderError("applyTo")}
+          <div className="col-span-2">
+            <Select
+              options={userForApply?.map((hr) => ({ label: hr.fullName, value: hr._id }))}
+              value={
+                travelData.applyTo
+                  ? {
+                      label: userForApply?.find((hr) => hr._id === travelData.applyTo)?.fullName || "",
+                      value: travelData.applyTo,
+                    }
+                  : null
+              }
+              onChange={(option) =>
+                setTravelData((prev) => ({
+                  ...prev,
+                  applyTo: option?.value || "",
+                }))
+              }
+              placeholder="Select HR Name"
+              isClearable
+              menuPortalTarget={document.body}
+              styles={{
+                container: (base) => ({ ...base, minWidth: 150 }),
+                control: (base) => ({
+                  ...base,
+                  minHeight: 40,
+                  borderRadius: "0.75rem",
+                  borderColor: "#d1d5db",
+                  "&:hover": { borderColor: "#709EB1" },
+                }),
+                menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+              }}
+            />
+            {renderError("applyTo")}
+          </div>
         </div>
       </div>
     </div>

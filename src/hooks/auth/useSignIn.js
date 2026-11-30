@@ -149,9 +149,9 @@ export const useSignIn = () => {
         return true;
       }
     } catch (error) {
-      toast.error("Invalid Credentials");
-      // eslint-disable-next-line no-console
       console.error("Error fetching Sign in:", error);
+
+    toast.error("Invalid Credentials");
       setLoading(false);
       return false;
     }
