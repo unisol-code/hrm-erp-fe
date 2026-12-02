@@ -25,6 +25,7 @@ import Confetti from "react-confetti";
 import { useWindowSize } from "react-use";
 import useCoreHREvent from "../../../hooks/unisol/coreHr/useCoreHREvent";
 import { format, isValid, isSameDay } from "date-fns";
+import ViewMeetingDetails from "../../../components/Dialogs/meetings/ViewMeetingDetails";
 
 const defaultEventAvatar = "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 
@@ -42,10 +43,12 @@ const EmployeeDashboard = () => {
   const [activeCard, setActiveCard] = useState(null);
   const [greeting, setGreeting] = useState("");
   const [pulseAnimation, setPulseAnimation] = useState(true);
+  const [openMeetingDetails, setOpenMeetingDetails] = useState(false);
+  const [selectedMeeting, setSelectedMeeting] = useState(null);
 
   const attendanceStatus = sessionStorage.getItem("attendanceStatus");
   const { fetchCoreHREmployeeById, coreHREmployeeDetails } = useCoreHR();
-  const { fetchAllSpecialDay, specialDays } = useDashboard();
+  const { fetchAllSpecialDay, specialDays, fetchAllTodaysMeetingList, allTodaysMeetingList, loading: meetingsLoading } = useDashboard();
   const { fetchEventList, getEventList } = useCoreHREvent();
 
   const empName = sessionStorage.getItem("name");
@@ -70,6 +73,7 @@ const EmployeeDashboard = () => {
     fetchCoreHREmployeeById(empId);
     fetchAllSpecialDay();
     fetchEventList();
+    fetchAllTodaysMeetingList(empId);
 
     // Check if we should show the attendance popup
     const now = new Date();
@@ -507,6 +511,84 @@ const EmployeeDashboard = () => {
               </div>
             </motion.div>
 
+            {/* Today's Meetings Section */}
+            <motion.div
+              variants={itemVariants}
+              className="w-full bg-white rounded-2xl shadow-xl p-6 flex flex-col gap-4 border border-[#F3F3F3]"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3 text-xl font-bold text-[#4B4B7C]">
+                  <RxCalendar className="text-2xl text-blue-500" />
+                  Today's Meetings
+                </div>
+                {allTodaysMeetingList?.length > 0 && (
+                  <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-600 ring-1 ring-blue-100">
+                    {allTodaysMeetingList.length}{" "}
+                    {allTodaysMeetingList.length === 1 ? "meeting" : "meetings"}
+                  </span>
+                )}
+              </div>
+
+              <div className="space-y-3 max-h-60 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+                <AnimatePresence>
+                  {meetingsLoading ? (
+                    <div className="w-full flex justify-center items-center py-4">
+                      <div className="animate-spin rounded-full h-6 w-6 border-2 border-blue-500 border-t-transparent" />
+                    </div>
+                  ) : allTodaysMeetingList?.length > 0 ? (
+                        allTodaysMeetingList.map((meeting, index) => (
+                      <motion.div
+                        key={meeting._id || index}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 20 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="group relative overflow-hidden rounded-xl border border-slate-100 bg-gradient-to-br from-white to-blue-50/30 p-3 transition-shadow hover:shadow-md cursor-pointer"
+                        onClick={() => {
+                          setSelectedMeeting(meeting);
+                          setOpenMeetingDetails(true);
+                        }}
+                      >
+                        <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-blue-500 to-indigo-500" />
+
+                        <div className="flex items-start gap-3 pl-2">
+                          <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 ring-1 ring-blue-100">
+                            <span className="text-[9px] font-semibold uppercase tracking-wider text-blue-500">
+                              {new Date(meeting?.date).toLocaleDateString("en-GB", { month: "short" }) || "—"}
+                            </span>
+                            <span className="text-sm font-bold leading-none text-slate-900">
+                              {new Date(meeting?.date).toLocaleDateString("en-GB", { day: "numeric" }) || "—"}
+                            </span>
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-slate-800" title={meeting?.title}>
+                              {meeting?.title || "Untitled Meeting"}
+                            </p>
+
+                            {meeting?.organizer?.name && (
+                              <p className="mt-0.5 text-[11px] text-slate-500">
+                                Organizer: {meeting.organizer.name}
+                              </p>
+                            )}
+
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-500">
+                              {meeting?.time && <span>🕒 {meeting.time}</span>}
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))
+                  ) : (
+                    <div className="text-center py-6">
+                      <p className="text-sm text-gray-500 italic">No meetings scheduled for today</p>
+                      <p className="text-xs text-gray-400 mt-1">Your schedule is clear 📅</p>
+                    </div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+
             {/* Special Days Section */}
             <motion.div
               variants={itemVariants}
@@ -653,6 +735,17 @@ const EmployeeDashboard = () => {
             )}
 
             {holiday && <CompanyHoliday onClose={() => setHoliday(false)} />}
+
+            {openMeetingDetails && selectedMeeting && (
+              <ViewMeetingDetails
+                openDialog={openMeetingDetails}
+                closeDialog={() => {
+                  setOpenMeetingDetails(false);
+                  setSelectedMeeting(null);
+                }}
+                meeting={selectedMeeting}
+              />
+            )}
           </AnimatePresence>
         </motion.div>
       </motion.div>

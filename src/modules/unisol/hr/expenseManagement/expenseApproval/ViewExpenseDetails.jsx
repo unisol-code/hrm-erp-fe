@@ -306,16 +306,26 @@ const ViewExpenseDetails = () => {
                   </div>
                 </div>
 
-                {/* Amount Field */}
-                <div className="flex flex-col">
-                  <label className="text-gray-600 text-sm font-medium mb-1">Amount (₹)</label>
-                  <div className="p-3 bg-white rounded-lg border border-gray-200 shadow-sm font-medium">
-                    {expenseDetails?.data?.amount?.cash ||
-                      expenseDetails?.data?.amount?.online ||
-                      "0"}
-                  </div>
-                </div>
-
+               {/* Amount Field */}
+<div className="flex flex-col">
+  <label className="text-gray-600 text-sm font-medium mb-1">Amount (₹)</label>
+  <div className="p-3 bg-white rounded-lg border border-gray-200 shadow-sm font-medium flex flex-col gap-1">
+    {Number(expenseDetails?.data?.amount?.cash) > 0 && (
+      <span className="text-gray-800">
+        Cash: <span className="font-semibold text-green-700">₹{expenseDetails?.data?.amount?.cash}</span>
+      </span>
+    )}
+    {Number(expenseDetails?.data?.amount?.online) > 0 && (
+      <span className="text-gray-800">
+        Online: <span className="font-semibold text-blue-700">₹{expenseDetails?.data?.amount?.online}</span>
+      </span>
+    )}
+    {(Number(expenseDetails?.data?.amount?.cash) <= 0 || !expenseDetails?.data?.amount?.cash) &&
+     (Number(expenseDetails?.data?.amount?.online) <= 0 || !expenseDetails?.data?.amount?.online) && (
+      <span className="text-gray-800">0</span>
+    )}
+  </div>
+</div>
                 {/* Bill Number Field */}
                 <div className="flex flex-col">
                   <label className="text-gray-600 text-sm font-medium mb-1">Bill Number</label>

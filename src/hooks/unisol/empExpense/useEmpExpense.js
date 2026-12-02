@@ -87,11 +87,12 @@ const useEmpExpense = () => {
     }
   };
 
-  const fetchMealType = async (locationType) => {
+  const fetchMealType = async (locationType,date) => {
     setLoading(true);
     try {
       const params = new URLSearchParams({
         locationType: locationType,
+        date: new Date(date).toLocaleDateString("en-CA"),
       });
       const res = await fetchData({
         method: "GET",

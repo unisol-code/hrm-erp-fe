@@ -1,7 +1,7 @@
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import useEmpDashboard from "../../../hooks/unisol/empDashboard/empDashboard";
 import Skeleton from "react-loading-skeleton";
@@ -13,51 +13,61 @@ import {
   HiOutlineUsers,
   HiOutlineDocumentText,
   HiOutlineClipboardList,
+  HiOutlineLink,
 } from "react-icons/hi";
 import { useTheme } from "../../../hooks/theme/useTheme";
 import LoaderSpinner from "../../LoaderSpinner";
 import SanitizedHTML from "../../../utils/SanitizedHTML";
 
-const ViewMeetingDetails = ({ openDialog, closeDialog, meetingId }) => {
+const extractMeetLink = (html) => {
+  if (!html) return null;
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, "text/html");
+  const link = doc.querySelector("a[href*='meet.google.com']");
+  return link?.href || null;
+};
+
+const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => {
   const [open, setOpen] = useState(openDialog);
   const { getMeetingDetails, meetingDetails, resetMeetingDetails, loading } =
     useEmpDashboard();
   const { theme } = useTheme();
-  // const formatDate = (dateString) => {
-  //   if (!dateString) return "-";
-  //   const [year, day, month] = dateString.split("T")[0].split("-");
-  //   return `${day}/${month}/${year}`;
-  // };
 
-  /* const handleClickOpen = () => {
-    setOpen(true);
-  }; */
+  const isUsingPassedMeeting = !!meeting;
+  const meetingData = meeting || meetingDetails;
+
+  const meetLink = useMemo(() => extractMeetLink(meetingData?.description), [meetingData?.description]);
+
   useEffect(() => {
-    if (meetingId) {
+    if (meetingId && !meeting) {
       getMeetingDetails(meetingId);
     }
-  }, [meetingId]);
-  console.log("loading :", loading);
-  console.log("meetingDetails : ", meetingDetails);
+  }, [meetingId, meeting]);
 
   const handleClose = () => {
     resetMeetingDetails();
     setOpen(false);
     closeDialog();
   };
-  console.log("theme.secondaryColor:", theme.secondaryColor);
+
+  useEffect(() => {
+    setOpen(openDialog);
+  }, [openDialog]);
+
+  // Use passed meeting data immediately, ignore hook loading state
+  const isLoading = !isUsingPassedMeeting && loading;
 
   return (
     <Dialog
       open={open}
       onClose={handleClose}
       fullWidth
-      maxWidth="sm"
+      maxWidth="lg"
       componentsProps={{
         backdrop: {
           style: {
             backdropFilter: "blur(8px)",
-            backgroundColor: "rgba(0, 0, 0, 0.3)", 
+            backgroundColor: "rgba(0, 0, 0, 0.3)",
           },
         },
       }}
@@ -69,7 +79,8 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meetingId }) => {
           zIndex: "2001 !important",
         },
       }}
-    >      <DialogTitle>
+    >
+      <DialogTitle>
         <div
           className="flex items-center justify-between gap-5 p-4 rounded-t-md"
           style={{ backgroundColor: theme.secondaryColor }}
@@ -82,80 +93,160 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meetingId }) => {
         </div>
       </DialogTitle>
 
-      <DialogContent className="bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff]">
+      <DialogContent className="bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] max-h-[80vh] overflow-y-auto">
         {
-          loading ? (<div className="w-full py-4 flex justify-center"><LoaderSpinner /></div>) : (
-            <div className="py-10 grid grid-cols-1 gap-6 text-sm">
-              <div className="grid grid-cols-3 items-center">
+            isLoading ? (<div className="w-full py-4 flex justify-center"><LoaderSpinner /></div>) : (
+            <div className="py-6 grid grid-cols-1 gap-6 text-sm">
+              <div className="grid grid-cols-3 items-start gap-4">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineClipboardList className="text-[#709EB1] text-lg" />
                   <span>Title</span>
                 </div>
                 <div className="col-span-2 font-medium text-gray-800">
-                  {meetingDetails?.title || <Skeleton />}
+                  {meetingData?.title || <Skeleton />}
                 </div>
               </div>
-              <div className="grid grid-cols-3 items-center">
+
+              <div className="grid grid-cols-3 items-center gap-4">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineCalendar className="text-[#709EB1] text-lg" />
                   <span>Date</span>
                 </div>
                 <div className="col-span-2 font-medium text-gray-800">
-                  {meetingDetails?.date ? (
-                    new Date(meetingDetails?.date).toLocaleDateString("en-GB")
+                  {meetingData?.date ? (
+                    new Date(meetingData?.date).toLocaleDateString("en-GB")
                   ) : (
                     "N/A"
                   )}
                 </div>
               </div>
-              <div className="grid grid-cols-3 items-center">
+
+              <div className="grid grid-cols-3 items-center gap-4">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineClock className="text-[#709EB1] text-lg" />
                   <span>Time</span>
                 </div>
                 <div className="col-span-2 font-medium text-gray-800">
-                  {meetingDetails?.time || <Skeleton />}
+                  {meetingData?.time || <Skeleton />}
                 </div>
               </div>
-              <div className="grid grid-cols-3 items-center">
+
+              <div className="grid grid-cols-3 items-center gap-4">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineLocationMarker className="text-[#709EB1] text-lg" />
                   <span>Location</span>
                 </div>
                 <div className="col-span-2 font-medium text-gray-800">
-                  {meetingDetails?.location || <Skeleton />}
+                  {meetingData?.location || <Skeleton />}
                 </div>
               </div>
-              <div className="grid grid-cols-3 items-center">
+
+              {meetLink && (
+                <div className="grid grid-cols-3 items-center gap-4">
+                  <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
+                    <HiOutlineLink className="text-[#709EB1] text-lg" />
+                    <span>Meet Link</span>
+                  </div>
+                  <div className="col-span-2">
+                    <a
+                      href={meetLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-blue-600 hover:underline font-medium"
+                    >
+                      <HiOutlineLink className="text-[#709EB1]" />
+                      Join Google Meet
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-3 items-start gap-4">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineUser className="text-[#709EB1] text-lg" />
                   <span>Organizer</span>
                 </div>
                 <div className="col-span-2 font-medium text-gray-800">
-                  {meetingDetails?.organizer?.name || <Skeleton />}
+                  {meetingData?.organizer?.name || <Skeleton />}
                 </div>
               </div>
-              <div className="grid grid-cols-3 items-start">
+
+              <div className="grid grid-cols-3 items-start gap-4">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineUsers className="text-[#709EB1] text-lg" />
-                  <span>Participants</span>
+                  <span>Participants ({meetingData?.participants?.length || 0})</span>
                 </div>
-                <div className="col-span-2 flex flex-col font-medium text-gray-800">
-                  {meetingDetails?.participants?.map((participant, index) => (
-                    <span key={index}>{participant}</span>
-                  )) || <Skeleton />}
+                <div className="col-span-2 font-medium text-gray-800">
+                  {meetingData?.participants?.length > 0 ? (
+                    <ul className="list-disc list-inside space-y-1">
+                      {meetingData.participants.map((participant, index) => (
+                        <li key={index}>{participant}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <Skeleton />
+                  )}
                 </div>
               </div>
-              <div className="grid grid-cols-3 items-start">
+
+              <div className="grid grid-cols-3 items-start gap-4">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineDocumentText className="text-[#709EB1] text-lg" />
                   <span>Description</span>
                 </div>
                 <div className="col-span-2 font-medium text-gray-800">
-                  {/* {meetingDetails?.description || <Skeleton />} */}
-                  <SanitizedHTML html={meetingDetails?.description || <Skeleton />} />
+                  <SanitizedHTML html={meetingData?.description || <Skeleton />} />
                 </div>
               </div>
+
+              {meetingData?.meetingType && (
+                <div className="grid grid-cols-3 items-center gap-4">
+                  <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
+                    <HiOutlineClipboardList className="text-[#709EB1] text-lg" />
+                    <span>Meeting Type</span>
+                  </div>
+                  <div className="col-span-2 font-medium text-gray-800">
+                    {meetingData?.meetingType}
+                  </div>
+                </div>
+              )}
+
+              {meetingData?.status && (
+                <div className="grid grid-cols-3 items-center gap-4">
+                  <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
+                    <HiOutlineClipboardList className="text-[#709EB1] text-lg" />
+                    <span>Status</span>
+                  </div>
+                  <div className="col-span-2 font-medium text-gray-800">
+                    {meetingData?.status}
+                  </div>
+                </div>
+              )}
+
+              {meetingData?.createdAt && (
+                <div className="grid grid-cols-3 items-center gap-4">
+                  <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
+                    <HiOutlineCalendar className="text-[#709EB1] text-lg" />
+                    <span>Created At</span>
+                  </div>
+                  <div className="col-span-2 font-medium text-gray-800">
+                    {new Date(meetingData?.createdAt).toLocaleString("en-GB")}
+                  </div>
+                </div>
+              )}
+
+              {meetingData?.updatedAt && (
+                <div className="grid grid-cols-3 items-center gap-4">
+                  <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
+                    <HiOutlineCalendar className="text-[#709EB1] text-lg" />
+                    <span>Updated At</span>
+                  </div>
+                  <div className="col-span-2 font-medium text-gray-800">
+                    {new Date(meetingData?.updatedAt).toLocaleString("en-GB")}
+                  </div>
+                </div>
+              )}
+
             </div>
           )
         }
