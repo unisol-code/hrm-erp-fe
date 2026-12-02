@@ -175,8 +175,9 @@ export const AllNotification = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="relative flex-1">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 w-full">
+          {/* Search Input - Full width on mobile, flexes on desktop */}
+          <div className="relative flex-1 w-full">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
               type="text"
@@ -187,38 +188,43 @@ export const AllNotification = () => {
             />
           </div>
 
-          <select
-            value={selectedType}
-            onChange={(e) => setSelectedType(e.target.value)}
-            className="px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent min-w-[140px]"
-          >
-            <option value="">All Types</option>
-            <option value="reminder">Reminders</option>
-            <option value="payroll">Payroll</option>
-            <option value="leaveRequest">Leave Requests</option>
-            <option value="onboarding">Onboarding</option>
-          </select>
+          {/* Filters - Wrap nicely on mobile, stay in row on desktop */}
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 lg:gap-3 w-full lg:w-auto">
 
-          <button
-            onClick={() => setUnreadOnly(!unreadOnly)}
-            className={`flex items-center gap-2 px-3 py-2 text-sm border rounded-lg ${unreadOnly
-              ? "bg-indigo-50 border-indigo-200 text-indigo-700"
-              : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
-              }`}
-          >
-            <BellOff className="w-4 h-4" />
-            <span className="hidden sm:inline">Unread</span>
-          </button>
+            <select
+              value={selectedType}
+              onChange={(e) => setSelectedType(e.target.value)}
+              className="flex-1 sm:flex-none px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent min-w-[130px]"
+            >
+              <option value="">All Types</option>
+              <option value="reminder">Reminders</option>
+              <option value="payroll">Payroll</option>
+              <option value="leaveRequest">Leave Requests</option>
+              <option value="onboarding">Onboarding</option>
+            </select>
 
-          <select
-            value={limit}
-            onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
-            className="px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-          >
-            <option value="10">10 per page</option>
-            <option value="20">20 per page</option>
-            <option value="50">50 per page</option>
-          </select>
+            <button
+              onClick={() => setUnreadOnly(!unreadOnly)}
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 py-2 text-sm border rounded-lg whitespace-nowrap ${unreadOnly
+                  ? "bg-indigo-50 border-indigo-200 text-indigo-700"
+                  : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
+                }`}
+            >
+              <BellOff className="w-4 h-4" />
+              <span>Unread</span>
+            </button>
+
+            <select
+              value={limit}
+              onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
+              className="flex-1 sm:flex-none px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            >
+              <option value="10">10 / page</option>
+              <option value="20">20 / page</option>
+              <option value="50">50 / page</option>
+            </select>
+
+          </div>
         </div>
       </div>
 
@@ -248,10 +254,10 @@ export const AllNotification = () => {
                   className={`p-4 hover:bg-gray-50 transition-colors ${!notification.isRead ? "bg-indigo-50/30" : ""
                     }`}
                 >
-                  <div className="flex gap-4">
+                  <div className="flex gap-3 sm:gap-4">
                     {/* Icon */}
                     <div className="flex-shrink-0 mt-1">
-                      <div className="p-2 bg-white border border-gray-200 rounded-lg">
+                      <div className="p-2 bg-white border border-gray-200 rounded-lg shadow-sm">
                         {getNotificationIcon(notification.type)}
                       </div>
                       {!notification.isRead && (
@@ -260,34 +266,41 @@ export const AllNotification = () => {
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2 mb-1">
-                        <div className="flex items-center gap-2">
-                          <h3 className={`font-medium ${!notification.isRead ? "text-gray-900" : "text-gray-700"}`}>
+                      {/* Title, Badge, and Time */}
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1 sm:gap-2 mb-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3
+                            className={`text-sm sm:text-base font-medium break-words ${!notification.isRead ? "text-gray-900" : "text-gray-700"
+                              }`}
+                          >
                             {notification.title}
                           </h3>
-                          <span className="px-2 py-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-full">
+                          <span className="px-2 py-0.5 text-[10px] sm:text-xs font-medium text-gray-600 bg-gray-100 rounded-full capitalize">
                             {notification.type}
                           </span>
                         </div>
-                        <span className="text-sm text-gray-500 whitespace-nowrap">
+                        <span className="text-xs sm:text-sm text-gray-500 whitespace-nowrap">
                           {formatTimeAgo(notification.createdAt)}
                         </span>
                       </div>
 
-                      <p className="mb-3 text-gray-600 line-clamp-2">
+                      {/* Message */}
+                      <p className="mb-3 text-sm sm:text-base text-gray-600 line-clamp-2 sm:line-clamp-3">
                         {notification.message}
                       </p>
 
-                      {/* Actions */}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-sm text-gray-500">
-                          <Calendar className="w-4 h-4" />
-                          <span>Company ID: {notification.companyId?.slice(-6) || 'N/A'}</span>
+                      {/* Bottom Actions */}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-0 mt-2">
+                        {/* Company ID */}
+                        <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-500">
+                          <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                          <span>Company ID: {notification.companyId?.slice(-6) || "N/A"}</span>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        {/* Buttons */}
+                        <div className="flex items-center justify-end gap-3">
                           {!notification.isRead && (
-                            <button className="text-sm text-indigo-600 hover:text-indigo-800">
+                            <button className="text-xs sm:text-sm font-medium text-indigo-600 hover:text-indigo-800 transition-colors">
                               Mark as read
                             </button>
                           )}
@@ -320,6 +333,7 @@ export const AllNotification = () => {
                 <Pagination
                   currentPage={allNotification?.data?.pagination?.currentPage || 1}
                   totalPages={allNotification?.data?.pagination?.totalPages || 1}
+                  totalItems={allNotification?.data?.pagination?.total || 0}
                   onPageChange={(newPage) => {
                     setPage(newPage);
                     setNotifications([]);

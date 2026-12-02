@@ -47,7 +47,7 @@ const manageExpenseValidationSchema = Yup.object({
   city: Yup.string().required("City is required"),
   category: Yup.string().required("Category is required"),
   expenseDetails: Yup.object().when('category', {
-    is: (category) => ['Food',  'Travel', 'Lodging', 'Gifts', 'Stationary', 'Other'].includes(category),
+    is: (category) => ['Food', 'Travel', 'Lodging', 'Gifts', 'Stationary', 'Other'].includes(category),
     then: (schema) => schema.shape({
       receipts: Yup.array()
         .min(1, "At least one receipt is required")
@@ -123,12 +123,12 @@ const Expense = () => {
 
     onSubmit: async (values, { resetForm }) => {
       try {
-         if (values.category === "Daily Allowance" && daLimit?.islimitExceeded) {
-      if (!values.expenseDetails.receipts || values.expenseDetails.receipts.length === 0) {
-        setFieldError('expenseDetails.receipts', 'At least one receipt is required');
-        return;
-      }
-    }
+        if (values.category === "Daily Allowance" && daLimit?.islimitExceeded) {
+          if (!values.expenseDetails.receipts || values.expenseDetails.receipts.length === 0) {
+            setFieldError('expenseDetails.receipts', 'At least one receipt is required');
+            return;
+          }
+        }
         const isPresent = (attendanceStatus === "Present");
         if (!isPresent) {
           setShowMessage(true);
@@ -177,7 +177,7 @@ const Expense = () => {
         } else if (category === "Lodging") {
           const isSuccess = await createExpenseLodging(formData);
           if (isSuccess) handleSuccess();
-        } else if (category === "Food" ) {
+        } else if (category === "Food") {
           const isSuccess = await createExpenseFood(formData);
           if (isSuccess) handleSuccess();
         } else if (category === "Gifts") {
@@ -305,8 +305,6 @@ const Expense = () => {
                 ? "Expense"
                 : value === "2"
                   ? "Manage Expense"
-                  // : value === "3"
-                  //   ? "Advance Expense"
                   : value === "4"
                     ? "View Status"
                     : "Expense History",
@@ -412,57 +410,61 @@ const Expense = () => {
             <form onSubmit={manageExpenseFormik.handleSubmit}>
               <div className="flex flex-col px-4 md:px-8 lg:px-14 pt-6 pb-8 rounded-2xl bg-white shadow-lg">
                 <div className="w-full flex justify-center">
-                  <h2 className="text-3xl font-bold text-[#2d3a4a] px-8 pt-4 pb-8 tracking-wide drop-shadow-sm">
+                  <h2 className="text-2xl md:text-3xl font-bold text-[#2d3a4a] px-8 pt-4 pb-8 tracking-wide drop-shadow-sm text-center">
                     Submit New Expense
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                   <div className="flex flex-col gap-6">
-                    <div className="grid grid-cols-3 items-center">
-                      <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
+                    {/* FIXED: Name Field */}
+                    <div className="flex flex-col md:grid md:grid-cols-3 md:items-center gap-1 md:gap-0">
+                      <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                         <FaUser className="text-blue-500" /> Name
                       </label>
                       <input
                         type="text"
                         placeholder={nameDeptManager?.data?.employeeName}
-                        className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 col-span-2 bg-gray-200 cursor-not-allowed"
+                        className="w-full h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 md:col-span-2 bg-gray-200 cursor-not-allowed"
                         disabled
                       />
                     </div>
-                    <div className="grid grid-cols-3 items-center">
-                      <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
+                    {/* FIXED: Department Field */}
+                    <div className="flex flex-col md:grid md:grid-cols-3 md:items-center gap-1 md:gap-0">
+                      <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                         <FaBuilding className="text-green-500" /> Department
                       </label>
                       <input
                         type="text"
                         placeholder={nameDeptManager?.data?.department}
-                        className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 col-span-2 bg-gray-200 cursor-not-allowed"
+                        className="w-full h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 md:col-span-2 bg-gray-200 cursor-not-allowed"
                         disabled
                       />
                     </div>
                   </div>
 
                   <div className="flex flex-col gap-6">
-                    <div className="grid grid-cols-3 items-center">
-                      <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
+                    {/* FIXED: Manager Field */}
+                    <div className="flex flex-col md:grid md:grid-cols-3 md:items-center gap-1 md:gap-0">
+                      <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                         <FaUserTie className="text-purple-500" /> Manager
                       </label>
                       <input
                         type="text"
                         placeholder={nameDeptManager?.data?.manager}
-                        className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 col-span-2 bg-gray-200 cursor-not-allowed"
+                        className="w-full h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 md:col-span-2 bg-gray-200 cursor-not-allowed"
                         disabled
                       />
                     </div>
-                    <div className="grid grid-cols-3 items-center">
-                      <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
+                    {/* FIXED: Designation Field */}
+                    <div className="flex flex-col md:grid md:grid-cols-3 md:items-center gap-1 md:gap-0">
+                      <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                         <FaIdBadge className="text-orange-500" /> Designation
                       </label>
                       <input
                         type="text"
                         placeholder={nameDeptManager?.data?.designation}
-                        className="h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 col-span-2 bg-gray-200 cursor-not-allowed"
+                        className="w-full h-[40px] rounded-xl px-4 placeholder-gray-400 border border-gray-300 md:col-span-2 bg-gray-200 cursor-not-allowed"
                         disabled
                       />
                     </div>
@@ -472,11 +474,12 @@ const Expense = () => {
                 <hr className="border-t border-gray-300 mt-8 mb-6" />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-                  <div className="grid grid-cols-3 items-center">
-                    <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
+                  {/* FIXED: Date Field */}
+                  <div className="flex flex-col md:grid md:grid-cols-3 md:items-center gap-1 md:gap-0">
+                    <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                       <FaRegCalendarAlt className="text-red-500" /> Date
                     </label>
-                    <div className="col-span-2">
+                    <div className="w-full md:col-span-2">
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DatePicker
                           label="date"
@@ -512,11 +515,12 @@ const Expense = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 items-center">
-                    <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
+                  {/* FIXED: City Field */}
+                  <div className="flex flex-col md:grid md:grid-cols-3 md:items-center gap-1 md:gap-0">
+                    <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                       <FaCity className="text-indigo-500" /> City
                     </label>
-                    <div className="col-span-2">
+                    <div className="w-full md:col-span-2">
                       <Select
                         options={cityHQ.map((c) => ({ label: c, value: c }))}
                         value={
@@ -549,11 +553,12 @@ const Expense = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 items-center">
-                    <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
+                  {/* FIXED: Category Field */}
+                  <div className="flex flex-col md:grid md:grid-cols-3 md:items-center gap-1 md:gap-0 md:col-span-2 lg:col-span-1">
+                    <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                       <MdCategory className="text-yellow-500" /> Expense Category
                     </label>
-                    <div className="col-span-2">
+                    <div className="w-full md:col-span-2">
                       <Select
                         options={category.map((c) => ({ label: c, value: c }))}
                         value={
@@ -592,7 +597,6 @@ const Expense = () => {
                     <ManageExpenseTravel
                       handleDataChange={handleChildDataChange}
                       formik={manageExpenseFormik}
-                      // selectedCity={selectedCity}
                       travelLimit={travelLimit}
                     />
                   )}
@@ -639,11 +643,11 @@ const Expense = () => {
                 </div>
 
                 <div className="flex justify-center items-center flex-col gap-4 py-10">
-                  <Button 
-                    type="submit" 
-                    variant={1} 
-                    text={loading ? "Submitting..." : "Submit Expense"} 
-                    disabled={attendanceStatus !== "Present" || loading} 
+                  <Button
+                    type="submit"
+                    variant={1}
+                    text={loading ? "Submitting..." : "Submit Expense"}
+                    disabled={attendanceStatus !== "Present" || loading}
                   />
                   {attendanceStatus && attendanceStatus !== "Present" && (() => {
                     const expenseDate = new Date(manageExpenseFormik.values.date);
@@ -652,7 +656,7 @@ const Expense = () => {
                     const formattedDate = expenseDate.toLocaleDateString("en-GB");
 
                     return (
-                      <div className="text-lg font-semibold text-red-500 text-center">
+                      <div className="text-sm md:text-lg font-semibold text-red-500 text-center px-4">
                         Cannot submit expense for {formattedDate} as you {isToday ? 'are' : 'were'} on leave {isToday ? 'today' : 'that day'}.
                       </div>
                     );

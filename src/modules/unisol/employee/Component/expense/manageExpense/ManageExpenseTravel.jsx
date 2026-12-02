@@ -33,8 +33,8 @@ const VisuallyHiddenInput = styled("input")({
 });
 
 const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
-  const [paymentType, setPaymentType] = useState("online");
   const { userForLeaveApply, userForApply } = useEmpApplyLeave();
+  const [previewImage, setPreviewImage] = useState(null);
   const { fetchModeOfTransport, modeOfTransport } = useEmpExpense();
   const [travelData, setTravelData] = useState({
     modeOfTransport: "",
@@ -101,12 +101,12 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
   };
 
   const handleAmountChange = (e) => {
-    const { value } = e.target;
+    const { name, value } = e.target;
     setTravelData((prev) => ({
       ...prev,
       amount: {
         ...prev.amount,
-        [paymentType]: value === "" ? "" : parseFloat(value),
+        [name]: value === "" ? "" : parseFloat(value),
       },
     }));
   };
@@ -237,44 +237,35 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaRupeeSign className="text-yellow-600" /> Amount
           </label>
-          <div className="col-span-2 flex items-center border border-gray-300 h-[40px] rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-[#318bb1] focus-within:ring-2 focus-within:ring-[#b3d8ee] transition-all duration-200 shadow-sm hover:border-[#709EB1]">
-            <div className="w-[90px] border-r border-gray-300 rounded-l-xl overflow-visible">
-              <Select
-                options={[
-                  { label: "Online", value: "online" },
-                  { label: "Cash", value: "cash" },
-                ]}
-                value={{ label: paymentType === "online" ? "Online" : "Cash", value: paymentType }}
-                onChange={(option) => setPaymentType(option?.value || "online")}
-                placeholder="Type"
-                isClearable={false}
-                menuPortalTarget={document.body}
-                styles={{
-                  container: (base) => ({ ...base, minWidth: 0, width: 90 }),
-                  control: (base) => ({
-                    ...base,
-                    minHeight: 38,
-                    height: 38,
-                    borderRadius: "0.75rem 0 0 0.75rem",
-                    borderColor: "transparent",
-                    backgroundColor: "#f3f4f6",
-                    boxShadow: "none",
-                    "&:hover": { borderColor: "transparent", backgroundColor: "#f3f4f6" },
-                  }),
-                  singleValue: (base) => ({ ...base, fontSize: "0.875rem", color: "#374151" }),
-                  menuPortal: (base) => ({ ...base, zIndex: 9999 }),
-                }}
+          <div className="col-span-2 flex flex-col gap-3">
+            <div className="relative flex items-center border-2 border-gray-300 rounded-xl bg-white focus-within:border-[#318bb1] focus-within:ring-4 focus-within:ring-[#b3d8ee] focus-within:ring-opacity-30 transition-all duration-200 shadow-sm hover:border-[#709EB1]">
+              <span className="bg-gradient-to-b from-gray-100 to-gray-200 text-gray-700 h-full px-4 border-r-2 border-gray-300 rounded-l-xl flex items-center text-sm font-semibold">
+                Cash
+              </span>
+              <input
+                type="number"
+                placeholder="0.00"
+                className="flex-1 px-4 py-3 bg-transparent focus:outline-none rounded-r-xl no-spinner text-gray-800"
+                name="cash"
+                value={travelData.amount.cash}
+                onChange={handleAmountChange}
+                onWheel={(e) => e.target.blur()}
               />
             </div>
-            <input
-              type="number"
-              placeholder="0.00"
-              className="flex-1 px-2 bg-transparent focus:outline-none rounded-r-xl no-spinner"
-              name={paymentType}
-              value={travelData.amount[paymentType]}
-              onChange={handleAmountChange}
-              onWheel={(e) => e.target.blur()}
-            />
+            <div className="relative flex items-center border-2 border-gray-300 rounded-xl bg-white focus-within:border-[#318bb1] focus-within:ring-4 focus-within:ring-[#b3d8ee] focus-within:ring-opacity-30 transition-all duration-200 shadow-sm hover:border-[#709EB1]">
+              <span className="bg-gradient-to-b from-gray-100 to-gray-200 text-gray-700 h-full px-4 border-r-2 border-gray-300 rounded-l-xl flex items-center text-sm font-semibold">
+                Online
+              </span>
+              <input
+                type="number"
+                placeholder="0.00"
+                className="flex-1 px-4 py-3 bg-transparent focus:outline-none rounded-r-xl no-spinner text-gray-800"
+                name="online"
+                value={travelData.amount.online}
+                onChange={handleAmountChange}
+                onWheel={(e) => e.target.blur()}
+              />
+            </div>
           </div>
         </div>
         {travelLimit?.islimitExceeded && (
@@ -356,7 +347,8 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
                   <img
                     src={receipt.preview}
                     alt="Receipt Preview"
-                    className="w-12 h-12 rounded-lg border border-gray-300 object-cover shadow group-hover:opacity-80 transition-all duration-200"
+                    onClick={() => setPreviewImage(receipt.preview)}
+                    className="w-12 h-12 rounded-lg border border-gray-300 object-cover shadow group-hover:opacity-80 transition-all duration-200 cursor-pointer hover:ring-2 hover:ring-[#318bb1]"
                   />
                   <button
                     type="button"
@@ -415,6 +407,32 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
           </div>
         </div>
       </div>
+
+      {previewImage && (
+        <div
+          className="fixed inset-0 z-[99999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in"
+          onClick={() => setPreviewImage(null)}
+        >
+          <div
+            className="relative max-w-4xl max-h-[90vh] flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={previewImage}
+              alt="Receipt Preview Full"
+              className="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain bg-white"
+            />
+            <button
+              type="button"
+              onClick={() => setPreviewImage(null)}
+              className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-gray-700 text-2xl leading-none flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition-all duration-200"
+              aria-label="Close preview"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
