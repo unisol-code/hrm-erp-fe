@@ -10,6 +10,46 @@ import { useRoles } from "../../../../hooks/auth/useRoles";
 import Profile from "../../../../assets/images/profile-image.png";
 import { IoMdCheckmarkCircleOutline, IoMdClose  , IoMdEye, } from "react-icons/io";
 
+const approverStatusStyles = (status) => {
+  switch (status?.toLowerCase()) {
+    case "approve":
+    case "approved":
+      return "bg-green-100 text-green-700";
+    case "reject":
+    case "rejected":
+      return "bg-red-100 text-red-700";
+    case "pending":
+      return "bg-yellow-100 text-yellow-700";
+    default:
+      return "bg-gray-100 text-gray-600";
+  }
+};
+
+const ApproversList = ({ approvers }) => {
+  if (!approvers || approvers.length === 0) {
+    return <span className="text-sm text-gray-400">No approvers</span>;
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      {approvers.map((approver, index) => (
+        <div key={index} className="flex flex-col">
+          <span className="text-sm font-medium text-gray-700">
+            {approver?.approverName || "-"}
+          </span>
+          <span className="text-xs text-gray-500">
+            {approver?.designation || "-"}
+          </span>
+          <span
+            className={`mt-0.5 w-fit px-2 py-0.5 rounded-full text-[10px] font-medium ${approverStatusStyles(approver?.status)}`}
+          >
+            {approver?.status || "-"}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const HRLeaveManagement = () => {
   const { theme } = useTheme();
   const [page, setPage] = useState(1);
@@ -167,7 +207,7 @@ const HRLeaveManagement = () => {
             isSuperAdmin ? (
               <div className="h-[485px] overflow-y-auto pb-8">
                 {teamPendingData?.leaves?.length > 0 ? (
-                  <table className="min-w-[650px] w-full text-left">
+                  <table className="min-w-[850px] w-full text-left">
                     <thead className="bg-gray-100">
                       <tr>
                         <th className="p-4 text-base font-semibold text-gray-700">Employee</th>
@@ -175,6 +215,7 @@ const HRLeaveManagement = () => {
                         <th className="p-4 text-base font-semibold text-gray-700">Start Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">End Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Total Days</th>
+                        <th className="p-4 text-base font-semibold text-gray-700">Approval Info</th>
                         <th className="p-4 text-base font-semibold text-gray-700 text-center">Status</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Action</th>
                       </tr>
@@ -200,6 +241,9 @@ const HRLeaveManagement = () => {
                             {list?.endDate ? String(list.endDate).split("T")[0] : "-"}
                           </td>
                           <td className="p-4">{list?.totalDays ?? "-"}</td>
+                          <td className="p-4">
+                            <ApproversList approvers={list?.approvalInfo?.approvers} />
+                          </td>
                           <td className="p-4">
                             <span
                               className={`px-2 py-1 rounded-full text-xs font-medium ${list?.status?.toLowerCase() === "pending" ? "bg-yellow-100 text-yellow-700" : list?.status?.toLowerCase() === "approved" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
@@ -274,7 +318,7 @@ const HRLeaveManagement = () => {
             ) : (
               <>
                 {pendingData?.employees?.length > 0 ? (
-                  <table className="min-w-[650px] w-full text-left">
+                  <table className="min-w-[850px] w-full text-left">
                     <thead className="bg-gray-100">
                       <tr>
                         <th className="p-4 text-base font-semibold text-gray-700">Employee</th>
@@ -282,6 +326,7 @@ const HRLeaveManagement = () => {
                         <th className="p-4 text-base font-semibold text-gray-700">Start Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">End Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Total Days</th>
+                        <th className="p-4 text-base font-semibold text-gray-700">Approval Info</th>
                         <th className="p-4 text-base font-semibold text-gray-700 text-center">Mark Status</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Action</th>
                       </tr>
@@ -307,6 +352,9 @@ const HRLeaveManagement = () => {
                             {list?.endDate ? String(list.endDate).split("T")[0] : "-"}
                           </td>
                           <td className="p-4">{list?.totalDays ?? "-"}</td>
+                          <td className="p-4">
+                            <ApproversList approvers={list?.approvalInfo?.approvers} />
+                          </td>
                           <td className="p-4">
                             <div className="flex justify-center space-x-2">
                               {list?.hrApprovalStatus === "PassedToSuperAdmin" && isHR ? (
