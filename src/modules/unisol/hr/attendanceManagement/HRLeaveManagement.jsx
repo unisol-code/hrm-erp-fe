@@ -10,6 +10,46 @@ import { useRoles } from "../../../../hooks/auth/useRoles";
 import Profile from "../../../../assets/images/profile-image.png";
 import { IoMdCheckmarkCircleOutline, IoMdClose  , IoMdEye, } from "react-icons/io";
 
+const approverStatusStyles = (status) => {
+  switch (status?.toLowerCase()) {
+    case "approve":
+    case "approved":
+      return "bg-green-100 text-green-700";
+    case "reject":
+    case "rejected":
+      return "bg-red-100 text-red-700";
+    case "pending":
+      return "bg-yellow-100 text-yellow-700";
+    default:
+      return "bg-gray-100 text-gray-600";
+  }
+};
+
+const ApproversList = ({ approvers }) => {
+  if (!approvers || approvers.length === 0) {
+    return <span className="text-sm text-gray-400">No approvers</span>;
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      {approvers.map((approver, index) => (
+        <div key={index} className="flex flex-col">
+          <span className="text-sm font-medium text-gray-700">
+            {approver?.approverName || "-"}
+          </span>
+          <span className="text-xs text-gray-500">
+            {approver?.designation || "-"}
+          </span>
+          <span
+            className={`mt-0.5 w-fit px-2 py-0.5 rounded-full text-[10px] font-medium ${approverStatusStyles(approver?.status)}`}
+          >
+            {approver?.status || "-"}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const HRLeaveManagement = () => {
   const { theme } = useTheme();
   const [page, setPage] = useState(1);
@@ -74,17 +114,17 @@ const HRLeaveManagement = () => {
     }
   };
 
-  const handlePassToSuperAdmin = async (empId) => {
-    setActionLoading(`passedToSuperAdmin-${empId}`);
-    try {
-      await markLeaveApproval(empId, { status: "PassedToSuperAdmin", role });
-      getEmployeeLeaveList(pendingPage, pendingLimit, role);
-    } catch (error) {
-      console.error("Pass to Super Admin failed:", error);
-    } finally {
-      setActionLoading("");
-    }
-  };
+  // const handlePassToSuperAdmin = async (empId) => {
+  //   setActionLoading(`passedToSuperAdmin-${empId}`);
+  //   try {
+  //     await markLeaveApproval(empId, { status: "PassedToSuperAdmin", role });
+  //     getEmployeeLeaveList(pendingPage, pendingLimit, role);
+  //   } catch (error) {
+  //     console.error("Pass to Super Admin failed:", error);
+  //   } finally {
+  //     setActionLoading("");
+  //   }
+  // };
 
   const handleTeamApprove = async (id) => {
     setActionLoading(`teamApprove-${id}`);
@@ -132,10 +172,10 @@ const HRLeaveManagement = () => {
 
       <div className="w-full rounded-2xl h-auto bg-white">
         <div
-          className="flex flex-wrap items-center justify-between gap-4 py-4 px-8 rounded-t-xl"
+          className="flex flex-wrap items-center justify-between gap-4 py-4 px-4 sm:px-8 rounded-t-xl"
           style={{ backgroundColor: theme.secondaryColor }}
         >
-          <h1 className="text-[#252C58] text-xl whitespace-nowrap">
+          <h1 className="text-[#252C58] text-lg sm:text-xl">
             {showPending ? "Assigned Leave Details" : "Employee Leave Overview"}
           </h1>
           <div className="flex gap-3">
@@ -158,16 +198,17 @@ const HRLeaveManagement = () => {
           </div>
         </div>
 
-        <div className="h-[485px] overflow-y-auto pb-8">
+        <div className="h-auto overflow-y-auto pb-8">
           {loading ? (
             <div className="py-4 w-full flex items-center justify-center">
               <LoaderSpinner />
             </div>
           ) : showPending ? (
             isSuperAdmin ? (
-              <div className="h-[485px] overflow-y-auto pb-8">
+              <div className="w-full">
                 {teamPendingData?.leaves?.length > 0 ? (
-                  <table className="min-w-[650px] w-full text-left">
+                  <div className="w-full overflow-x-auto">
+                  <table className="min-w-[850px] w-full text-left">
                     <thead className="bg-gray-100">
                       <tr>
                         <th className="p-4 text-base font-semibold text-gray-700">Employee</th>
@@ -175,6 +216,7 @@ const HRLeaveManagement = () => {
                         <th className="p-4 text-base font-semibold text-gray-700">Start Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">End Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Total Days</th>
+                        <th className="p-4 text-base font-semibold text-gray-700">Approval Info</th>
                         <th className="p-4 text-base font-semibold text-gray-700 text-center">Status</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Action</th>
                       </tr>
@@ -200,6 +242,9 @@ const HRLeaveManagement = () => {
                             {list?.endDate ? String(list.endDate).split("T")[0] : "-"}
                           </td>
                           <td className="p-4">{list?.totalDays ?? "-"}</td>
+                          <td className="p-4">
+                            <ApproversList approvers={list?.approvalInfo?.approvers} />
+                          </td>
                           <td className="p-4">
                             <span
                               className={`px-2 py-1 rounded-full text-xs font-medium ${list?.status?.toLowerCase() === "pending" ? "bg-yellow-100 text-yellow-700" : list?.status?.toLowerCase() === "approved" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
@@ -254,6 +299,7 @@ const HRLeaveManagement = () => {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 ) : (
                   <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                     No Team Leave Requests Found.
@@ -274,7 +320,8 @@ const HRLeaveManagement = () => {
             ) : (
               <>
                 {pendingData?.employees?.length > 0 ? (
-                  <table className="min-w-[650px] w-full text-left">
+                  <div className="w-full overflow-x-auto">
+                  <table className="min-w-[850px] w-full text-left">
                     <thead className="bg-gray-100">
                       <tr>
                         <th className="p-4 text-base font-semibold text-gray-700">Employee</th>
@@ -282,6 +329,7 @@ const HRLeaveManagement = () => {
                         <th className="p-4 text-base font-semibold text-gray-700">Start Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">End Date</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Total Days</th>
+                        <th className="p-4 text-base font-semibold text-gray-700">Approval Info</th>
                         <th className="p-4 text-base font-semibold text-gray-700 text-center">Mark Status</th>
                         <th className="p-4 text-base font-semibold text-gray-700">Action</th>
                       </tr>
@@ -308,6 +356,9 @@ const HRLeaveManagement = () => {
                           </td>
                           <td className="p-4">{list?.totalDays ?? "-"}</td>
                           <td className="p-4">
+                            <ApproversList approvers={list?.approvalInfo?.approvers} />
+                          </td>
+                          <td className="p-4">
                             <div className="flex justify-center space-x-2">
                               {list?.hrApprovalStatus === "PassedToSuperAdmin" && isHR ? (
                                 <span className="px-2 py-1 rounded-full text-white bg-purple-600">
@@ -331,7 +382,7 @@ const HRLeaveManagement = () => {
                                   </button>
                                 </>
                               )}
-                              {list?.hrApprovalStatus === "Pending" && isHR && (
+                              {/* {list?.hrApprovalStatus === "Pending" && isHR && (
                                 <button
                                   className="bg-yellow-500 py-2 px-4 rounded-md text-white disabled:opacity-70"
                                   onClick={() => handlePassToSuperAdmin(list._id)}
@@ -341,7 +392,7 @@ const HRLeaveManagement = () => {
                                     ? "Passing..."
                                     : "Pass to Super Admin"}
                                 </button>
-                              )}
+                              )} */}
                             </div>
                           </td>
                           <td className="p-4">
@@ -355,6 +406,7 @@ const HRLeaveManagement = () => {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 ) : (
                   <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                     No Pending Leave Requests Found.
@@ -378,6 +430,7 @@ const HRLeaveManagement = () => {
           ) : (
             <>
               {summaryData?.employees?.length > 0 ? (
+                <div className="w-full overflow-x-auto">
                 <table className="min-w-[900px] w-full text-left">
                   <thead className="bg-gray-100">
                     <tr>
@@ -440,6 +493,7 @@ const HRLeaveManagement = () => {
                     ))}
                   </tbody>
                 </table>
+                </div>
               ) : (
                 <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                   No Employee Leave Data Found.
