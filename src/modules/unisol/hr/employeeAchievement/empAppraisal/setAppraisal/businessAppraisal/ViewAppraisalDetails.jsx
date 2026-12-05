@@ -11,6 +11,34 @@ import useLeadershipAppraisal from "../../../../../../../hooks/unisol/empAchieve
 import LoaderSpinner from "../../../../../../../components/LoaderSpinner";
 import BreadCrumb from "../../../../../../../components/BreadCrumb";
 
+// Group Score = Σ(Rating × Weightage) ÷ Σ(Weightage)
+const calculateGroupScore = (items) => {
+  let weightedSum = 0;
+  let weightTotal = 0;
+  items.forEach((item) => {
+    const rating = parseFloat(item.finalRating);
+    const weight = parseFloat(item.weightage);
+    if (!isNaN(rating) && !isNaN(weight)) {
+      weightedSum += rating * weight;
+      weightTotal += weight;
+    }
+  });
+  return weightTotal > 0 ? weightedSum / weightTotal : 0;
+};
+
+// Final Rating = Σ(GroupScore × CategoryWeightage) ÷ Σ(CategoryWeightage)
+const calculateFinalRating = (categories) => {
+  let weightedGroupSum = 0;
+  let categoryWeightTotal = 0;
+  categories.forEach((cat) => {
+    const groupScore = calculateGroupScore(cat.items);
+    const categoryWeight = parseFloat(cat.percentage) || 0;
+    weightedGroupSum += groupScore * categoryWeight;
+    categoryWeightTotal += categoryWeight;
+  });
+  return categoryWeightTotal > 0 ? weightedGroupSum / categoryWeightTotal : 0;
+};
+
 const ViewAppraisalDetails = () => {
   const { loading, fetchEmpWiseAppraisalDetails, empWiseAppraisalDetails, giveFinalRatingToEmp } = useLeadershipAppraisal();
   const { id } = useParams();
@@ -36,12 +64,8 @@ const ViewAppraisalDetails = () => {
   console.log("empWiseAppraisalDetails", empWiseAppraisalDetails);
 
   const transformApiData = (apiData) => {
-    // Calculate total rating from all business goals
-    let totalRating = 0;
-    let totalItems = 0;
-
     const categories = apiData.businessGoalsGroupedByGoal?.map((goalGroup, groupIndex) => {
-      // Calculate category percentage based on goal weightage
+      // Category weightage (e.g. 15%, 35%, 50%)
       const categoryPercentage = parseFloat(goalGroup.weightage) || 0;
 
       const items = goalGroup.businessGoals?.map((goal, itemIndex) => {
@@ -49,10 +73,6 @@ const ViewAppraisalDetails = () => {
         const selfRating = parseFloat(goal.selfRating) || 0;
         const suggestedRating = parseFloat(goal.suggestedRating) || 0;
         const finalRating = parseFloat(goal.finalRating) || 0;
-
-        // Add to total for overall rating calculation
-        totalRating += finalRating;
-        totalItems++;
 
         // Calculate achievement percentage
         const achievementScore = goal.achievement ?
@@ -84,11 +104,11 @@ const ViewAppraisalDetails = () => {
       };
     }) || [];
 
-    // Calculate average total rating
-    const averageTotalRating = totalItems > 0 ? (totalRating / totalItems).toFixed(2) : 0;
+    // Final rating = weighted by item weightage within each group, then by category weightage
+    const finalRating = calculateFinalRating(categories).toFixed(2);
 
     setAppraisalData({
-      finalRating: averageTotalRating,
+      finalRating: finalRating,
       categories: categories
     });
   };
@@ -98,18 +118,8 @@ const ViewAppraisalDetails = () => {
       const updatedData = { ...appraisalData };
       updatedData.categories[categoryIndex].items[itemIndex].finalRating = value === "" ? "" : parseInt(value);
 
-      // Recalculate total rating
-      let total = 0;
-      let count = 0;
-      updatedData.categories.forEach(cat => {
-        cat.items.forEach(item => {
-          if (item.finalRating) {
-            total += parseFloat(item.finalRating);
-            count++;
-          }
-        });
-      });
-      updatedData.finalRating = count > 0 ? (total / count).toFixed(2) : 0;
+      // Recalculate final rating using weighted formula
+      updatedData.finalRating = calculateFinalRating(updatedData.categories).toFixed(2);
 
       setAppraisalData(updatedData);
     }
@@ -217,7 +227,7 @@ const ViewAppraisalDetails = () => {
             <div className="flex items-center gap-4 mt-4 bg-white w-full rounded-2xl shadow-md">
               <div className="w-full">
                 <div className="h-full w-full">
-                  <div className="overflow-x-auto overflow-y-auto w-full rounded-t-2xl">
+                  <div className="overflow-auto w-full rounded-t-2xl max-h-80 pb-4">
                     <table className="bg-white min-w-full">
                       <thead
                         className="text-gray-700 text-md py-10 font-semibold"
@@ -363,7 +373,7 @@ const ViewAppraisalDetails = () => {
 
             {/* Action Buttons */}
             <div
-              className="sticky bottom-0 bg-white border-t-4 px-8 py-4 flex justify-center gap-8 rounded-b-2xl"
+              className="sticky bottom-0 z-20 bg-white border-t-4 px-8 py-4 flex justify-center gap-8 rounded-b-2xl shadow-2xl"
               style={{ borderColor: theme.secondaryColor }}
             >
               {!isEditMode ? (

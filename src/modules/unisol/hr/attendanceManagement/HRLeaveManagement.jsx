@@ -114,17 +114,17 @@ const HRLeaveManagement = () => {
     }
   };
 
-  const handlePassToSuperAdmin = async (empId) => {
-    setActionLoading(`passedToSuperAdmin-${empId}`);
-    try {
-      await markLeaveApproval(empId, { status: "PassedToSuperAdmin", role });
-      getEmployeeLeaveList(pendingPage, pendingLimit, role);
-    } catch (error) {
-      console.error("Pass to Super Admin failed:", error);
-    } finally {
-      setActionLoading("");
-    }
-  };
+  // const handlePassToSuperAdmin = async (empId) => {
+  //   setActionLoading(`passedToSuperAdmin-${empId}`);
+  //   try {
+  //     await markLeaveApproval(empId, { status: "PassedToSuperAdmin", role });
+  //     getEmployeeLeaveList(pendingPage, pendingLimit, role);
+  //   } catch (error) {
+  //     console.error("Pass to Super Admin failed:", error);
+  //   } finally {
+  //     setActionLoading("");
+  //   }
+  // };
 
   const handleTeamApprove = async (id) => {
     setActionLoading(`teamApprove-${id}`);
@@ -172,10 +172,10 @@ const HRLeaveManagement = () => {
 
       <div className="w-full rounded-2xl h-auto bg-white">
         <div
-          className="flex flex-wrap items-center justify-between gap-4 py-4 px-8 rounded-t-xl"
+          className="flex flex-wrap items-center justify-between gap-4 py-4 px-4 sm:px-8 rounded-t-xl"
           style={{ backgroundColor: theme.secondaryColor }}
         >
-          <h1 className="text-[#252C58] text-xl whitespace-nowrap">
+          <h1 className="text-[#252C58] text-lg sm:text-xl">
             {showPending ? "Assigned Leave Details" : "Employee Leave Overview"}
           </h1>
           <div className="flex gap-3">
@@ -198,15 +198,16 @@ const HRLeaveManagement = () => {
           </div>
         </div>
 
-        <div className="h-[485px] overflow-y-auto pb-8">
+        <div className="h-auto overflow-y-auto pb-8">
           {loading ? (
             <div className="py-4 w-full flex items-center justify-center">
               <LoaderSpinner />
             </div>
           ) : showPending ? (
             isSuperAdmin ? (
-              <div className="h-[485px] overflow-y-auto pb-8">
+              <div className="w-full">
                 {teamPendingData?.leaves?.length > 0 ? (
+                  <div className="w-full overflow-x-auto">
                   <table className="min-w-[850px] w-full text-left">
                     <thead className="bg-gray-100">
                       <tr>
@@ -298,6 +299,7 @@ const HRLeaveManagement = () => {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 ) : (
                   <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                     No Team Leave Requests Found.
@@ -318,6 +320,7 @@ const HRLeaveManagement = () => {
             ) : (
               <>
                 {pendingData?.employees?.length > 0 ? (
+                  <div className="w-full overflow-x-auto">
                   <table className="min-w-[850px] w-full text-left">
                     <thead className="bg-gray-100">
                       <tr>
@@ -379,7 +382,7 @@ const HRLeaveManagement = () => {
                                   </button>
                                 </>
                               )}
-                              {list?.hrApprovalStatus === "Pending" && isHR && (
+                              {/* {list?.hrApprovalStatus === "Pending" && isHR && (
                                 <button
                                   className="bg-yellow-500 py-2 px-4 rounded-md text-white disabled:opacity-70"
                                   onClick={() => handlePassToSuperAdmin(list._id)}
@@ -389,7 +392,7 @@ const HRLeaveManagement = () => {
                                     ? "Passing..."
                                     : "Pass to Super Admin"}
                                 </button>
-                              )}
+                              )} */}
                             </div>
                           </td>
                           <td className="p-4">
@@ -403,6 +406,7 @@ const HRLeaveManagement = () => {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 ) : (
                   <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                     No Pending Leave Requests Found.
@@ -426,6 +430,7 @@ const HRLeaveManagement = () => {
           ) : (
             <>
               {summaryData?.employees?.length > 0 ? (
+                <div className="w-full overflow-x-auto">
                 <table className="min-w-[900px] w-full text-left">
                   <thead className="bg-gray-100">
                     <tr>
@@ -488,6 +493,7 @@ const HRLeaveManagement = () => {
                     ))}
                   </tbody>
                 </table>
+                </div>
               ) : (
                 <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                   No Employee Leave Data Found.
