@@ -115,6 +115,34 @@ const ExpenseSheet = () => {
     return `${day}|${month}|${year}`;
   };
 
+  const getCategoryName = (category) =>
+    typeof category === "object" ? category?.name : category;
+
+  const formatExpenseDetails = (row) => {
+    const c = row?.expenseCategory;
+    if (!c || typeof c !== "object") return "--";
+    if (c.name === "Travel") {
+      return [
+        c.modeOfTransport && `Mode: ${c.modeOfTransport}`,
+        c.placeVisited && `Place: ${c.placeVisited}`,
+        c.departure && `From: ${c.departure}`,
+        c.destination && `To: ${c.destination}`,
+        c.travelDate && `Travel Date: ${formatDate(c.travelDate)}`,
+      ].filter(Boolean).join(" | ") || "--";
+    }
+    if (c.name === "Food") {
+      return [
+        c.place && `Place: ${c.place}`,
+        c.mealType && `Meal: ${c.mealType}`,
+        c.attendees && `Attendees: ${c.attendees}`,
+      ].filter(Boolean).join(" | ") || "--";
+    }
+    return Object.entries(c)
+      .filter(([k, v]) => k !== "name" && v !== "" && v != null)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join(" | ") || "--";
+  };
+
   const downloadAsPDF = () => {
     console.log('expenseSheet:', expenseSheet);
     console.log('expenses:', expenseSheet?.months?.[0]?.expenses);
@@ -125,7 +153,7 @@ const ExpenseSheet = () => {
       return;
     }
 
-    const pdf = new jsPDF("p", "mm", "a4");
+    const pdf = new jsPDF("l", "mm", "a4");
     const marginX = 10;
     let yPosition = 15;
 
@@ -140,32 +168,35 @@ const ExpenseSheet = () => {
     pdf.text('Employee Details', marginX, yPosition);
     yPosition += 7;
 
+    const payPeriod = expenseSheet?.months?.[0]?.month
+      ? (() => {
+          const [month, year] = expenseSheet.months[0].month.split(" ");
+          return `${month} | ${year}`;
+        })()
+      : "N/A";
     const employeeDetails = [
-      ['Employee Name:', expenseSheet?.employeeName || 'N/A'],
-      ['Employee ID:', expenseSheet?.employeeId || 'N/A'],
-      ['Grade:', expenseSheet?.payrollGrade || 'N/A'],
-      ['Designation:', expenseSheet?.designation || 'N/A'],
-      ['Department:', expenseSheet?.department || 'N/A'],
-      ['Pay Period:', expenseSheet?.months?.[0]?.month ? (() => {
-        const [month, year] = expenseSheet.months[0].month.split(' ');
-        return `${month} | ${year}`;
-      })() : 'N/A'],
-      ['Status:', expenseSheet?.months?.[0]?.expenses?.[0]?.status || 'Pending'],
+      ["Employee Name:", expenseSheet?.employeeName || "N/A", "Department:", expenseSheet?.department || "N/A"],
+      ["Employee ID:", expenseSheet?.employeeId || "N/A", "Designation:", expenseSheet?.designation || "N/A"],
+      ["Grade:", expenseSheet?.payrollGrade || "N/A", "Pay Period:", payPeriod],
+      ["Status:", expenseSheet?.months?.[0]?.expenses?.[0]?.status || "Pending", "", ""],
     ];
 
     autoTable(pdf, {
       startY: yPosition,
       body: employeeDetails,
-      theme: 'plain',
+      theme: "plain",
       styles: {
         fontSize: 9,
         cellPadding: 2,
       },
       columnStyles: {
-        0: { fontStyle: 'bold', cellWidth: 50 },
-        1: { cellWidth: 'auto' },
+        0: { fontStyle: "bold", cellWidth: 35 },
+        1: { cellWidth: 90 },
+        2: { fontStyle: "bold", cellWidth: 30 },
+        3: { cellWidth: "auto" },
       },
       margin: { left: marginX, right: marginX },
+      tableWidth: "auto",
     });
 
     yPosition = pdf.lastAutoTable.finalY + 10;
@@ -181,9 +212,14 @@ const ExpenseSheet = () => {
       'Sr. No.',
       'Date',
       'Category',
-      'Per Day Allowance',
+      'Details',
+      'City',
+      'Allowance',
+      'Cash',
+      'Online',
       'Total',
-      'Status'
+      'Status',
+      'Remark'
     ];
 
     const expenses = expenseSheet?.months?.[0]?.expenses || [];
@@ -192,26 +228,34 @@ const ExpenseSheet = () => {
       ? expenses
         .filter(row => row.expenseId)
         .map((row, idx) => {
-          return [
+return [
             idx + 1,
             formatDate(row.date) || '--',
-            row.expenseCategory || '--',
+            getCategoryName(row.expenseCategory) || '--',
+            formatExpenseDetails(row),
+            row.city || '--',
             `Rs. ${row.perDayAllowance || '0.00'}`,
+            `Rs. ${row.amount?.cash ?? '0.00'}`,
+            `Rs. ${row.amount?.online ?? '0.00'}`,
             `Rs. ${row.total || '0.00'}`,
             row.status || 'Pending',
+            row.remark || '--',
           ];
         })
       : [];
 
     autoTable(pdf, {
       head: [tableColumn],
-      body: tableRows.length > 0 ? tableRows : [['No Expense Found', '', '', '', '', '']],
+      body: tableRows.length > 0 ? tableRows : [['No Expense Found', '', '', '', '', '', '', '', '', '', '']],
       startY: yPosition,
       margin: { left: marginX, right: marginX },
+      tableWidth: "auto",
       styles: {
-        fontSize: 8,
-        cellPadding: 3,
+        fontSize: 7,
+        cellPadding: 2,
         halign: 'center',
+        valign: "middle",
+        overflow: "linebreak",
       },
       headStyles: {
         fillColor: [41, 128, 185],
@@ -220,15 +264,20 @@ const ExpenseSheet = () => {
         halign: 'center',
       },
       columnStyles: {
-        0: { halign: 'center', cellWidth: 15 },
-        1: { cellWidth: 25 },
-        2: { cellWidth: 30 },
-        3: { cellWidth: 30 },
-        4: { cellWidth: 25 },
-        5: { halign: 'center', cellWidth: 25 },
+        0: { halign: 'center', cellWidth: 8 },
+        1: { cellWidth: 18 },
+        2: { cellWidth: 16 },
+        3: { halign: "left", cellWidth: 60 },
+        4: { cellWidth: 18 },
+        5: { halign: "right", cellWidth: 16 },
+        6: { halign: "right", cellWidth: 14 },
+        7: { halign: "right", cellWidth: 14 },
+        8: { halign: "right", cellWidth: 16 },
+        9: { halign: 'center', cellWidth: 16 },
+        10: { halign: "left", cellWidth: "auto" },
       },
       didParseCell: function (data) {
-        if (data.column.index === 5 && data.section === 'body') {
+        if (data.column.index === 9 && data.section === 'body') {
           const status = data.cell.raw?.toLowerCase();
           if (status === 'approved') {
             data.cell.styles.textColor = [5, 150, 105];
@@ -538,9 +587,14 @@ const ExpenseSheet = () => {
                       <th className="p-4 text-left font-semibold">Sr. No.</th>
                       <th className="p-4 text-left font-semibold">Date</th>
                       <th className="p-4 text-left font-semibold">Expense Category</th>
+                      <th className="p-4 text-left font-semibold">Details</th>
+                      <th className="p-4 text-left font-semibold">City</th>
                       <th className="p-4 text-left font-semibold">Per Day Allowance (₹)</th>
+                      <th className="p-4 text-left font-semibold">Cash (₹)</th>
+                      <th className="p-4 text-left font-semibold">Online (₹)</th>
                       <th className="p-4 text-left font-semibold">Total (₹)</th>
                       <th className="p-4 text-left font-semibold">Status</th>
+                      <th className="p-4 text-left font-semibold">Remark</th>
                       <th className="p-4 text-left font-semibold">Action</th>
                     </tr>
                   </thead>
@@ -553,17 +607,29 @@ const ExpenseSheet = () => {
                             key={idx}
                             className="border-b border-gray-100 hover:bg-blue-50 transition-colors duration-200"
                           >
-                            <td className="p-4 text-gray-700 font-medium text-center pr-12">
+<td className="p-4 text-gray-700 font-medium text-center pr-12">
                               {idx + 1}
                             </td>
                             <td className="p-4 text-gray-700">
                               {formatDate(row.date) || "--"}
                             </td>
                             <td className="p-4 text-gray-700">
-                              {row.expenseCategory}
+                              {getCategoryName(row.expenseCategory) || "--"}
+                            </td>
+                            <td className="p-4 text-gray-700 min-w-[260px] whitespace-normal break-words">
+                              {formatExpenseDetails(row)}
+                            </td>
+                            <td className="p-4 text-gray-700">
+                              {row.city || "--"}
                             </td>
                             <td className="p-4 text-gray-700">
                               ₹{row.perDayAllowance || "0.00"}
+                            </td>
+                            <td className="p-4 text-gray-700">
+                              ₹{row.amount?.cash ?? "0.00"}
+                            </td>
+                            <td className="p-4 text-gray-700">
+                              ₹{row.amount?.online ?? "0.00"}
                             </td>
                             <td className="p-4 text-gray-700">
                               ₹{row.total || "0.00"}
@@ -575,6 +641,9 @@ const ExpenseSheet = () => {
                               >
                                 {row.status}
                               </span>
+                            </td>
+                            <td className="p-4 text-gray-700">
+                              {row.remark || "--"}
                             </td>
                             <td className="p-8 relative">
                               <IconButton onClick={() => handleView(row)}>
@@ -588,7 +657,7 @@ const ExpenseSheet = () => {
                         ) : (
                           <tr key={idx}>
                             <td
-                              colSpan={7}
+colSpan={12}
                               className="p-4 text-center text-gray-500"
                             >
                               {row?.message || "No Data Available"}
@@ -619,7 +688,7 @@ const ExpenseSheet = () => {
                     <tr>
                       <td
                         className="p-4 text-right font-bold text-gray-800"
-                        colSpan={6}
+                        colSpan={11}
                         style={{
                           background: `linear-gradient(135deg, ${theme.highlightColor}20 0%, #f8fafc 100%)`,
                         }}

@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { Tab } from "@mui/material";
+import { Tab, useMediaQuery } from "@mui/material";
 import { TabContext } from "@mui/lab";
 import { TabList } from "@mui/lab";
 import { TabPanel } from "@mui/lab";
@@ -16,6 +16,10 @@ import LeaveSummary from "./Components/LeaveSummary";
 const LeaveManagementDetails = () => {
   const [value, setValue] = useState("2");
   const isEmployeeLogin = sessionStorage.getItem("isEmployeeLogin");
+  
+  // Screen size check for responsive tabs
+  const isSmallScreen = useMediaQuery("(max-width: 900px)");
+
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -40,6 +44,8 @@ const LeaveManagementDetails = () => {
       )}
       <Box sx={{ width: "100%", typography: "body1" }}>
         <TabContext value={value}>
+          
+          {/* ================= UPDATED RESPONSIVE TAB LIST ================= */}
           <Box
             sx={{
               width: "100%",
@@ -47,58 +53,104 @@ const LeaveManagementDetails = () => {
               borderColor: "divider",
               borderRadius: 4,
               backgroundColor: "white",
-              height: 60,
               marginBottom: 2,
+              overflow: "hidden", // Prevents border-radius breaking on scroll
             }}
           >
             <TabList
               onChange={handleChange}
-              centered
+              variant="scrollable"
+              scrollButtons="auto"
+              allowScrollButtonsMobile
+              centered={!isSmallScreen} // Centered only on desktop, scrollable on mobile
               sx={{
-                width: "100%",
-                height: 60,
-                display: "flex",
-                justifyContent: "space-around",
-                alignItems: "center",
-                paddingLeft: 8,
-                paddingRight: 8,
+                minHeight: "48px",
                 "& .MuiTabs-indicator": {
                   height: "4px",
                   borderRadius: "6px 6px 0 0",
-                  background:
-                    "linear-gradient(90deg, #6a11cb 0%, #2575fc 100%)",
+                  background: "linear-gradient(90deg, #6a11cb 0%, #2575fc 100%)",
                   transition: "all 0.3s",
                 },
                 "& .Mui-selected": {
                   color: "#2575fc",
                   fontWeight: "bold",
                 },
+                "& .MuiTabs-scroller": {
+                  "&::-webkit-scrollbar": { height: 4 },
+                  "&::-webkit-scrollbar-thumb": { backgroundColor: "#ccc", borderRadius: 2 },
+                },
               }}
             >
-              <Tab label="Calender" value="1" sx={{ flex: 1, minWidth: 0 }} />
-              <Tab
-                label="Status & Approval"
-                value="2"
-                sx={{ flex: 1, minWidth: 0 }}
+              <Tab 
+                label="Calendar" 
+                value="1" 
+                sx={{ 
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
+                }} 
               />
               <Tab
-                label="Leave Summary"
+                label={isSmallScreen ? "Status" : "Status & Approval"}
+                value="2"
+                sx={{ 
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
+                }}
+              />
+              <Tab
+                label={isSmallScreen ? "Summary" : "Leave Summary"}
                 value="3"
-                sx={{ flex: 1, minWidth: 0 }}
+                sx={{ 
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
+                }}
               />
               <Tab
                 iconPosition="start"
-                label="Holidays List"
+                label={isSmallScreen ? "Holidays" : "Holidays List"}
                 value="4"
-                sx={{ flex: 1, minWidth: 0 }}
+                sx={{ 
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
+                }}
               />
               <Tab
-                label="Team Leaves"
+                label={isSmallScreen ? "Team" : "Team Leaves"}
                 value="5"
-                sx={{ flex: 1, minWidth: 0 }}
+                sx={{ 
+                  flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
+                }}
               />
             </TabList>
           </Box>
+          {/* ================= UPDATED RESPONSIVE TAB LIST END ================= */}
+
           <TabPanel style={{ padding: 0 }} value="1">
             <CalenderLeaves />
           </TabPanel>

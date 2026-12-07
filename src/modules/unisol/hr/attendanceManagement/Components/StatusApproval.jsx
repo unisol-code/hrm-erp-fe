@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { IoMdClose, IoMdCheckmarkCircleOutline, IoMdCreate, IoMdEye, IoMdCalendar, IoMdTime, IoMdDocument, IoMdBusiness } from "react-icons/io";
 import { MdPending } from "react-icons/md";
+import { FaUserTie } from "react-icons/fa";
+import { Eye } from "lucide-react";
+import { FaEdit } from "react-icons/fa";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
@@ -116,9 +119,9 @@ const StatusAndApproval = () => {
     };
 
     return (
-        <div className="w-full rounded-2xl mt-4 h-[570px] bg-white shadow-md">
+        <div className="w-full rounded-2xl mt-4 min-h-[420px] md:h-[570px] bg-white shadow-md">
             {loading ? (
-                <div className="w-full h-full flex items-center justify-center">
+                <div className="w-full min-h-[320px] md:h-full flex items-center justify-center">
                     <LoaderSpinner />
                 </div>
             ) : (
@@ -126,15 +129,15 @@ const StatusAndApproval = () => {
                     
                 {/* Header */}
                 <div
-                    className="py-4 px-8 flex items-center justify-between gap-4"
+                    className="py-4 px-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     style={{ backgroundColor: theme.secondaryColor }}
                 >
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                         <h1 className="text-black/80 text-lg font-semibold">
                             Status & Approval
                         </h1>
 
-                        <p className="text-sm text-gray-600 font-medium mt-0.5">
+                        <p className="text-sm text-gray-600 font-medium mt-0.5 break-words">
                             Employee: {employeeLeaveStatusAndApproval?.[0]?.employeeName || "Employee"}
                         </p>
                     </div>
@@ -142,7 +145,7 @@ const StatusAndApproval = () => {
                     <select
                         value={selectedYear}
                         onChange={(e) => setSelectedYear(Number(e.target.value))}
-                        className="border border-gray-300 rounded-md px-3 py-1.5 bg-white text-gray-700 text-sm font-medium focus:outline-none focus:ring-2"
+                        className="border border-gray-300 rounded-md px-3 py-2 bg-white text-gray-700 text-sm font-medium focus:outline-none focus:ring-2 w-full sm:w-auto"
                         style={{ "--tw-ring-color": theme.primaryColor }}
                     >
                         {years.map((year) => (
@@ -155,84 +158,120 @@ const StatusAndApproval = () => {
 
 
                 {/* Table Section */}
-                <div className="flex-1 overflow-y-auto">
+                <div className="flex-1 overflow-auto">
                     {employeeLeaveStatusAndApproval?.length > 0 ? (
-                        <table className="min-w-full text-left border-collapse">
-                            <thead className="sticky top-0 bg-gray-100 text-gray-700 shadow-sm">
-                                <tr>
-                                    <th className="font-semibold px-4 py-3">Leave Date</th>
-                                    <th className="font-semibold px-4 py-3">Leave Type</th>
-                                    <th className="font-semibold px-4 py-3">Reason</th>
-                                    <th className="font-semibold px-4 py-3">Status</th>
-                                  
+                        <div className="min-w-full">
+                            <table className="hidden md:table min-w-full text-left border-collapse">
+                                <thead className="sticky top-0 bg-gray-100 text-gray-700 shadow-sm z-10">
+                                    <tr>
+                                        <th className="font-semibold px-4 py-3">Leave Date</th>
+                                        <th className="font-semibold px-4 py-3">Leave Type</th>
+                                        <th className="font-semibold px-4 py-3">Reason</th>
+                                        <th className="font-semibold px-4 py-3">Status</th>
                                         <th className="font-semibold px-4 py-3">Action</th>
-                                   
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {employeeLeaveStatusAndApproval.map((leave) => (
-                                    <tr
-                                        key={leave._id}
-                                        className="border-b hover:bg-gray-50 transition"
-                                    >
-                                        <td className="px-4 py-3 font-medium text-gray-800">
-                                            {formatDateDisplay(leave.startDate)} –{" "}
-                                            {formatDateDisplay(leave.endDate)}
-                                        </td>
-                                        <td className="px-4 py-3 text-gray-700">{leave.leaveType}</td>
-                                        <td className="px-4 py-3 text-gray-600 line-clamp-1 max-w-[200px]">{leave.reason}</td>
-                                        <td className="px-4 py-3">
-                                            {leave.status === "Approve" ? (
-                                                <span className="inline-flex items-center gap-1 px-3 py-1 text-sm rounded-full bg-green-100 text-green-700 font-medium">
-                                                    <IoMdCheckmarkCircleOutline className="text-lg" />
-                                                    Approved
-                                                </span>
-                                            ) : leave.status === "Reject" ? (
-                                                <span className="inline-flex items-center gap-1 px-3 py-1 text-sm rounded-full bg-red-100 text-red-700 font-medium">
-                                                  <IoMdClose className="text-lg"/>
-                                                  Rejected
-                                                </span>
-                                            ) : (
-                                                <span className="inline-flex items-center gap-1 px-3 py-1 text-sm rounded-full bg-yellow-100 text-yellow-700 font-medium">
-                                                <MdPending className="text-lg"/>
-                                                    Pending
-                                                </span>
-                                            )}
-                                        </td>
-                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {employeeLeaveStatusAndApproval.map((leave) => (
+                                        <tr
+                                            key={leave._id}
+                                            className="border-b hover:bg-gray-50 transition"
+                                        >
+                                            <td className="px-4 py-3 font-medium text-gray-800 whitespace-nowrap">
+                                                {formatDateDisplay(leave.startDate)} –{" "}
+                                                {formatDateDisplay(leave.endDate)}
+                                            </td>
+                                            <td className="px-4 py-3 text-gray-700">{leave.leaveType}</td>
+                                            <td className="px-4 py-3 text-gray-600 max-w-[260px]">
+                                                <span className="line-clamp-2 break-words">{leave.reason}</span>
+                                            </td>
                                             <td className="px-4 py-3">
-                                                <div className="flex items-center gap-2">
+                                                {statusBadge(leave.status)}
+                                            </td>
+                                            <td className="px-4 py-3">
+                                                <div className="flex items-center gap-1">
                                                     {isSuperAdmin && (
+                                                        <button
+                                                            aria-label="Edit"
+                                                            title="Edit"
+                                                            className="p-2 rounded-full hover:bg-yellow-100 hover:scale-105 transition-all duration-200"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                handleEdit(leave._id);
+                                                            }}
+                                                            style={{ color: theme.primaryColor }}
+                                                        >
+                                                            <FaEdit className="text-lg" />
+                                                        </button>
+                                                    )}
                                                     <button
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            handleEdit(leave._id);
-                                                        }}
-                                                        className="p-2 rounded-md text-blue-600 hover:bg-blue-50 hover:text-blue-800 transition"
-                                                        title="Edit"
-                                                    >
-                                                        <IoMdCreate className="text-lg" />
-                                                    </button>
-                                                         )}
-                                                    <button
+                                                        aria-label="View"
+                                                        title="View"
+                                                        className="p-2 rounded-full hover:bg-yellow-100 hover:scale-105 transition-all duration-200"
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             handleView(leave._id);
                                                         }}
-                                                        className="p-2 rounded-md text-green-600 hover:bg-green-50 hover:text-green-800 transition"
-                                                        title="View"
+                                                        style={{ color: theme.primaryColor }}
                                                     >
-                                                        <IoMdEye className="text-lg" />
+                                                        <Eye className="text-lg" />
                                                     </button>
                                                 </div>
                                             </td>
-                                   
-                                    </tr>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+
+                            <div className="md:hidden p-3 space-y-3">
+                                {employeeLeaveStatusAndApproval.map((leave) => (
+                                    <div key={leave._id} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-semibold text-gray-800 break-words">
+                                                    {formatDateDisplay(leave.startDate)} – {formatDateDisplay(leave.endDate)}
+                                                </p>
+                                                <p className="text-xs text-gray-500 mt-0.5">{leave.leaveType}</p>
+                                            </div>
+                                            <div className="shrink-0">{statusBadge(leave.status)}</div>
+                                        </div>
+                                        <p className="text-sm text-gray-600 mt-3 break-words">
+                                            {leave.reason || "N/A"}
+                                        </p>
+                                        <div className="mt-3 flex items-center justify-end gap-1">
+                                            {isSuperAdmin && (
+                                                <button
+                                                    aria-label="Edit"
+                                                    title="Edit"
+                                                    className="p-2 rounded-full hover:bg-yellow-100 hover:scale-105 transition-all duration-200"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleEdit(leave._id);
+                                                    }}
+                                                    style={{ color: theme.primaryColor }}
+                                                >
+                                                    <IoMdCreate className="text-lg" />
+                                                </button>
+                                            )}
+                                            <button
+                                                aria-label="View"
+                                                title="View"
+                                                className="p-2 rounded-full hover:bg-yellow-100 hover:scale-105 transition-all duration-200"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleView(leave._id);
+                                                }}
+                                                style={{ color: theme.primaryColor }}
+                                            >
+                                                <IoMdEye className="text-lg" />
+                                            </button>
+                                        </div>
+                                    </div>
                                 ))}
-                            </tbody>
-                        </table>
+                            </div>
+                        </div>
                     ) : (
-                        <div className="h-full flex flex-col items-center justify-center text-gray-500 text-xl font-medium">
+                        <div className="h-full min-h-[240px] flex flex-col items-center justify-center text-gray-500 text-base sm:text-xl font-medium px-4 text-center">
                             <p>No leave requests found.</p>
                         </div>
                     )}
@@ -300,14 +339,24 @@ const StatusAndApproval = () => {
                                     <InfoTile icon={IoMdCalendar} label="To Date" value={formatDateDisplay(leaveForView.toDate)} />
                                     <InfoTile icon={IoMdCalendar} label="Applied On" value={formatDateDisplay(leaveForView.appliedDate)} />
                                     <InfoTile icon={IoMdBusiness} label="Department" value={leaveForView.employee?.department} />
+                                    <InfoTile
+                                        icon={FaUserTie} 
+                                        label="Apply To"
+                                        value={leaveForView.applyTo?.fullName || "N/A"}
+                                    />
+                                    <InfoTile
+                                        icon={FaUserTie}
+                                        label="Apply To Designation"
+                                        value={leaveForView.applyTo?.designation || "N/A"}
+                                    />
                                 </div>
                             </div>
 
                             {/* Reason */}
                             <div className="space-y-2">
                                 <h3 className="text-sm font-semibold text-gray-700">Reason</h3>
-                                <div className="rounded-xl bg-gray-50 border border-gray-100 p-3">
-                                    <p className="text-sm text-gray-700 whitespace-pre-line">
+                                <div className="rounded-xl bg-gray-50 border border-gray-100 p-3 overflow-hidden">
+                                    <p className="text-sm text-gray-700 whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                                         {leaveForView.reason || "No reason provided"}
                                     </p>
                                 </div>
@@ -343,7 +392,7 @@ const StatusAndApproval = () => {
                                                             </span>
                                                         )}
                                                         {step.remarks && (
-                                                            <span className="text-xs text-gray-600 mt-1 whitespace-pre-line">
+                                                            <span className="text-xs text-gray-600 mt-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                                                                 {step.remarks}
                                                             </span>
                                                         )}
@@ -395,28 +444,30 @@ const StatusAndApproval = () => {
                                 size="small"
                                 margin="dense"
                             />
-                            <div className="grid grid-cols-2 gap-3">
-                                <TextField
-                                    label="From Date"
-                                    type="date"
-                                    value={formatDateInput(editData.fromDate)}
-                                    onChange={(e) => setEditData({ ...editData, fromDate: e.target.value })}
-                                    fullWidth
-                                    size="small"
-                                    margin="dense"
-                                    inputProps={{ min: "2020-01-01" }}
-                                />
-                                <TextField
-                                    label="To Date"
-                                    type="date"
-                                    value={formatDateInput(editData.toDate)}
-                                    onChange={(e) => setEditData({ ...editData, toDate: e.target.value })}
-                                    fullWidth
-                                    size="small"
-                                    margin="dense"
-                                    inputProps={{ min: "2020-01-01" }}
-                                />
-                            </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <TextField
+                                        label="From Date"
+                                        type="date"
+                                        value={formatDateInput(editData.fromDate)}
+                                        onChange={(e) => setEditData({ ...editData, fromDate: e.target.value })}
+                                        fullWidth
+                                        size="small"
+                                        margin="dense"
+                                        inputProps={{ min: "2020-01-01" }}
+                                        InputLabelProps={{ shrink: true }}
+                                    />
+                                    <TextField
+                                        label="To Date"
+                                        type="date"
+                                        value={formatDateInput(editData.toDate)}
+                                        onChange={(e) => setEditData({ ...editData, toDate: e.target.value })}
+                                        fullWidth
+                                        size="small"
+                                        margin="dense"
+                                        inputProps={{ min: "2020-01-01" }}
+                                        InputLabelProps={{ shrink: true }}
+                                    />
+                                </div>
                             <TextField
                                 label="Reason"
                                 value={editData.reason || ""}
