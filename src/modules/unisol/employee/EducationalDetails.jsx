@@ -88,7 +88,7 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
   });
 
   return (
-    <div className="flex  flex-col bg-white px-8 pt-4 pb-6 rounded-2xl">
+    <div className="flex flex-col bg-white px-4 pt-4 pb-6 rounded-2xl md:px-8">
       <form onSubmit={formik.handleSubmit}>
         <div className="flex flex-col py-8 gap-4 items-center">
           <h2 className="text-2xl font-bold">Educational Details</h2>
@@ -97,15 +97,15 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-6 ">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
           <div className="col-span-1 flex flex-col gap-6">
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Program Selection</label>
               <div className="flex-col">
                 <select
                   type="text"
                   placeholder="UG/PG"
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="programSelection"
                   value={formik.values.programSelection}
                   onChange={(e) => {
@@ -129,13 +129,13 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
               </div>
             </div>
 
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Degree</label>
               <div className="flex-col">
                 <input
                   type="text"
                   placeholder=""
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="degree"
                   value={formik.values.degree}
                   onChange={formik.handleChange}
@@ -147,13 +147,13 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
                 ) : null}
               </div>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Starting Date</label>
               <div className="flex-col">
                 <input
                   type="date"
                   placeholder=""
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="startingDate"
                   value={formik.values.startingDate}
                   onChange={formik.handleChange}
@@ -165,13 +165,13 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
                 ) : null}
               </div>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Year</label>
               <div className="flex-col">
                 <input
                   type="text"
                   placeholder=""
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="year"
                   value={formik.values.year}
                   onChange={formik.handleChange}
@@ -183,7 +183,7 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
                 ) : null}
               </div>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Document <span className="text-center" > * </span></label>
               <div className="flex-col">
                 <input
@@ -225,13 +225,13 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
             </div>
           </div>
           <div className="col-span-1 flex flex-col gap-6">
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Specialization</label>
               <div className="flex-col">
                 <select
                   type="text"
                   placeholder=""
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="specialization"
                   value={formik.values.specialization}
                   onChange={formik.handleChange}
@@ -250,13 +250,13 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
                 ) : null}
               </div>
             </div>
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Institute</label>
               <div className="flex-col">
                 <input
                   type="text"
                   placeholder=""
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="institute"
                   value={formik.values.institute}
                   onChange={formik.handleChange}
@@ -269,13 +269,13 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
               </div>
             </div>
 
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Ending Date</label>
               <div className="flex-col">
                 <input
                   type="date"
                   placeholder=""
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="endingDate"
                   value={formik.values.endingDate}
                   onChange={formik.handleChange}
@@ -288,13 +288,13 @@ const EducationalDetails = ({ closeDialog, educationalDetails }) => {
               </div>
             </div>
 
-            <div className="flex justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <label className="text-black">Grade</label>
               <div className="flex-col">
                 <input
                   type="text"
                   placeholder=""
-                  className="border border-gray-400 h-[40px] w-[240px] px-2 rounded-md"
+                  className="border border-gray-400 h-[40px] w-full px-2 rounded-md sm:w-[240px]"
                   name="grade"
                   value={formik.values.grade}
                   onChange={formik.handleChange}

@@ -98,3 +98,17 @@ body {
   display: table-cell;
 }
 
+
+/* Mobile: MUI dialogs span the viewport width and dock to the bottom */
+@media (max-width: 767px) {
+  .MuiDialog-container {
+    align-items: flex-end !important;
+  }
+  .MuiDialog-paper {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100% - 24px) !important;
+    border-radius: 0 !important;
+  }
+}

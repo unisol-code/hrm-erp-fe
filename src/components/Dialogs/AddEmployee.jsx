@@ -203,37 +203,37 @@ console.log("formik  errors:",formik.errors);
   return (
     <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50 h-screen w-screen">
       <div className=" flex justify-center items-center">
-        <div className=" bg-white rounded-xl shadow-lg w-[1130px] h-[650px] scrollbar-hide overflow-hidden">
+        <div className=" bg-white rounded-xl shadow-lg w-[96vw] max-w-[1130px] h-[90vh] max-h-[650px] scrollbar-hide overflow-hidden">
           <div
             className="w-full flex items-center justify-between h-[100px] sticky top-0 z-10 "
             style={{ backgroundImage: `url(${ABSTRACT})` }}
           >
-            <h1 className="text-[#000000] ml-10 text-2xl font-semibold">
+            <h1 className="text-[#000000] ml-4 md:ml-10 text-xl md:text-2xl font-semibold">
               Add New Employee
             </h1>
 
             <button onClick={onClose}>
-              <IoMdClose size={32} className="cursor-pointer mr-8" />
+              <IoMdClose size={32} className="cursor-pointer mr-4 md:mr-8" />
             </button>
           </div>
 
-          <div className="h-full overflow-y-scroll rounded-lg p-8 mx-auto pb-[100px]">
+          <div className="h-full overflow-y-scroll rounded-lg p-4 md:p-8 mx-auto pb-[100px]">
             {/* Instruction */}
             <p className="mb-6 text-gray-600">
               Please fill out the following details to add a new employee to the
               system.
             </p>
             <form className="space-y-6" onSubmit={formik.handleSubmit}>
-              <div className="grid grid-cols-2">
-                <div className="flex flex-col gap-y-10 px-8">
-                  <div className="flex items-center justify-between">
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                <div className="flex flex-col gap-y-6 px-0 md:gap-y-10 md:px-8">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Candidate ID:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base border rounded-lg border-gray-300  "
+                        className="w-full max-w-[306px] h-[47px] text-base border rounded-lg border-gray-300  "
                         name="empId"
                         value={formik.values.empId}
                         onChange={formik.handleChange}
@@ -246,12 +246,12 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Qualification:
                     </label>
                     <div className="flex-col space-y-1">
-                      <div className="flex flex-wrap gap-2 mt-1 w-[306px] h-[47px]">
+                      <div className="flex flex-wrap gap-2 mt-1 w-full max-w-[306px] h-[47px]">
                         {["SSC", "HSC", "UG", "PG", "PHD", "Diploma"].map(
                           (qualification) => (
                             <label key={qualification}>
@@ -293,7 +293,7 @@ console.log("formik  errors:",formik.errors);
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">Company:</label>
                     <div className="flex-col">
                       <select
@@ -301,7 +301,7 @@ console.log("formik  errors:",formik.errors);
                         value={formik.values.company}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                       >
                         <option value="" disabled selected>
                           Select Company
@@ -319,11 +319,11 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="col-span-2 flex items-center justify-between">
+                  <div className="col-span-1 md:col-span-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">Current Address:</label>
                     <div className="flex-col">
                       <textarea
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2 "
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2 "
                         name="currentAddress"
                         value={formik.values.currentAddress}
                         onChange={formik.handleChange}
@@ -337,11 +337,11 @@ console.log("formik  errors:",formik.errors);
                     </div>
                   </div>
 
-                  <div className="col-span-2 flex items-center justify-between">
+                  <div className="col-span-1 md:col-span-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">Permanent Address:</label>
                     <div className="flex">
                       <textarea
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2 "
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2 "
                         name="permanentAddress"
                         value={formik.values.permanentAddress}
                         onChange={formik.handleChange}
@@ -356,13 +356,13 @@ console.log("formik  errors:",formik.errors);
                   </div>
 
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">Country:</label>
                     <div className="flex-col">
                       <input
                         type="text"
                         name="country"
-                        className="rounded-lg px-3 py-2 w-[306px] border-2 border-gray-300 bg-gray-100"
+                        className="rounded-lg px-3 py-2 w-full max-w-[306px] border-2 border-gray-300 bg-gray-100"
                         value={formik.values.country}
                         readOnly
                         placeholder="Country"
@@ -374,13 +374,13 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="col-span-2 flex items-center justify-between">
+                  <div className="col-span-1 md:col-span-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold">State:</label>
                     <div className="flex-col">
                       <input
                         type="text"
                         name="state"
-                        className="rounded-lg px-3 py-2 w-[306px] border-2 border-gray-300 bg-gray-100"
+                        className="rounded-lg px-3 py-2 w-full max-w-[306px] border-2 border-gray-300 bg-gray-100"
                         value={formik.values.state}
                         readOnly
                         placeholder="State"
@@ -392,12 +392,12 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">City:</label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2 bg-gray-100"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2 bg-gray-100"
                         name="city"
                         value={formik.values.city}
                         readOnly
@@ -408,14 +408,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Phone Number:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="phoneNumber"
                         value={formik.values.phoneNumber}
                         onChange={formik.handleChange}
@@ -429,14 +429,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Emergency No:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="emergencyNumber"
                         value={formik.values.emergencyNumber}
                         onChange={formik.handleChange}
@@ -450,14 +450,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Official E-Mail Id:
                     </label>
                     <div className="flex-col">
                       <input
                         type="email"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="officialEmailId"
                         value={formik.values.officialEmailId}
                         onChange={formik.handleChange}
@@ -471,7 +471,7 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="col-span-2 flex items-center justify-between">
+                  <div className="col-span-1 md:col-span-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold">Department:</label>
                     <div className="flex-col">
                       <select
@@ -479,7 +479,7 @@ console.log("formik  errors:",formik.errors);
                         value={formik.values.department}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                       >
                         <option value="" disabled selected>
                           Select Department
@@ -497,12 +497,12 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">Salary:</label>
                     <div className="flex-col">
                       <input
                         type="number"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="salary"
                         value={formik.values.salary}
                         onChange={formik.handleChange}
@@ -515,14 +515,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Aadhar Card:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="aadharCard"
                         value={formik.values.aadharCard}
                         onChange={formik.handleChange}
@@ -535,14 +535,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Bank Account Name:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="bankAccountName"
                         value={formik.values.bankAccountName}
                         onChange={formik.handleChange}
@@ -556,14 +556,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Branch Name:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="branchName"
                         value={formik.values.branchName}
                         onChange={formik.handleChange}
@@ -579,7 +579,7 @@ console.log("formik  errors:",formik.errors);
                  
                 </div>
 
-                <div className="flex flex-col gap-y-10 px-10">
+                <div className="flex flex-col gap-y-6 px-0 md:gap-y-10 md:px-10">
                   <div className="flex items-center justify-between ">
                     <label className="font-semibold text-black">
                       Employee Name:
@@ -587,7 +587,7 @@ console.log("formik  errors:",formik.errors);
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base border rounded-lg border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base border rounded-lg border-gray-300 px-3 py-2"
                         name="employeeName"
                         value={formik.values.employeeName}
                         onChange={formik.handleChange}
@@ -606,7 +606,7 @@ console.log("formik  errors:",formik.errors);
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="grade"
                         value={formik.values.grade}
                         onChange={formik.handleChange}
@@ -626,7 +626,7 @@ console.log("formik  errors:",formik.errors);
                     <div className="flex-col">
                       <input
                         type="date"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="birthDate"
                         value={formik.values.birthDate}
                         onChange={formik.handleChange}
@@ -639,11 +639,11 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold">Marital Status:</label>
                     <div className="flex-col">
                       <select
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="maritalStatus"
                         value={formik.values.maritalStatus}
                         onChange={formik.handleChange}
@@ -663,12 +663,12 @@ console.log("formik  errors:",formik.errors);
                   </div>
 
                   {formik.values.maritalStatus === "Married" && (
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <label className="font-semibold">Anniversary Date:</label>
                       <div className="flex-col">
                         <input
                           type="date"
-                          className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                          className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                           name="anniversaryDate"
                           value={formik.values.anniversaryDate}
                           onChange={formik.handleChange}
@@ -684,14 +684,14 @@ console.log("formik  errors:",formik.errors);
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Zip Code:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className=" w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className=" w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="zipCode"
                         value={formik.values.zipCode}
                         onChange={handleZipcodeChange}
@@ -705,27 +705,27 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Alternate Ph No.:
                     </label>
                     <input
                       type="text"
-                      className=" w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                      className=" w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                       name="alternatePhoneNumber"
                       value={formik.values.alternatePhoneNumber}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                     />
                   </div>
-                  <div className="col-span-2 flex items-center justify-between">
+                  <div className="col-span-1 md:col-span-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold">
                       Relation with Person:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="relationWithPerson"
                         value={formik.values.relationWithPerson}
                         onChange={formik.handleChange}
@@ -739,14 +739,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Personal Mail Id:
                     </label>
                     <div className="flex-col">
                       <input
                         type="email"
-                        className=" w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className=" w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="personalEmailId"
                         value={formik.values.personalEmailId}
                         onChange={formik.handleChange}
@@ -760,14 +760,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Job Title:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className=" w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className=" w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="jobTitle"
                         value={formik.values.jobTitle}
                         onChange={formik.handleChange}
@@ -780,7 +780,7 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Employee Type:{" "}
                     </label>
@@ -790,7 +790,7 @@ console.log("formik  errors:",formik.errors);
                         value={formik.values.employeeType}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                       >
                         <option value="" disabled selected>
                           Select Employee Type
@@ -809,12 +809,12 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold">Start Date:</label>
                     <div className="flex-col">
                       <input
                         type="date"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="startDate"
                         value={formik.values.startDate}
                         onChange={formik.handleChange}
@@ -827,14 +827,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Pan Card:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className=" w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className=" w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="panCard"
                         value={formik.values.panCard}
                         onChange={formik.handleChange}
@@ -847,14 +847,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Bank Name:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className=" w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className=" w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="bankName"
                         value={formik.values.bankName}
                         onChange={formik.handleChange}
@@ -867,14 +867,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Account No.:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className=" w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className=" w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="accountNumber"
                         value={formik.values.accountNumber}
                         onChange={formik.handleChange}
@@ -888,14 +888,14 @@ console.log("formik  errors:",formik.errors);
                       ) : null}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       Password:
                     </label>
                     <div className="flex-col">
                       <input
                         type="password" // Change this to 'password' to mask input
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300 px-3 py-2"
                         name="empPassword" // Ensure the name matches the formik field
                         value={formik.values.empPassword}
                         onChange={formik.handleChange}
@@ -910,14 +910,14 @@ console.log("formik  errors:",formik.errors);
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <label className="font-semibold text-black">
                       IFSC Code:
                     </label>
                     <div className="flex-col">
                       <input
                         type="text"
-                        className="w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
+                        className="w-full max-w-[306px] h-[47px] text-base rounded-lg border border-gray-300  px-3 py-2"
                         name="ifscCode"
                         value={formik.values.ifscCode}
                         onChange={formik.handleChange}

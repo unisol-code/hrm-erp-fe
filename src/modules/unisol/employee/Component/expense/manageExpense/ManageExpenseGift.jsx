@@ -105,7 +105,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
   return (
     <div className="pt-6 mt-2 pb-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaGift className="text-pink-500" /> Description Of Gift
           </label>
@@ -118,7 +118,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaUser className="text-blue-500" /> Receiver Name
           </label>
@@ -131,7 +131,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaRupeeSign className="text-yellow-600" /> Amount
           </label>
@@ -166,7 +166,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] col-span-1 flex items-center gap-2">
             <IoIosPaper className="text-indigo-500" />
             Apply to HR <span className="text-red-500">*</span>
@@ -211,7 +211,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             <div className="text-red-500 font-semibold flex justify-center mt-4 mb-2 text-lg">
               ***Limit Exceeded***
             </div>
-            <div className="grid grid-cols-3 items-start gap-4 mb-4">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-start mb-4">
               <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
                 <FaExclamationTriangle className="text-red-500" /> Limit Exceed
                 Explanation
@@ -226,7 +226,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             </div>
           </>
         )}
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaPaperclip className="text-gray-500" /> Attach Receipt
           </label>
@@ -242,7 +242,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
                 boxShadow: 1,
                 "&:hover": { backgroundColor: "#b3d8ee" },
               }}
-              className="w-[110px] h-[40px] px-2 rounded-xl !border-solid transition-all duration-200"
+              className="w-full max-w-[110px] h-[40px] px-2 rounded-xl !border-solid transition-all duration-200"
             >
               Upload
               <VisuallyHiddenInput
@@ -278,7 +278,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             )}
           </div>
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaFileInvoice className="text-orange-500" /> Bill Number
           </label>
@@ -292,7 +292,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             onWheel={(e) => e.target.blur()}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaPhone className="text-green-600" /> Receiver's No
           </label>
@@ -305,7 +305,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaRegStickyNote className="text-blue-400" /> Purpose
           </label>
@@ -318,7 +318,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaRegStickyNote className="text-blue-400" /> Remark
           </label>
@@ -331,7 +331,7 @@ const ManageExpenseGift = ({ formik, handleDataChange, foodLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaMapMarkerAlt className="text-blue-500" /> Place
           </label>

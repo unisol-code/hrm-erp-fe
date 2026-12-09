@@ -97,7 +97,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
         {
             isLoading ? (<div className="w-full py-4 flex justify-center"><LoaderSpinner /></div>) : (
             <div className="py-6 grid grid-cols-1 gap-6 text-sm">
-              <div className="grid grid-cols-3 items-start gap-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-start">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineClipboardList className="text-[#709EB1] text-lg" />
                   <span>Title</span>
@@ -107,7 +107,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 items-center gap-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineCalendar className="text-[#709EB1] text-lg" />
                   <span>Date</span>
@@ -121,7 +121,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 items-center gap-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineClock className="text-[#709EB1] text-lg" />
                   <span>Time</span>
@@ -131,7 +131,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 items-center gap-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineLocationMarker className="text-[#709EB1] text-lg" />
                   <span>Location</span>
@@ -142,7 +142,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
               </div>
 
               {meetLink && (
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                   <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                     <HiOutlineLink className="text-[#709EB1] text-lg" />
                     <span>Meet Link</span>
@@ -161,7 +161,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
                 </div>
               )}
 
-              <div className="grid grid-cols-3 items-start gap-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-start">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineUser className="text-[#709EB1] text-lg" />
                   <span>Organizer</span>
@@ -171,7 +171,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 items-start gap-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-start">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineUsers className="text-[#709EB1] text-lg" />
                   <span>Participants ({meetingData?.participants?.length || 0})</span>
@@ -189,7 +189,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 items-start gap-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-start">
                 <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                   <HiOutlineDocumentText className="text-[#709EB1] text-lg" />
                   <span>Description</span>
@@ -200,7 +200,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
               </div>
 
               {meetingData?.meetingType && (
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                   <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                     <HiOutlineClipboardList className="text-[#709EB1] text-lg" />
                     <span>Meeting Type</span>
@@ -212,7 +212,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
               )}
 
               {meetingData?.status && (
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                   <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                     <HiOutlineClipboardList className="text-[#709EB1] text-lg" />
                     <span>Status</span>
@@ -224,7 +224,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
               )}
 
               {meetingData?.createdAt && (
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                   <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                     <HiOutlineCalendar className="text-[#709EB1] text-lg" />
                     <span>Created At</span>
@@ -236,7 +236,7 @@ const ViewMeetingDetails = ({ openDialog, closeDialog, meeting, meetingId }) => 
               )}
 
               {meetingData?.updatedAt && (
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                   <div className="col-span-1 font-semibold flex items-center gap-2 text-gray-600">
                     <HiOutlineCalendar className="text-[#709EB1] text-lg" />
                     <span>Updated At</span>

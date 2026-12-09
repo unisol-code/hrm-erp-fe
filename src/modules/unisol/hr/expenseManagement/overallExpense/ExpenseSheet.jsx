@@ -333,7 +333,7 @@ return [
         ]}
       />
 
-      <div className="py-4 px-8 flex flex-col md:flex-row md:items-start rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full justify-between">
+      <div className="py-4 px-4 md:px-8 flex flex-col md:flex-row md:items-start rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full justify-between">
         <div className="flex items-center gap-3 flex-1">
           <Link
             to="/expensesheet"
@@ -341,7 +341,7 @@ return [
           >
             <FiArrowLeftCircle className="text-4xl text-black" />
           </Link>
-          <span className="text-2xl font-bold">Expense Sheet Submission</span>
+          <span className="text-xl md:text-2xl font-bold">Expense Sheet Submission</span>
         </div>
         <Button
           variant={1}
@@ -555,7 +555,7 @@ return [
             </div>
             <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 mt-2">
               <div
-                className="overflow-y-auto"
+                className="overflow-x-auto overflow-y-auto"
                 style={{
                   maxHeight: "500px",
                   scrollbarWidth: "none",
@@ -573,7 +573,7 @@ return [
                     }
                   `}
                 </style>
-                <table className="w-full">
+                <table className="w-full min-w-[900px]">
                   <thead
                     className="text-white"
                     style={{

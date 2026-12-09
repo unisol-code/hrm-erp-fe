@@ -5,7 +5,7 @@ import { MdOutlineFileDownload } from "react-icons/md";
 import { IoMdClose } from "react-icons/io";
 import SuccessfullPaySlipGenerate from "./SuccessfullPaySlipGenerate";
 import { useTheme } from "../../../hooks/theme/useTheme";
-import UnisolLogoImage from "../../assets/images//unisolLogoImg.png";
+import UnisolLogoImage from "../../../assets/images/unisolLogoImg.png";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import useEmployee from "../../../hooks/unisol/onboarding/useEmployee";
@@ -211,7 +211,7 @@ const PaySlip = forwardRef(({ onClose, employeeByQuery, period }) => {
     <div className="fixed w-full inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
       <div
         ref={payslipRef}
-        className="rounded-lg w-[900px] h-[650px] mx-auto border-2 border-gray-300 shadow-lg bg-white overflow-hidden"
+        className="rounded-lg w-[95vw] max-w-[900px] h-auto max-h-[90vh] mx-auto border-2 border-gray-300 shadow-lg bg-white overflow-auto"
       >
         <div className="h-full p-6 overflow-y-scroll">
           {/* Header Controls */}

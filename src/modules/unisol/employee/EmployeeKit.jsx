@@ -30,9 +30,9 @@ const EmployeeKit = () => {
 
         ]}
       />
-      <div className="relative mb-4 flex items-center gap-4 rounded-2xl border-b bg-white px-8 py-3 shadow-md">
+      <div className="relative mb-4 flex flex-wrap items-center gap-4 rounded-2xl border-b bg-white px-4 py-3 shadow-md md:px-8">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">
+          <h2 className="text-xl md:text-2xl font-bold text-gray-800">
             Welcome Kit View Page
           </h2>
         </div>
@@ -41,9 +41,9 @@ const EmployeeKit = () => {
         {welcomeKitData?.welcomeKits?.map((kit) => (
           <div
             key={kit.welcomeKitId}
-            className="rounded-xl border bg-white p-5 shadow-sm"
+            className="rounded-xl border bg-white p-4 shadow-sm md:p-5"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               {/* Title */}
               <h3 className="text-lg font-semibold text-gray-800">
                 {kit.name}
@@ -60,7 +60,7 @@ const EmployeeKit = () => {
             </div>
 
             {/* Images */}
-            <div className="mt-3 flex gap-3">
+            <div className="mt-3 flex flex-wrap gap-3">
               {kit.photos?.map((img, index) => (
                 <img
                   key={index}

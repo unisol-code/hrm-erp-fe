@@ -13,6 +13,7 @@ import Pagination from "../../../../components/Pagination";
 import Breadcrumb from "../../../../components/BreadCrumb";
 import { useTheme } from "../../../../hooks/theme/useTheme";
 import LoaderSpinner from "../../../../components/LoaderSpinner";
+import PaySlip from "../../../../components/Dialogs/paySlip/Payslip";
 
 const PayslipGenration = () => {
   const { theme } = useTheme();
@@ -62,11 +63,11 @@ const PayslipGenration = () => {
       />
       <div className="w-full bg-white rounded-2xl overflow-hidden">
         <div
-          className="flex flex-wrap rounded-t-xl items-center justify-between gap-4 py-8 px-8"
+          className="flex flex-wrap rounded-t-xl items-center justify-between gap-4 py-4 px-4 md:py-8 md:px-8"
           style={{ backgroundColor: theme.secondaryColor }}
         >
           {/* Search box */}
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <CiSearch
               onClick={handleSearch}
               className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-2xl cursor-pointer hover:scale-[1.1] transition duration-300 hover:text-black"
@@ -74,7 +75,7 @@ const PayslipGenration = () => {
             <input
               type="text"
               placeholder="Search by employee name"
-              className="h-[40px] rounded-[10px] pl-12 pr-4 py-2 border border-gray-500 outline-none"
+              className="h-[44px] w-full rounded-[10px] pl-12 pr-4 py-2 border border-gray-500 outline-none sm:w-[280px]"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={(e) => {
@@ -137,7 +138,7 @@ const PayslipGenration = () => {
                       <TableCell align="center">{list?.employeeId}</TableCell>
                       <TableCell align="center">
                         <button
-                          className={`py-1 px-4 rounded-md ${
+                          className={`py-2 px-4 rounded-md ${
                             list?.paySlipStatus === "Generated"
                               ? "text-[#0764E6] bg-[#E6EFFC]"
                               : "text-[#715300] bg-[#FFE9AC]"
@@ -149,7 +150,7 @@ const PayslipGenration = () => {
                       <TableCell align="center">
                         <button
                           onClick={() => slipView(true)}
-                          className="text-black px-4 py-2 rounded-md"
+                          className="text-black px-4 py-2.5 rounded-md"
                           style={{ backgroundColor: theme.secondaryColor }}
                         >
                           Download PaySlip

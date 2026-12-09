@@ -92,7 +92,7 @@ const LeadershipAppraisalList = () => {
       />
 
       {/* Header */}
-      <div className="px-8 py-4 flex items-center bg-white rounded-2xl shadow-md">
+      <div className="px-4 md:px-8 py-4 flex flex-wrap items-center gap-3 bg-white rounded-2xl shadow-md">
 
         {/* Left Section */}
         <div className="flex items-center gap-4">
@@ -155,7 +155,7 @@ const LeadershipAppraisalList = () => {
 
       {/* Table */}
       <div className="mt-4 bg-white rounded-2xl overflow-x-auto shadow-md">
-        <table className="w-full">
+        <table className="w-full min-w-[800px]">
           <thead
             className="text-white"
             style={{ backgroundColor: theme.primaryColor }}

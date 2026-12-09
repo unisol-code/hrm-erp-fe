@@ -248,10 +248,10 @@ const PerEmpLoanReq = () => {
             {/* Main Content Card */}
             <div className="bg-white rounded-2xl overflow-hidden" style={themeStyles.cardShadow}>
                 {/* Header Section */}
-                <div className="p-6 border-b border-gray-100" style={themeStyles.headerBg}>
+                <div className="p-4 border-b border-gray-100 md:p-6" style={themeStyles.headerBg}>
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div className="flex-1">
-                            <h1 className="text-2xl font-bold" style={{ color: theme.primaryColor }}>
+                            <h1 className="text-xl font-bold md:text-2xl" style={{ color: theme.primaryColor }}>
                                 {perticularEmpLoanReqList?.employeeName}'s Loan Requests
                             </h1>
                             <p className="text-gray-600 mt-1">
@@ -261,9 +261,9 @@ const PerEmpLoanReq = () => {
                         </div>
 
                         {/* Filters */}
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 lg:w-auto">
                             {/* Search Input */}
-                            <div className="relative">
+                            <div className="relative w-full sm:w-auto">
                                 <input
                                     type="text"
                                     placeholder="Search by Loan ID and Type"
@@ -280,7 +280,7 @@ const PerEmpLoanReq = () => {
                             </div>
 
                             {/* Status Filter */}
-                            <div className="w-48">
+                            <div className="w-full sm:w-48">
                                 <Select
                                     options={selectOptions}
                                     value={currentStatusOption}
@@ -299,7 +299,7 @@ const PerEmpLoanReq = () => {
 
                 {/* Table Section */}
                 <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left text-gray-700">
+                    <table className="min-w-[900px] w-full text-sm text-left text-gray-700">
                         <thead className="text-xm" style={themeStyles.tableHeaderBg}>
                             <tr>
                                 <th className="px-6 py-4 text-center">

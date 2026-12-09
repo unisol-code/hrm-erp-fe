@@ -22,7 +22,7 @@ const MaintenanceNotice = () => {
 
                     <div className="flex flex-col items-center justify-center px-6 py-16">
                         {/* Reminder Message */}
-                        <div className="w-[700px] text-left p-6 ">
+                        <div className="w-[95vw] max-w-[700px] text-left p-4 md:p-6">
                             <p className="text-lg">
                                 <span className="font-semibold">Reminder:</span> The system will undergo maintenance on Saturday, August 26th, from 12:00 AM to 4:00 AM. During this time, some features may be temporarily unavailable. Please save your work and log out before the scheduled maintenance. Thank you for your understanding!
                             </p>

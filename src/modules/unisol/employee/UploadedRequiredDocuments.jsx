@@ -815,7 +815,7 @@ const UploadedRequiredDocuments = () => {
     <div className="min-h-screen flex flex-col w-full pt-0 px-0 sm:pt-0 sm:px-0">
       <Breadcrumb linkText={[{ text: "Required Document" }]} />
       <div
-        className="relative mb-4 flex items-center gap-4 rounded-2xl border-b bg-white px-8 py-3 shadow-md"
+        className="relative mb-4 flex flex-wrap items-center gap-4 rounded-2xl border-b bg-white px-4 py-3 shadow-md md:px-8"
         // style={{
         //   background: `linear-gradient(90deg, ${theme.highlightColor} 0%, #f5f9fc 100%)`,
         // }}
@@ -825,7 +825,7 @@ const UploadedRequiredDocuments = () => {
         </span>
         <div>
           <h2
-            className="text-2xl font-bold text-gray-800"
+            className="text-xl md:text-2xl font-bold text-gray-800"
             // style={{ color: theme.primaryColor }}
           >
             Upload Required Documents
@@ -834,7 +834,7 @@ const UploadedRequiredDocuments = () => {
       </div>
       <div className="rounded-2xl bg-white pb-8 shadow-md">
         {/* Info Box */}
-        <div className="px-8 mt-6">
+        <div className="px-4 mt-6 md:px-8">
           <div
             className=" p-4 rounded-md mb-4 border border-blue-200 shadow-lg"
             style={{
@@ -877,7 +877,7 @@ const UploadedRequiredDocuments = () => {
           </div>
         </div>
         {/* Progress Bar */}
-        <div className="px-8 pt-2">
+        <div className="px-4 pt-2 md:px-8">
           <LinearProgress
             sx={{
               width: "100%",
@@ -894,9 +894,9 @@ const UploadedRequiredDocuments = () => {
           />
         </div>
         {/* Documents Table */}
-        <div className="px-8 mt-6">
+        <div className="px-4 mt-6 md:px-8">
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full min-w-[640px]">
               <thead className="bg-gray-50">
                 <tr className="text-left text-gray-600 text-sm">
                   <th className="py-3 px-4 font-medium">Document</th>
@@ -1046,7 +1046,7 @@ const UploadedRequiredDocuments = () => {
         </div>
 
         {/* Footer Section */}
-        <div className="px-8 mt-8">
+        <div className="px-4 mt-8 md:px-8">
           <div className="text-xs text-gray-500 mb-6">
             <p className="mb-1">
               Ensure all documents are uploaded correctly before submission.

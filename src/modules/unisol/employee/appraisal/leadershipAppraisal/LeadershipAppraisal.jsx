@@ -206,7 +206,7 @@ const LeadershipAppraisal = () => {
           ]}
         />
 
-        <div className="px-8 py-4 flex items-center gap-4 bg-white rounded-2xl shadow-md">
+        <div className="px-4 md:px-8 py-4 flex flex-wrap items-center gap-4 bg-white rounded-2xl shadow-md">
           <Link to="/emp/appraisal/leadershipappraisal" className="group">
             <FaRegArrowAltCircleLeft
               size={24}
@@ -221,7 +221,7 @@ const LeadershipAppraisal = () => {
           <form onSubmit={formik.handleSubmit} className="w-full">
             <div className="h-full w-full">
               <div className="overflow-x-auto overflow-y-auto w-full rounded-2xl">
-                <table className="bg-white min-w-full">
+                <table className="bg-white min-w-[900px]">
                   <thead
                     className="bg-gray-100 text-gray-700 text-md py-10 font-semibold"
                     style={{ backgroundColor: theme.primaryColor }}
@@ -353,7 +353,7 @@ const LeadershipAppraisal = () => {
               </div>
             </div>
             <div
-              className="bottom-sticky bg-white border-t-4 px-8 py-4 flex justify-center gap-8 rounded-b-2xl"
+              className="bottom-sticky bg-white border-t-4 px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-center gap-3 sm:gap-8 rounded-b-2xl"
               style={{ borderColor: theme.secondaryColor }}
             >
               <Button

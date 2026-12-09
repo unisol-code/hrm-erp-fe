@@ -148,14 +148,14 @@ const CategoryWiseExpenses = () => {
                 </div>
             )}
 
-            <div className="w-full mb-4 rounded-2xl bg-white shadow-lg px-8 py-4">
+            <div className="w-full mb-4 rounded-2xl bg-white shadow-lg px-4 py-4 md:px-8">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     {/* Left section: Icon + Title */}
                     <div className="flex items-center gap-3">
                         <FaFileInvoice
                             style={{ color: theme.primaryColor, fontSize: 32 }}
                         />
-                        <span className="text-2xl font-bold">
+                        <span className="text-xl md:text-2xl font-bold">
                             Category Wise Expenses
                         </span>
                     </div>
@@ -198,7 +198,7 @@ const CategoryWiseExpenses = () => {
 
             <section className="bg-white rounded-2xl shadow-lg overflow-hidden w-full">
                 <div
-                    className="w-full h-[60px] flex items-center justify-between px-8"
+                    className="w-full min-h-[60px] flex flex-wrap items-center justify-between gap-2 px-4 md:px-8"
                     style={{
                         background: `linear-gradient(to right, ${theme.primaryColor}, ${theme.secondaryColor})`,
                     }}
@@ -223,7 +223,7 @@ const CategoryWiseExpenses = () => {
                 {/* Table Section */}
                 <div className="w-full">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-center">
+                        <table className="w-full min-w-[800px] text-center">
                             <thead>
                                 <tr className="font-semibold text-gray-600 h-[50px] border-b-2 border-gray-300">
                                     <th className="px-4">Sr No.</th>

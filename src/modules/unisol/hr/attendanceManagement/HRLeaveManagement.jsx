@@ -178,7 +178,7 @@ const HRLeaveManagement = () => {
           <h1 className="text-[#252C58] text-lg sm:text-xl">
             {showPending ? "Assigned Leave Details" : "Employee Leave Overview"}
           </h1>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {showPending ? (
               <Button
                 variant={1}
@@ -301,7 +301,7 @@ const HRLeaveManagement = () => {
                   </table>
                   </div>
                 ) : (
-                  <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
+                  <div className="text-lg md:text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                     No Team Leave Requests Found.
                   </div>
                 )}
@@ -408,7 +408,7 @@ const HRLeaveManagement = () => {
                   </table>
                   </div>
                 ) : (
-                  <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
+                  <div className="text-lg md:text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                     No Pending Leave Requests Found.
                   </div>
                 )}
@@ -495,7 +495,7 @@ const HRLeaveManagement = () => {
                 </table>
                 </div>
               ) : (
-                <div className="text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
+                <div className="text-lg md:text-2xl text-center justify-center flex mx-auto w-full mt-24 text-gray-500">
                   No Employee Leave Data Found.
                 </div>
               )}

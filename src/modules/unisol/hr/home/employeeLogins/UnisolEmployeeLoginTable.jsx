@@ -148,7 +148,7 @@ const UnisolEmployeeLoginTable = () => {
           <Card variant="outlined">
             <CardContent sx={{ p: 0 }}>
               <TableContainer component={Paper} variant="outlined">
-                <Table size="medium">
+                <Table size="medium" sx={{ minWidth: 700 }}>
                   <TableHead>
                     <TableRow sx={{ backgroundColor: "#f9fafb" }}>
                       {[

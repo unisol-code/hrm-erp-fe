@@ -51,16 +51,16 @@ const EmployeeMoreDetails = () => {
       />
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-8 py-4 border-b border-gray-200">
-          <h2 className="text-2xl font-bold text-gray-800">
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-4 border-b border-gray-200 md:px-8">
+          <h2 className="text-xl md:text-2xl font-bold text-gray-800">
             {companyName} Employee Status Overview
           </h2>
           <p className="text-gray-600 mt-1">View and manage employee statuses and upcoming leaves</p>
         </div>
 
         {/* <div className=""> */}
-          <div className="rounded-lg border border-gray-200 overflow-hidden">
-            <table className="w-full">
+          <div className="rounded-lg border border-gray-200 overflow-x-auto">
+            <table className="w-full min-w-[700px]">
               <thead className="bg-gray-50">
                 <tr className="text-left text-gray-700 font-semibold">
                   <th className="px-6 py-4">Employee ID</th>

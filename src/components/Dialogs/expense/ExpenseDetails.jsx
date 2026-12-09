@@ -15,6 +15,11 @@ import {
   HiOutlineLocationMarker,
   HiOutlineOfficeBuilding
 } from "react-icons/hi";
+import {
+  FaCheckCircle,
+  FaTimesCircle,
+  FaRegClock,
+} from "react-icons/fa";
 import "react-loading-skeleton/dist/skeleton.css";
 import useEmpExpense from "../../../hooks/unisol/empExpense/useEmpExpense";
 import Button from "../../Button";

@@ -282,7 +282,7 @@ const CoreHR = () => {
           <h1 className="ml-6 font-medium text-base">Hi, Welcome!</h1>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6  md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {/* Total Employee Section — clickable */}
           <div
             onClick={handleTotalEmployeeClick}
@@ -785,8 +785,8 @@ const CoreHR = () => {
           </h1>
 
           <div className="w-full rounded-2xl bg-white shadow-lg overflow-hidden">
-            <div className="max-h-[500px] overflow-y-auto">
-              <table className="min-w-full text-sm text-gray-800">
+            <div className="max-h-[500px] w-full overflow-auto">
+              <table className="min-w-[700px] w-full text-sm text-gray-800">
                 <thead className="sticky top-0 bg-gray-100 border-b border-gray-300 z-10">
                   <tr>
                     <th className="px-6 py-3 text-left font-semibold">

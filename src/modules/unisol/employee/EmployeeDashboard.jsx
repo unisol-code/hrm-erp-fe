@@ -150,7 +150,7 @@ const EmployeeDashboard = () => {
         {/* Welcome Section with Animation */}
         <motion.div
           variants={itemVariants}
-          className="bg-gradient-to-r from-[#E8E8FF] via-[#F0F0FF] to-[#E8E8FF] w-full rounded-2xl shadow-xl flex flex-col md:flex-row gap-4 px-8 py-6 items-center justify-between relative overflow-hidden"
+          className="bg-gradient-to-r from-[#E8E8FF] via-[#F0F0FF] to-[#E8E8FF] w-full rounded-2xl shadow-xl flex flex-col md:flex-row gap-4 px-4 py-5 md:px-8 md:py-6 items-center justify-between relative overflow-hidden"
         >
           {/* Animated background elements */}
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
@@ -221,7 +221,7 @@ const EmployeeDashboard = () => {
             background: `linear-gradient(135deg, #f5f9fc 0%, ${theme.highlightColor}15 100%)`,
           }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {[
               {
                 id: "leave",
@@ -328,7 +328,7 @@ const EmployeeDashboard = () => {
 
                 <motion.div
                   variants={cardHoverVariants}
-                  className={`bg-white rounded-2xl shadow-lg flex flex-col min-h-[220px] p-6 border-2 transition-all duration-300 cursor-pointer ${
+                  className={`bg-white rounded-2xl shadow-lg flex flex-col min-h-[220px] p-5 md:p-6 border-2 transition-all duration-300 cursor-pointer ${
                     activeCard === card.id ? "shadow-2xl" : "shadow-md"
                   }`}
                   style={{
@@ -339,7 +339,7 @@ const EmployeeDashboard = () => {
                   }}
                   onClick={card.onClick}
                 >
-                  <div className="flex justify-between items-center mb-4">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-3">
                       <motion.div
                         animate={{
@@ -358,7 +358,7 @@ const EmployeeDashboard = () => {
                     <motion.button
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
-                      className="text-sm font-bold px-4 py-1 rounded-lg"
+                      className="text-sm font-bold px-4 py-2.5 rounded-lg"
                       style={{
                         color: card.color,
                         backgroundColor: `${card.color}15`,
@@ -378,7 +378,7 @@ const EmployeeDashboard = () => {
 
                   {card.secondaryAction && (
                     <button
-                      className="text-sm font-semibold px-3 py-2 rounded-lg w-fit mt-auto hover:underline flex items-center gap-2"
+                      className="text-sm font-semibold px-3 py-2.5 rounded-lg w-fit mt-auto hover:underline flex items-center gap-2"
                       style={{ color: card.color }}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -400,14 +400,14 @@ const EmployeeDashboard = () => {
           </div>
 
           {/* Announcements + Birthday Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6 w-full">
+          <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2 mt-6 w-full">
             {/* Latest Announcements Section */}
             <motion.div
               variants={itemVariants}
-              className="w-full bg-white rounded-2xl shadow-xl p-6 flex flex-col gap-4 border border-[#F3F3F3]"
+              className="w-full bg-white rounded-2xl shadow-xl p-4 md:p-6 flex flex-col gap-4 border border-[#F3F3F3]"
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3 text-xl font-bold text-[#4B4B7C]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-3 text-lg font-bold text-[#4B4B7C] md:text-xl">
                   <TbBellRingingFilled className="text-2xl text-purple-500" />
                   Latest Announcements
                 </div>
@@ -514,10 +514,10 @@ const EmployeeDashboard = () => {
             {/* Today's Meetings Section */}
             <motion.div
               variants={itemVariants}
-              className="w-full bg-white rounded-2xl shadow-xl p-6 flex flex-col gap-4 border border-[#F3F3F3]"
+              className="w-full bg-white rounded-2xl shadow-xl p-4 md:p-6 flex flex-col gap-4 border border-[#F3F3F3]"
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3 text-xl font-bold text-[#4B4B7C]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-3 text-lg font-bold text-[#4B4B7C] md:text-xl">
                   <RxCalendar className="text-2xl text-blue-500" />
                   Today's Meetings
                 </div>
@@ -592,15 +592,15 @@ const EmployeeDashboard = () => {
             {/* Special Days Section */}
             <motion.div
               variants={itemVariants}
-              className="w-full bg-gradient-to-br from-orange-50 to-pink-50 rounded-2xl shadow-xl p-6 flex flex-col gap-4 border border-orange-100"
+              className="w-full bg-gradient-to-br from-orange-50 to-pink-50 rounded-2xl shadow-xl p-4 md:p-6 flex flex-col gap-4 border border-orange-100"
             >
-              <div className="flex items-center gap-3 text-xl font-bold text-[#FF7A00]">
+              <div className="flex flex-wrap items-center gap-3 text-lg font-bold text-[#FF7A00] md:text-xl">
                 <FaBirthdayCake className="text-2xl" />
                 Special Days Coming Up
                 <FaRegSmileWink className="text-xl text-pink-500" />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
                 <div className="space-y-4 max-h-60 overflow-y-auto pr-2">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#FF7A00]">
                     <span className="w-2 h-2 rounded-full bg-[#FF7A00]"></span>
