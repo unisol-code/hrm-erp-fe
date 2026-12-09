@@ -769,7 +769,7 @@ const EmployeeDetail = ({ onClose }) => {
 
   // UI rendering (same as your current code, just use formik for values and submit)
   return (
-    <div className="fixed inset-0 bg-blur p-10 bg-opacity-10 z-50">
+    <div className="fixed inset-0 bg-blur p-0 md:p-10 bg-opacity-10 z-50">
       <div className="w-full h-screen overflow-scroll rounded-2xl bg-white">
         <div
           className="flex flex-col gap-4 py-2 px-8 rounded-t-xl"
@@ -868,7 +868,7 @@ const EmployeeDetail = ({ onClose }) => {
                 <div className="flex w-full flex-col gap-8">
                   <hr />
                   {/* Employee ID */}
-                  <div className="grid grid-cols-3 items-center gap-2 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center gap-2 ">
                     <div className="col-span-1">
                       <label className="text-gray-700 font-medium">
                         Employee ID:
@@ -895,7 +895,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* Company Name */}
-                  <div className="grid grid-cols-3 items-center gap-2 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center gap-2 ">
                     <div className="col-span-1">
                       <label
                         htmlFor="companyName"
@@ -939,7 +939,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* Employee Name */}
-                  <div className="grid grid-cols-3 items-center gap-2 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center gap-2 ">
                     <div className="col-span-1">
                       <label className="text-gray-700 font-medium">
                         Employee Name:
@@ -967,7 +967,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* Department */}
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 gap-2">
                     <div className="col-span-1 flex items-center">
                       <label
                         htmlFor="department"
@@ -1034,7 +1034,7 @@ const EmployeeDetail = ({ onClose }) => {
 
 
                   {/* Designation */}
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 gap-2">
                     <div className="col-span-1 flex items-center">
                       <label
                         htmlFor="designation"
@@ -1101,7 +1101,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                                     {/* Reporting Manager */}
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 gap-2">
                     <div className="w-full col-span-1 flex items-center">
                       <label
                         htmlFor="reportingManager"
@@ -1167,7 +1167,7 @@ const EmployeeDetail = ({ onClose }) => {
                   {/* Payroll Grade */}
                   {formik.values.designation && (
 
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1 ">
                         <label>Payroll Grade: </label>
                       </div>
@@ -1189,7 +1189,7 @@ const EmployeeDetail = ({ onClose }) => {
                   )}
 
                   {/* Employment Type */}
-                  <div className="grid grid-cols-3 items-center gap-2 mb-4">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center gap-2 mb-4">
                     <div className="col-span-1">
                       <label className="text-gray-700 font-medium">
                         Employment Type:
@@ -1221,7 +1221,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* Qualification */}
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1 ">
                       <label>Qualification:</label>
                     </div>
@@ -1262,7 +1262,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* Birth Date */}
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1 ">
                       <label>Birth Date: </label>
                     </div>
@@ -1285,7 +1285,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
                   {/* Blood Group */}
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1 ">
                       <label>Blood Group: </label>
                     </div>
@@ -1316,7 +1316,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
                   {/* Marital Status */}
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1 ">
                       <label>Marital Status: </label>
                     </div>
@@ -1347,7 +1347,7 @@ const EmployeeDetail = ({ onClose }) => {
 
                   {/* Anniversary Date */}
                   {formik.values.maritalStatus === "Married" && (
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>Anniversary Date: </label>
                       </div>
@@ -1369,7 +1369,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   )}
                   {/* working Days */}
-                  {/* <div className="grid grid-cols-3">
+                  {/* <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                             <div className="w-full col-span-1">
                               <label>Working Days:</label>
                             </div>
@@ -1400,7 +1400,7 @@ const EmployeeDetail = ({ onClose }) => {
                       Enter the ZIP code and details will be automatically
                       fetched.
                     </span>
-                    <div className="grid grid-cols-3 mb-6 mt-4">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6 mt-4">
                       <div className="w-full col-span-1 ">
                         <label>Zip Code: </label>
                       </div>
@@ -1424,7 +1424,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1 ">
                         <label>Country: </label>
                       </div>
@@ -1439,7 +1439,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>State: </label>
                       </div>
@@ -1454,7 +1454,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>City:</label>
                       </div>
@@ -1469,7 +1469,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>Address line 1:</label>
                       </div>
@@ -1492,7 +1492,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>Address line 2:</label>
                       </div>
@@ -1515,7 +1515,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>Land mark:</label>
                       </div>
@@ -1562,7 +1562,7 @@ const EmployeeDetail = ({ onClose }) => {
                         address.
                       </span>
                     </div>
-                    <div className="grid grid-cols-3 mb-6 mt-4">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6 mt-4">
                       <div className="w-full col-span-1">
                         <label>Zip Code:</label>
                       </div>
@@ -1587,7 +1587,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>Country:</label>
                       </div>
@@ -1603,7 +1603,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>State:</label>
                       </div>
@@ -1618,7 +1618,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>City:</label>
                       </div>
@@ -1633,7 +1633,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>Address line 1:</label>
                       </div>
@@ -1656,7 +1656,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 mb-6">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 mb-6">
                       <div className="w-full col-span-1">
                         <label>Address line 2:</label>
                       </div>
@@ -1679,7 +1679,7 @@ const EmployeeDetail = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>Land mark:</label>
                       </div>
@@ -1707,7 +1707,7 @@ const EmployeeDetail = ({ onClose }) => {
                   <h2 className="col-span-2 text-lg font-semibold">
                     Employee Contact Information
                   </h2>
-                  <div className="grid grid-cols-3 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 ">
                     <div className="w-full col-span-1 ">
                       <label>Phone No: </label>
                     </div>
@@ -1730,7 +1730,7 @@ const EmployeeDetail = ({ onClose }) => {
                       ) : null}
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 ">
                     <div className="w-full col-span-1 ">
                       <label>Alternate Phone No. : </label>
                     </div>
@@ -1754,7 +1754,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1 ">
                       <label>Official E-Mail: </label>
                     </div>
@@ -1778,7 +1778,7 @@ const EmployeeDetail = ({ onClose }) => {
                       ) : null}
                     </div>
                   </div>
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1 ">
                       <label>Personal E-Mail: </label>
                     </div>
@@ -1801,7 +1801,7 @@ const EmployeeDetail = ({ onClose }) => {
                       ) : null}
                     </div>
                   </div>
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1 ">
                       <label>Password :</label>
                     </div>
@@ -1829,7 +1829,7 @@ const EmployeeDetail = ({ onClose }) => {
                   <h2 className="col-span-2 text-lg font-semibold">
                     Emergency Contact Information
                   </h2>
-                  <div className="grid grid-cols-3 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 ">
                     <div className="w-full col-span-1 ">
                       <label>Emergency contact name: </label>
                     </div>
@@ -1853,7 +1853,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 ">
                     <div className="w-full col-span-1 ">
                       <label>Emergency contact number: </label>
                     </div>
@@ -1877,7 +1877,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1">
                       <label>Relation wih Person: </label>
                     </div>
@@ -1906,7 +1906,7 @@ const EmployeeDetail = ({ onClose }) => {
                   <h2 className="text-lg font-semibold col-span-2">
                     Identification Details
                   </h2>
-                  <div className="grid grid-cols-3 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 ">
                     <div className="w-full col-span-1 ">
                       <label>Aadhaar No:</label>
                     </div>
@@ -1929,7 +1929,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 ">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 ">
                     <div className="w-full col-span-1 ">
                       <label>Pan No:</label>
                     </div>
@@ -1952,7 +1952,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1">
                       <label>Joining Date: </label>
                     </div>
@@ -1974,7 +1974,7 @@ const EmployeeDetail = ({ onClose }) => {
                       ) : null}
                     </div>
                   </div>
-                  <div className="grid grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <div className="w-full col-span-1">
                       <label>Onborading Manager:</label>
                     </div>
@@ -2045,7 +2045,7 @@ const EmployeeDetail = ({ onClose }) => {
                 <div className="px-8">
                   <div className="grid grid-cols-2 gap-8">
                     {/* Bank Account Name */}
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>Bank Holder Name:</label>
                       </div>
@@ -2070,7 +2070,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
 
                     {/* Bank Name */}
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>Bank Name:</label>
                       </div>
@@ -2095,7 +2095,7 @@ const EmployeeDetail = ({ onClose }) => {
 
                     {/* Branch Name */}
 
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>Branch Name:</label>
                       </div>
@@ -2120,7 +2120,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
 
                     {/* Bank Account Number */}
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>Account No:</label>
                       </div>
@@ -2145,7 +2145,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
 
                     {/* IFSC Code */}
-                    <div className="grid grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="w-full col-span-1">
                         <label>IFSC Code:</label>
                       </div>
@@ -2182,7 +2182,7 @@ const EmployeeDetail = ({ onClose }) => {
               <div className="px-10">
                 <div className="grid grid-cols-1 gap-5">
                   {/* Employee Id */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>Employee Id</label>
                     </div>
@@ -2212,7 +2212,7 @@ const EmployeeDetail = ({ onClose }) => {
                   <h2 className="text-lg font-semibold mt-4 mb-2">Earnings</h2>
 
                   {/* Basic Salary */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>Basic Salary</label>
                     </div>
@@ -2238,7 +2238,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* House Rent Allowance */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>House Rent Allowance</label>
                     </div>
@@ -2264,7 +2264,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* Convenyance Allowance */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label> Convenyance Allowance</label>
                     </div>
@@ -2289,7 +2289,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
                   {/* House Rent Allowance */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>Dearness Allowance</label>
                     </div>
@@ -2314,7 +2314,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
                   {/* medicalAllowance Allowance */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>medical Allowance</label>
                     </div>
@@ -2340,7 +2340,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* joining Bonus */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>Joining Bonus</label>
                     </div>
@@ -2366,7 +2366,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* LTA Allowance */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>LTA Allowance</label>
                     </div>
@@ -2392,7 +2392,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/*special allowances */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>Special Allowance</label>
                     </div>
@@ -2425,7 +2425,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </h2>
 
                   {/* Income Tax Deduction */}
-                  <div className="grid grid-cols-3 items-start gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-start gap-2">
                     <div className="col-span-1 pt-2">
                       <label>Income Tax (if any)</label>
                     </div>
@@ -2486,7 +2486,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* Professional Tax */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>Professional Tax</label>
                     </div>
@@ -2512,7 +2512,7 @@ const EmployeeDetail = ({ onClose }) => {
                   </div>
 
                   {/* PF Account Number */}
-                  <div className="grid grid-cols-3 items-center">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-center">
                     <div className="col-span-1">
                       <label>PF Account Number (optional)</label>
                     </div>
@@ -2537,7 +2537,7 @@ const EmployeeDetail = ({ onClose }) => {
                     </div>
                   </div>
                   {/* Advance Loan Deduction */}
-                  <div className="grid grid-cols-3 items-start gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-start gap-2">
                     <div className="col-span-1 pt-2">
                       <label>Advance Loan (if any)</label>
                     </div>
@@ -2706,7 +2706,7 @@ const EmployeeDetail = ({ onClose }) => {
               )}
               {showDropdown && (
                 <>
-                  <div className="grid grid-cols-3 items-start gap-y-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 items-start gap-y-2">
                     {/* Label */}
                     <div className="w-full col-span-1 pl-8 pt-8">
                       <label className="font-medium text-gray-700">Welcome Kit Item:</label>

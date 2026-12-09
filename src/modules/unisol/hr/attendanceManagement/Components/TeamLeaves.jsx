@@ -102,13 +102,13 @@ const TeamLeaves = () => {
       <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
         {/* Header */}
         <div
-          className="px-6 py-4 border-b"
+          className="px-4 py-4 border-b md:px-6"
           style={{ backgroundColor: theme.secondaryColor }}
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold">Team Leaves</h1>
-              <p className="text-gray-600">
+              <h1 className="text-xl font-bold md:text-2xl">Team Leaves</h1>
+              <p className="text-sm text-gray-600 md:text-base">
                 View and manage team leave applications
               </p>
             </div>
@@ -117,8 +117,8 @@ const TeamLeaves = () => {
 
         {/* Table */}
         <Box>
-          <TableContainer>
-            <Table>
+          <TableContainer sx={{ overflowX: "auto" }}>
+            <Table sx={{ minWidth: 900 }}>
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#f9fafb" }}>
                   {[

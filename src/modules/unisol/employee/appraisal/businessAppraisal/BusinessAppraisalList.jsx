@@ -119,7 +119,7 @@ const BusinessAppraisalList = () => {
       />
 
       {/* ================= HEADER ================= */}
-      <div className="px-8 py-4 bg-white rounded-2xl shadow-md flex items-center justify-between flex-wrap gap-4">
+      <div className="px-4 md:px-8 py-4 bg-white rounded-2xl shadow-md flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-4">
           <Link
             to="/emp/appraisal"
@@ -175,7 +175,7 @@ const BusinessAppraisalList = () => {
       </div>
 
       <div className="mt-4 bg-white w-full rounded-2xl overflow-x-auto shadow-md">
-        <table className="w-full">
+        <table className="w-full min-w-[800px]">
           <thead>
             <tr
               className="text-white"

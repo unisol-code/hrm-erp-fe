@@ -51,11 +51,11 @@ const Profile = () => {
       <div className="box-border w-full rounded-xl shadow-md bg-white pb-4">
         <div className="w-full flex flex-col rounded-2xl gap-5">
           <div
-            className="flex w-full rounded-t-xl box-border justify-center items-center px-8 py-4 gap-4"
+            className="flex w-full rounded-t-xl box-border justify-center items-center gap-3 px-4 py-3 md:gap-4 md:px-8 md:py-4"
             style={{ backgroundColor: theme.secondaryColor }}
           >
             <ArrowLeft size={30} className="cursor-pointer" onClick={() => navigate('/candidateProfile')} />
-            <h2 className="text-[#252C58] text-xl whitespace-nowrap text-left w-full">
+            <h2 className="text-[#252C58] text-lg md:text-xl md:whitespace-nowrap text-left w-full">
               Candidate Profile
             </h2>
           </div>
@@ -121,7 +121,7 @@ const Profile = () => {
                 </div>
 
                 {/* Details section */}
-                <div className="w-full flex flex-col gap-4 font-normal text-gray-800 bg-white p-6 border-t border-gray-300">
+                <div className="w-full flex flex-col gap-4 font-normal text-gray-800 bg-white p-4 border-t border-gray-300 md:p-6">
                   <h2 className="text-lg md:text-xl">
                     <span className="font-semibold text-gray-600">Employee ID:</span>{" "}
                     {employeeDetails?.employeeId}

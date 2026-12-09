@@ -75,13 +75,13 @@ const EmpList = () => {
       <div className="w-full bg-white rounded-2xl">
         {/* Heading, Search, Button in one row */}
         <div
-          className="flex flex-wrap items-center justify-between gap-4 mt-2 py-4 px-8 rounded-t-xl"
+          className="flex flex-wrap items-center justify-between gap-4 mt-2 py-4 px-4 md:px-8 rounded-t-xl"
           style={{ backgroundColor: theme.secondaryColor }}
         >
           <h1 className="text-[#252C58] text-xl whitespace-nowrap">
             Employee List for Pay Slip
           </h1>
-          <div className="flex justify-end">
+          <div className="flex w-full justify-end sm:w-auto">
             <button
               onClick={() => payslipView(true)}
               onMouseEnter={(e) =>
@@ -90,7 +90,7 @@ const EmpList = () => {
               onMouseLeave={(e) =>
                 (e.currentTarget.style.backgroundColor = theme.primaryColor)
               }
-              className="text-base px-4 py-2 rounded-md text-white hover:text-black border"
+              className="text-base px-4 py-2.5 rounded-md text-white hover:text-black border"
               style={{
                 backgroundColor: theme.primaryColor,
                 borderColor: theme.primaryColor,
@@ -109,6 +109,7 @@ const EmpList = () => {
               stickyHeader
               aria-label="sticky table"
               className="overflow-y-scroll"
+              sx={{ minWidth: 720 }}
             >
               <TableHead>
                 <TableRow className="bg-gray-100">
@@ -216,7 +217,7 @@ const EmpList = () => {
                         <div className="flex flex-col items-center space-y-2 ">
                           <button
                             onClick={()=>navigate(`/emplist/generatePayslip/${employeePaySlip?._id}`)}
-                            className="text-black px-4 py-2 rounded-md"
+                            className="text-black px-4 py-2.5 rounded-md"
                             style={{ backgroundColor: theme.secondaryColor }}
                           >
                             Generate Payslip

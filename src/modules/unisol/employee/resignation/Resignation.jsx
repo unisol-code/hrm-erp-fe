@@ -70,10 +70,10 @@ const Resignation = () => {
     <div>
       <Breadcrumb linkText={[{ text: "Resignation" }]} />
 
-      <div className="py-4 px-8 flex flex-col md:flex-row md:items-center md:justify-between rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
+      <div className="py-4 px-4 md:px-8 flex flex-col md:flex-row md:items-center md:justify-between rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
         <div className="flex items-center gap-3">
           <UserMinus style={{ color: theme.primaryColor, fontSize: 32 }} />
-          <span className="text-2xl font-bold">Resignation List</span>
+          <span className="text-xl md:text-2xl font-bold">Resignation List</span>
         </div>
         <button
           onClick={() => navigate("/emp/resignation/applyforresignation")}
@@ -94,7 +94,7 @@ const Resignation = () => {
 
       {/* Header */}
       <header
-        className="px-8 py-4 rounded-t-2xl flex flex-col md:flex-row flex-wrap md:items-center justify-between gap-4"
+        className="px-4 md:px-8 py-4 rounded-t-2xl flex flex-col md:flex-row flex-wrap md:items-center justify-between gap-4"
         style={{
           background: `linear-gradient(90deg, #f5f9fc 0%, ${theme.highlightColor} 100%)`,
         }}
@@ -108,7 +108,7 @@ const Resignation = () => {
       <hr className="h-1" />
       <div className="bg-white pb-4 rounded-2xl shadow-md">
         <div className="overflow-x-auto overflow-y-auto max-h-[550px]">
-          <table className="w-full text-sm text-left text-slate-700 table-fixed">
+          <table className="w-full min-w-[900px] text-sm text-left text-slate-700 table-fixed">
             <thead className="bg-slate-100 sticky top-0 z-10">
               <tr>
                 <th className="w-[20%] px-4 py-3 font-semibold tracking-wider min-w-0 whitespace-normal break-words text-center">

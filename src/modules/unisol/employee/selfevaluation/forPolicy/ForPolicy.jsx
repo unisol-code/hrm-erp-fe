@@ -173,18 +173,18 @@ const ForPolicy = () => {
       />
 
       {/* Header Section */}
-      <div className="relative mb-4 flex items-center gap-4 rounded-2xl border-b bg-white px-8 py-3 shadow-md">
+      <div className="relative mb-4 flex flex-wrap items-center gap-4 rounded-2xl border-b bg-white px-4 py-3 shadow-md md:px-8">
         <span className="rounded-full bg-white p-3 shadow-md">
           <FiBook style={{ color: theme.primaryColor, fontSize: 20 }} />
         </span>
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">Self Evaluation</h2>
+          <h2 className="text-xl md:text-2xl font-bold text-gray-800">Self Evaluation</h2>
         </div>
       </div>
 
       <div className="rounded-2xl bg-white pb-8 shadow-md">
         {/* Info Box */}
-        <div className="px-8 mt-6">
+        <div className="px-4 mt-6 md:px-8">
           <div className="flex items-center gap-2 mb-3">
             <MdAssignment className="text-[#709EB1] text-xl" />
             <span className="text-xl font-bold text-gray-800">
@@ -196,7 +196,7 @@ const ForPolicy = () => {
           </p>
         </div>
 
-        <div className="px-8">
+        <div className="px-4 md:px-8">
           <div className="flex flex-col space-y-6">
             {/* Policy Selection */}
             <div className="space-y-2">
@@ -306,7 +306,7 @@ const ForPolicy = () => {
                   {selectedPolicy && selfEvalPolicyById && (
                     <div className="flex flex-col items-center md:w-2/5 w-full md:ml-8">
                       <div
-                        className="bg-gray-100 rounded-2xl shadow-xl p-4 flex flex-col items-stretch w-full max-w-[600px] h-[320px] transition-all duration-200 cursor-pointer group hover:scale-105 hover:shadow-2xl relative animate-fade-in-up"
+                        className="bg-gray-100 rounded-2xl shadow-xl p-4 flex flex-col items-stretch w-full max-w-[600px] min-h-[320px] transition-all duration-200 cursor-pointer group hover:scale-105 hover:shadow-2xl relative animate-fade-in-up"
                         onClick={() => setPreviewOpen(true)}
                       >
                         <div className="w-full h-full rounded-xl overflow-hidden bg-gray-50 flex items-center justify-center relative group">

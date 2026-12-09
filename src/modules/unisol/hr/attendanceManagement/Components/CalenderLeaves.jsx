@@ -128,7 +128,7 @@ const CalenderLeaves = () => {
   };
 
   return (
-    <div className="bg-white p-4 rounded-2xl">
+    <div className="w-full overflow-x-auto rounded-2xl bg-white p-2 md:p-4">
       {loading && !leaves.length ? (
         <div className="w-full flex items-center justify-center py-10">
           <LoaderSpinner />
@@ -139,7 +139,7 @@ const CalenderLeaves = () => {
           events={leaves}
           startAccessor="start"
           endAccessor="end"
-          style={{ height: 600 }}
+          style={{ height: "clamp(380px, 60vh, 600px)" }}
           culture="en-GB"
           views={["month"]}
           date={currentDate}

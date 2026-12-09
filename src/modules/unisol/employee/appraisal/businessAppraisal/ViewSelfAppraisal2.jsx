@@ -151,7 +151,7 @@ const ViewSelfAppraisal2 = () => {
       />
 
       {/* Header Section */}
-      <div className="px-8 py-4 flex items-center justify-between bg-white rounded-2xl shadow-md mb-4">
+      <div className="px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl shadow-md mb-4">
         <div className="flex items-center gap-4">
           <Link to="/emp/appraisal/businessappraisal" className="group">
             <FaRegArrowAltCircleLeft
@@ -192,7 +192,7 @@ const ViewSelfAppraisal2 = () => {
           <section className="bg-white rounded-2xl shadow-lg overflow-hidden w-full">
             <div className="p-6">
               <div className="overflow-x-auto bg-white rounded-xl shadow-sm">
-                <table className="w-full text-center border-collapse">
+                <table className="w-full min-w-[800px] text-center border-collapse">
                   <thead>
                     <tr className="bg-gray-50 font-semibold text-gray-700 h-[50px] border-b-2 border-gray-200">
                       <th className="px-4 py-3 w-16">Sr. No.</th>

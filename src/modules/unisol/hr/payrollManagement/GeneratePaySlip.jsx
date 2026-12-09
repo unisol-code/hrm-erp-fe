@@ -959,7 +959,7 @@ const GeneratePaySlip = () => {
       ) : employeePaySlipDetails ? (
         <div className="shadow-xl rounded-2xl overflow-hidden bg-white">
           <div
-            className="flex justify-between items-center px-6 py-4"
+            className="flex flex-wrap justify-between items-center gap-2 px-4 py-4 md:px-6"
             style={{ backgroundColor: theme?.secondaryColor }}
           >
             <h2 className="text-lg md:text-xl font-bold text-black">

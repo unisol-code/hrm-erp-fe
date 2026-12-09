@@ -592,7 +592,7 @@ const downloadAsPDF = () => {
                     /* Desktop View - Table Layout */
                     <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 mt-2">
                       <div
-                        className="overflow-y-auto"
+                        className="overflow-x-auto overflow-y-auto"
                         style={{
                           maxHeight: "500px",
                           scrollbarWidth: "none",
@@ -610,7 +610,7 @@ const downloadAsPDF = () => {
                       }
                     `}
                         </style>
-                        <table className="min-w-full table-fixed">
+                        <table className="min-w-[900px] table-fixed">
                           <thead
                             className="text-white"
                             style={{

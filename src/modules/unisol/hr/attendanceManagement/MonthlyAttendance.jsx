@@ -193,14 +193,14 @@ const downloadAsPDF = () => {
             <div className="w-full bg-white rounded-2xl overflow-hidden">
                 {/* Search & Filter Bar */}
                 <div
-                    className="flex flex-wrap items-center justify-between gap-4 py-4 px-8 rounded-t-xl"
+                    className="flex flex-wrap items-center justify-between gap-4 py-4 px-4 md:px-8 rounded-t-xl"
                     style={{ backgroundColor: theme.secondaryColor }}
                 >
                     <h1 className="text-[#252C58] text-xl whitespace-nowrap">
                         Employee Monthly Attendance List
                     </h1>
 
-                    <div className="flex justify-end items-center gap-2">
+                    <div className="flex w-full flex-wrap items-center justify-end gap-2 md:w-auto">
                         <Select
                             name="department"
                             isLoading={employeeLoading}

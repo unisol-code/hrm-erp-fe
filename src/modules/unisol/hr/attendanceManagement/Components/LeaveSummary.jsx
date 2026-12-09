@@ -15,7 +15,7 @@ const LeaveSummary = () => {
 
   // Small reusable card for stats
   const StatCard = ({ label, value, color }) => (
-    <div className="p-4 bg-white rounded-xl shadow-sm border">
+    <div className="p-3 md:p-4 bg-white rounded-xl shadow-sm border">
       <p className="text-gray-500 text-sm">{label}</p>
       <p className={`text-lg font-semibold ${color}`}>{value ?? "-"}</p>
     </div>
@@ -26,7 +26,7 @@ const LeaveSummary = () => {
    
 {/* Header */}
 <div
-  className="flex justify-between items-center w-full px-8 py-5 rounded-t-2xl"
+  className="flex flex-wrap justify-between items-center gap-2 w-full px-4 py-4 rounded-t-2xl md:px-8 md:py-5"
   style={{ backgroundColor: theme.secondaryColor }}
 >
   <div className="flex flex-col gap-1">
@@ -46,7 +46,7 @@ const LeaveSummary = () => {
         {/* Overall Summary */}
         {/* <div className="rounded-xl p-5 border border-gray-200 bg-gray-50">
           <h2 className="text-gray-700 font-semibold mb-4">Overall Summary</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
             <StatCard label="Total Leaves" value={employeeLeaveSummary?.totalLeavesTaken} color="text-blue-600" />
             <StatCard label="Leave Balance" value={employeeLeaveSummary?.leaveBalance} color="text-green-600" />
             <StatCard label="Upcoming Leaves" value={employeeLeaveSummary?.upcomingLeaves} color="text-purple-600" />
@@ -56,7 +56,7 @@ const LeaveSummary = () => {
         {/* Casual Leaves */}
         <div className="rounded-xl p-5 border border-gray-200 bg-gray-50">
           <h2 className="text-gray-700 font-semibold mb-4">Casual Leaves</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
             <StatCard label="Total Leaves" value={employeeLeaveSummary?.LeaveSummary[0]?.CasualLeave?.TotalLeave ?? "N/A"} color="text-blue-600" />
             <StatCard label="Leave Balance" value={employeeLeaveSummary?.LeaveSummary[0]?.CasualLeave?.PendingLeave ?? "N/A"} color="text-green-600" />
             <StatCard label="Leave Taken" value={employeeLeaveSummary?.LeaveSummary[0]?.CasualLeave?.LeaveTaken ?? "N/A"} color="text-red-500" />
@@ -66,7 +66,7 @@ const LeaveSummary = () => {
         {/* Sick Leaves */}
         <div className="rounded-xl p-5 border border-gray-200 bg-gray-50">
           <h2 className="text-gray-700 font-semibold mb-4">Sick Leaves</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
             <StatCard label="Total Leaves" value={employeeLeaveSummary?.LeaveSummary[1]?.SickLeave?.TotalLeave ?? "N/A"} color="text-blue-600" />
             <StatCard label="Leave Balance" value={employeeLeaveSummary?.LeaveSummary[1]?.SickLeave?.PendingLeave ?? "N/A"} color="text-green-600" />
             <StatCard label="Leave Taken" value={employeeLeaveSummary?.LeaveSummary[1]?.SickLeave?.LeaveTaken ?? "N/A"} color="text-red-500" />
@@ -76,7 +76,7 @@ const LeaveSummary = () => {
         {/* Festival Leaves */}
         <div className="rounded-xl p-5 border border-gray-200 bg-gray-50">
           <h2 className="text-gray-700 font-semibold mb-4">Vacation Leaves</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
             <StatCard label="Total Leaves" value={employeeLeaveSummary?.LeaveSummary[2]?.VacationLeave?.TotalLeave ?? "N/A"} color="text-blue-600" />
             <StatCard label="Leave Balance" value={employeeLeaveSummary?.LeaveSummary[2]?.VacationLeave?.PendingLeave ?? "N/A"} color="text-green-600" />
             <StatCard label="Leave Taken" value={employeeLeaveSummary?.LeaveSummary[2]?.VacationLeave?.LeaveTaken ?? "N/A"} color="text-red-500" />

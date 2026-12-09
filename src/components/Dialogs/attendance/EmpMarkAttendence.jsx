@@ -41,7 +41,7 @@ const EmpMarkAttendence = ({ onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-10 flex items-center justify-center z-50 ">
-      <div className="bg-[#EBFAFF] rounded-2xl shadow-lg w-[615px] h-[415px] ">
+      <div className="bg-[#EBFAFF] rounded-2xl shadow-lg w-[95vw] max-w-[615px] h-auto max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div
           className="flex justify-between h-[89px] w-full  items-center border-b p-8"

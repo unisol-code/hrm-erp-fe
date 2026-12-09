@@ -130,7 +130,7 @@ const ScheduleMeeting = () => {
           </DialogTitle>
           <DialogContent>
             <div className="w-full flex flex-col py-4 gap-6">
-              <div className="grid grid-cols-5 space-x-2">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 <h2 className="col-span-1">Meeting Title :</h2>
                 <div className="col-span-4 pr-4">
                   <input
@@ -146,7 +146,7 @@ const ScheduleMeeting = () => {
                   ) : null}
                 </div>
               </div>
-              <div className="grid grid-cols-5 space-x-2">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 <h2 className="col-span-1">Date & Time :</h2>
                 <div className="col-span-4 pr-4 flex gap-4">
                   <input
@@ -171,7 +171,7 @@ const ScheduleMeeting = () => {
                   ) : null}
                 </div>
               </div>
-              <div className="grid grid-cols-5 space-x-2">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 <h2 className="col-span-1">Location :</h2>
                 <div className="col-span-4 pr-4">
                   <input
@@ -187,7 +187,7 @@ const ScheduleMeeting = () => {
                   ) : null}
                 </div>
               </div>
-              <div className="grid grid-cols-5 space-x-2">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 <h2 className="col-span-1">Attendees :</h2>
                 <div className="col-span-4 pr-4">
                   <Select
@@ -202,7 +202,7 @@ const ScheduleMeeting = () => {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-5 space-x-2">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 <h2 className="col-span-1">Description :</h2>
                 <div className="col-span-4 pr-4">
                   <textarea
@@ -220,7 +220,7 @@ const ScheduleMeeting = () => {
                   ) : null}
                 </div>
               </div>
-              <div className="grid grid-cols-5 space-x-2">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 <h2 className="col-span-1">Reminder :</h2>
                 <div className="col-span-4 pr-4">
                   <select

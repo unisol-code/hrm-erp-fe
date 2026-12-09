@@ -182,7 +182,7 @@ const RatingOverview = () => {
             Performance Rating Scale:
           </Typography>
           <CardContent>
-            <div className="grid grid-cols-9 gap-4 mb-2">
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-9 sm:gap-4 mb-2">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((rating) => (
                 <button
                   key={rating}

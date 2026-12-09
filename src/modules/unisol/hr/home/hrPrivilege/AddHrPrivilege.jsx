@@ -352,17 +352,17 @@ function AddHRPrivilege() {
         ]}
       />
       {/* Header Section */}
-      <div className="py-4 px-8 flex flex-col md:flex-row md:items-center rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
+      <div className="py-4 px-4 md:px-8 flex flex-col md:flex-row md:items-center rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
         <div className="flex items-center gap-3 flex-1">
           <FaGraduationCap
             style={{ color: theme.primaryColor, fontSize: 32 }}
           />
-          <span className="text-2xl font-bold">{isEditMode ? "Edit HR Privilege" : "Assign HR Privilege"}</span>
+          <span className="text-xl md:text-2xl font-bold">{isEditMode ? "Edit HR Privilege" : "Assign HR Privilege"}</span>
         </div>
       </div>
 
       {/* Main content container */}
-      <main className="flex-grow max-w-screen-xl bg-white mx-auto rounded-xl sm:px-6 lg:px-8 py-8 w-full">
+      <main className="flex-grow max-w-screen-xl bg-white mx-auto rounded-xl px-3 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
         <HRPrivilegeForm
           theme={theme}
           navigate={navigate}
@@ -393,7 +393,7 @@ function AddHRPrivilege() {
           <button
             type="submit"
             style={{ backgroundColor: theme.primaryColor }}
-            className="inline-flex items-center gap-2 transition text-white px-5 py-3 rounded-md shadow-md font-semibold min-w-[220px] justify-center"
+            className="inline-flex items-center gap-2 transition text-white px-5 py-3 rounded-md shadow-md font-semibold w-full sm:w-auto sm:min-w-[220px] justify-center"
             aria-label="Assign HR Privilege"
             onClick={formik.handleSubmit}
             disabled={loading}

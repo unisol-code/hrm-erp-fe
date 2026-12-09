@@ -49,7 +49,7 @@ const TestResult = () => {
       <section className="bg-white  rounded-2xl shadow-lg overflow-hidden w-full">
         {/* Section Header - Gradient, Icon, Title */}
         <div
-          className="w-full h-[60px] shadow-sm flex items-center justify-between px-8 bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff]"
+          className="w-full min-h-[60px] shadow-sm flex items-center justify-between gap-3 px-4 md:px-8 bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff]"
           style={{
             background: `linear-gradient(90deg, #f5f9fc 0%, ${theme.highlightColor} 100%)`,
           }}
@@ -104,7 +104,7 @@ const TestResult = () => {
         {/* Table Section */}
         <div className="w-full p-4">
           <div className="overflow-x-auto">
-            <table className="w-full text-center">
+            <table className="w-full min-w-[600px] text-center">
               <thead>
                 <tr className="font-semibold text-gray-600 h-[50px] border-b-2 border-gray-300">
                   <th className="px-4">SR.No.</th>

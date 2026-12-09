@@ -7,6 +7,7 @@ import { FaEdit } from "react-icons/fa";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import useAttendence from "../../../../../hooks/unisol/attendence/useAttendence";
@@ -52,6 +53,7 @@ const InfoTile = ({ icon: Icon, label, value }) => (
 const StatusAndApproval = () => {
     const { empId } = useParams();
     const { theme } = useTheme();
+    const isSmallScreen = useMediaQuery("(max-width: 767px)");
     const isSuperAdmin = sessionStorage.getItem("isSuperAdminLogin") === "true";
 
     const {
@@ -284,6 +286,7 @@ const StatusAndApproval = () => {
                 open={viewOpen}
                 onClose={() => setViewOpen(false)}
                 maxWidth="md"
+                fullScreen={isSmallScreen}
                 fullWidth
                 PaperProps={{ className: "rounded-2xl overflow-hidden" }}
             >
@@ -418,7 +421,7 @@ const StatusAndApproval = () => {
             </Dialog>
 
             {/* Edit Dialog */}
-            <Dialog open={editOpen} onClose={() => setEditOpen(false)} maxWidth="md" fullWidth>
+            <Dialog open={editOpen} onClose={() => setEditOpen(false)} maxWidth="md" fullWidth fullScreen={isSmallScreen}>
                 <div
                     className="flex items-center justify-between px-4 py-3 rounded-t-md relative"
                     style={{ backgroundColor: theme.secondaryColor }}

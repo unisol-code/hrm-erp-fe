@@ -169,11 +169,11 @@ const MonthlyCategeoryBreakdownView = () => {
       />
 
       {/* Header Section */}
-      <div className="py-4 px-8 flex flex-col md:flex-row md:items-center rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
+      <div className="py-4 px-4 md:px-8 flex flex-col md:flex-row md:items-center rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
         <div className="flex items-center gap-3 flex-1">
           <FaUsers style={{ color: theme.primaryColor, fontSize: 32 }} />
           <div>
-            <span className="text-2xl font-bold">Category Wise Employee Expenses</span>
+            <span className="text-xl md:text-2xl font-bold">Category Wise Employee Expenses</span>
             <p className="text-sm text-gray-500 mt-1">
               Year: {displayYear} · Month: {displayMonth} · Category: {formatCategory(displayCategory)}
             </p>
@@ -222,7 +222,7 @@ const MonthlyCategeoryBreakdownView = () => {
           <>
             {/* Section Header - Gradient, Icon, Title */}
             <div
-              className="w-full h-[60px] flex items-center justify-between px-8 bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff]"
+              className="w-full min-h-[60px] flex flex-wrap items-center justify-between gap-2 px-4 md:px-8 bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff]"
               style={{
                 background: `linear-gradient(to right, ${theme.primaryColor}, ${theme.secondaryColor})`,
               }}
@@ -254,7 +254,7 @@ const MonthlyCategeoryBreakdownView = () => {
             {/* Table Section */}
             <div className="w-full p-4">
               <div className="overflow-x-auto">
-                <table className="w-full text-center">
+                <table className="w-full min-w-[800px] text-center">
                   <thead>
                     <tr className="font-semibold text-gray-600 h-[50px] border-b-2 border-gray-300">
                       <th className="px-4">Sr No.</th>

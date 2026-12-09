@@ -116,14 +116,14 @@ const EmployeeAttendence = () => {
       <div className="w-full bg-white rounded-2xl overflow-x-auto">
         {/* Search & Filter Bar */}
         <div
-          className="flex flex-wrap items-center justify-between gap-4 py-4 px-8 rounded-t-xl"
+          className="flex flex-wrap items-center justify-between gap-4 py-4 px-4 md:px-8 rounded-t-xl"
           style={{ backgroundColor: theme.secondaryColor }}
         >
           <h1 className="text-[#252C58] text-xl whitespace-nowrap">
             Employee List
           </h1>
 
-          <div className="flex justify-end items-center gap-2 min-w-0 overflow-hidden">
+          <div className="flex w-full min-w-0 flex-wrap items-center justify-end gap-2 md:w-auto">
 
             <Button
               variant={1}
@@ -184,7 +184,7 @@ const EmployeeAttendence = () => {
 
         {/* Table & Pagination */}
         <div>
-          <div className="max-h-[480px] overflow-x-auto overflow-y-scroll">
+          <div className="max-h-[480px] w-full overflow-auto">
             <table className="min-w-[650px] w-full text-left">
               <thead className="bg-gray-100">
                 <tr>
@@ -284,7 +284,7 @@ const EmployeeAttendence = () => {
                               type="button"
                               title="View"
                               style={{ color: theme.primaryColor }}
-                              className="hover:scale-110 transition"
+                              className="p-2 hover:scale-110 transition"
                               onClick={() => navigate(`/employeeAttendence/employeeAttendenceDetails/${detail?.EmpObjectId}`)}
                             >
                               <FaEye size={20} />

@@ -89,7 +89,7 @@ const AddEvent = ({ onClose, editing, data }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-30">
       <div className="flex h-screen w-screen items-center justify-center">
-        <div className="max-h-[90vh] w-[507px] overflow-y-auto bg-white shadow-lg">
+        <div className="max-h-[90vh] w-[95vw] max-w-[507px] overflow-y-auto bg-white shadow-lg">
           <div
             className="relative h-[61px] w-full"
             style={{ backgroundColor: theme.secondaryColor }}
