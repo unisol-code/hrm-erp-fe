@@ -163,15 +163,14 @@ const EmployeeAttendence = () => {
                     : "none",
                   borderRadius: "0.5rem",
                   padding: "3px",
-                  zIndex: 100,
+                  // ❌ zIndex: 100,  <-- YE LINE HATA DO
                 }),
                 menuPortal: (base) => ({
                   ...base,
-                  zIndex: 9999,
+                  zIndex: 9999, // ✅ Ye rahne do, taaki dropdown list sabse upar dikhe
                 }),
               }}
             />
-
             {/* Date Picker */}
             <input
               className="text-base px-4 py-2 rounded-md text-black border min-w-0 w-full sm:w-auto"

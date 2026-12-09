@@ -87,7 +87,7 @@ const Header = ({ onMenuClick }) => {
       </button>
 
       {/* Right Side: Icons and Profile */}
-      <div className="flex items-center gap-3 sm:gap-6 min-w-0 shrink-0">
+      <div className="ml-auto flex items-center gap-3 sm:gap-6 min-w-0 shrink-0">
         {/* Notification Bell with Badge */}
         <div className="relative">
           <button
