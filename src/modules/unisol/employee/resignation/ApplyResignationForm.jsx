@@ -269,7 +269,7 @@ const ApplyResignationForm = ({
                 />
               )}
 
-              {loan?.outstandingLoanAmount && (
+              {loan?.anyActiveLoan && loan?.outstandingLoanAmount && (
                 <>
                   <div className="md:col-span-2">
                     <label className="block text-sm font-semibold text-slate-700 mb-2">
