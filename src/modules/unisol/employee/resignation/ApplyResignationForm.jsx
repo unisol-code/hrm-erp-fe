@@ -270,59 +270,68 @@ const ApplyResignationForm = ({
               )}
 
               {loan?.anyActiveLoan && loan?.outstandingLoanAmount && (
-                <>
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-semibold text-slate-700 mb-2">
-                      Agree to Settlement via Final Pay?
-                    </label>
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        name="agreeToSettlement"
-                        checked={formik.values.agreeToSettlement}
-                        onChange={formik.handleChange}
-                        className="w-4 h-4 cursor-pointer"
-                        style={{ accentColor: theme.primaryColor }}
-                      />
-                      <span className="text-sm text-slate-700">
-                        Yes, I agree to settle via final pay
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-semibold text-slate-700 mb-2">
-                      Apply HR <span className="text-red-500">*</span>
-                    </label>
-                    <select
-                      name="applyToHR"
-                      value={formik.values.applyToHR}
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Agree to Settlement via Final Pay?
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      name="agreeToSettlement"
+                      checked={formik.values.agreeToSettlement}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-opacity-50"
-                    >
-                      <option value="" disabled>
-                        Select HR Name
-                      </option>
-                      {hrManagers?.map((hr) => (
-                        <option key={hr._id} value={hr._id}>
-                          {hr.fullName}
-                        </option>
-                      ))}
-                    </select>
-                    {renderError("applyToHR")}
+                      className="w-4 h-4 cursor-pointer"
+                      style={{ accentColor: theme.primaryColor }}
+                    />
+                    <span className="text-sm text-slate-700">
+                      Yes, I agree to settle via final pay
+                    </span>
                   </div>
-                </>
+                </div>
               )}
             </div>
           </div>
 
           <hr className="my-8 border-slate-200" />
 
-          {/* Section 6: Employee Declaration */}
+          {/* Section 6: HR Approval */}
           <div className="mb-8">
             <SectionHeader
               number={isEditMode ? "6" : "5"}
+              title="HR Approval"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="md:col-span-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Apply HR <span className="text-red-500">*</span>
+                </label>
+                <select
+                  name="applyToHR"
+                  value={formik.values.applyToHR}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-opacity-50"
+                >
+                  <option value="" disabled>
+                    Select HR Name
+                  </option>
+                  {hrManagers?.map((hr) => (
+                    <option key={hr._id} value={hr._id}>
+                      {hr.fullName}
+                    </option>
+                  ))}
+                </select>
+                {renderError("applyToHR")}
+              </div>
+            </div>
+          </div>
+
+          <hr className="my-8 border-slate-200" />
+
+          {/* Section 7: Employee Declaration */}
+          <div className="mb-8">
+            <SectionHeader
+              number={isEditMode ? "7" : "6"}
               title="Employee Declaration"
             />
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 space-y-4">
@@ -376,16 +385,16 @@ const ApplyResignationForm = ({
                 backgroundColor: theme.primaryColor,
                 opacity:
                   isSubmitting ||
-                  loading ||
-                  !formik.values.employeeDeclaration ||
-                  !isFormValid()
+                    loading ||
+                    !formik.values.employeeDeclaration ||
+                    !isFormValid()
                     ? 0.5
                     : 1,
                 cursor:
                   isSubmitting ||
-                  loading ||
-                  !formik.values.employeeDeclaration ||
-                  !isFormValid()
+                    loading ||
+                    !formik.values.employeeDeclaration ||
+                    !isFormValid()
                     ? "not-allowed"
                     : "pointer",
               }}
@@ -413,8 +422,8 @@ const ApplyResignationForm = ({
               {isSubmitting || loading
                 ? "Submitting..."
                 : isEditMode
-                ? "Update Resignation"
-                : "Submit Resignation"}
+                  ? "Update Resignation"
+                  : "Submit Resignation"}
             </button>
           </div>
         </div>
