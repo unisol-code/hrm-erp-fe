@@ -5,38 +5,38 @@ import * as Yup from "yup";
 import ApplyResignationForm from "./ApplyResignationForm";
 import { useTheme } from "../../../../hooks/theme/useTheme";
 import useEmpApplyLeave from "../../../../hooks/unisol/empLeave/useEmpApplyLeave";
-import useEmpExpense  from "../../../../hooks/unisol/empExpense/useEmpExpense";
+import useEmpExpense from "../../../../hooks/unisol/empExpense/useEmpExpense";
 import useResignation from "../../../../hooks/unisol/resignation/useResignation";
 
 const ApplyResignation = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { theme } = useTheme();
-  const {userForLeaveApply,userForApply} = useEmpApplyLeave();
+  const { userForLeaveApply, userForApply } = useEmpApplyLeave();
   const [loading, setLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const empId = sessionStorage.getItem("empId");
-  const {fetachNameAndDepartment,nameDeptManager}= useEmpExpense();
-  const {fetchResignationDetailById,resignationData,
-fetchEmployeeLoanResignationDetails,loanDetails,createResignation, updateResignationById,}=useResignation();
+  const { fetachNameAndDepartment, nameDeptManager } = useEmpExpense();
+  const { fetchResignationDetailById, resignationData,
+    fetchEmployeeLoanResignationDetails, loanDetails, createResignation, updateResignationById, } = useResignation();
   const isEditMode = Boolean(id);
   const noticePeriodDays =
-  parseInt(nameDeptManager?.data?.NoticePeriod, 10) || 0;
+    parseInt(nameDeptManager?.data?.NoticePeriod, 10) || 0;
   useEffect(() => {
     fetachNameAndDepartment(empId);
-  },[empId]);
-
-  useEffect(()=>{
-    fetchEmployeeLoanResignationDetails();
-  },[]);
-  console.log("loanDetailsInApplyResignation",loanDetails);
+  }, [empId]);
 
   useEffect(() => {
-  if (isEditMode) {
-    fetchResignationDetailById(id);
-  }
-}, [id]);
-  
+    fetchEmployeeLoanResignationDetails();
+  }, []);
+  console.log("loanDetailsInApplyResignation", loanDetails);
+
+  useEffect(() => {
+    if (isEditMode) {
+      fetchResignationDetailById(id);
+    }
+  }, [id]);
+
   // const [empBasicDetail, setEmpBasicDetail] = useState({
   //   employeeId: "EMP001",
   //   employeeName: "John Doe",
@@ -53,7 +53,7 @@ fetchEmployeeLoanResignationDetails,loanDetails,createResignation, updateResigna
   useEffect(() => {
     userForLeaveApply();
   }, []);
-  console.log("userForApply",userForApply);
+  console.log("userForApply", userForApply);
 
   const validationSchema = Yup.object({
     resignationReason: Yup.string().required("Resignation reason is required"),
@@ -64,7 +64,7 @@ fetchEmployeeLoanResignationDetails,loanDetails,createResignation, updateResigna
     }),
     detailedRemarks: Yup.string().required("Detailed remarks are required"),
     applyToHR: Yup.string().when([], {
-     is: () => loanDetails?.data?.anyActiveLoan,
+      is: () => loanDetails?.data?.anyActiveLoan,
 
       then: (schema) => schema.required("Please select an HR manager"),
       otherwise: (schema) => schema.notRequired(),
@@ -74,46 +74,46 @@ fetchEmployeeLoanResignationDetails,loanDetails,createResignation, updateResigna
       .required("Declaration is required"),
   });
 
-const formik = useFormik({
-  enableReinitialize: true,
-  initialValues: {
-    offboardingType: "Resignation",
-    resignationReason: resignationData?.resignationReason || "",
-    otherReason: "",
-    detailedRemarks: resignationData?.detailedRemarks || "",
-    noticePeriod: resignationData?.noticePeriodDays || "",
-    resignationDate: resignationData?.resignationDate
-      ? resignationData.resignationDate.split("T")[0]
-      : new Date().toISOString().split("T")[0],
-    agreeToSettlement: resignationData?.finalSettlement || false,
-    applyToHR: resignationData?.applyTo || "",
-    employeeDeclaration: true,
-  },
+  const formik = useFormik({
+    enableReinitialize: true,
+    initialValues: {
+      offboardingType: "Resignation",
+      resignationReason: resignationData?.resignationReason || "",
+      otherReason: "",
+      detailedRemarks: resignationData?.detailedRemarks || "",
+      noticePeriod: resignationData?.noticePeriodDays || "",
+      resignationDate: resignationData?.resignationDate
+        ? resignationData.resignationDate.split("T")[0]
+        : new Date().toISOString().split("T")[0],
+      agreeToSettlement: resignationData?.finalSettlement || false,
+      applyToHR: resignationData?.applyTo || "",
+      employeeDeclaration: true,
+    },
 
     validationSchema: validationSchema,
-onSubmit: async (values) => {
-  const payload = {
-    resignationReason: values.resignationReason,
-    resignationDate: values.resignationDate,
-    detailedRemarks: values.detailedRemarks,
-    noticePeriodDays: noticePeriodDays,
-    applyTo: values.applyToHR,
-    anyActiveLoan: loanDetails?.anyActiveLoan ? "true" : "false",
-    outstandingLoanAmount:loanDetails?.outstandingLoanAmount || 0,
-    finalSettlement: values.agreeToSettlement,
-  };
+    onSubmit: async (values) => {
+      const payload = {
+        resignationReason: values.resignationReason,
+        resignationDate: values.resignationDate,
+        detailedRemarks: values.detailedRemarks,
+        noticePeriodDays: noticePeriodDays,
+        applyTo: values.applyToHR,
+        anyActiveLoan: loanDetails?.anyActiveLoan ? "true" : "false",
+        outstandingLoanAmount: loanDetails?.outstandingLoanAmount || 0,
+        finalSettlement: values.agreeToSettlement,
+      };
 
-  if (isEditMode) {
-    // 🔁 EDIT
-    updateResignationById(id, payload);
-  } else {
-    // ➕ APPLY
-    createResignation({
-      ...payload,
-      offboardingtype: "Resignation",
-    });
-  }
-},
+      if (isEditMode) {
+        // 🔁 EDIT
+        updateResignationById(id, payload);
+      } else {
+        // ➕ APPLY
+        createResignation({
+          ...payload,
+          offboardingtype: "Resignation",
+        });
+      }
+    },
 
   });
 
@@ -121,7 +121,7 @@ onSubmit: async (values) => {
   // useEffect(() => {
   //   if (isEditMode) {
   //     setLoading(true);
-      
+
   //     setTimeout(() => {
   //       setEmpBasicDetail({
   //         employeeId: "EMP001",
@@ -135,7 +135,7 @@ onSubmit: async (values) => {
   //         hasActiveLoan: "true",
   //         outstandingLoanAmount: "50000",
   //       });
-        
+
   //       formik.setValues({
   //         offboardingType: "Resignation",
   //         resignationReason: "Better Opportunity",
@@ -155,28 +155,28 @@ onSubmit: async (values) => {
   //   }
   // }, [isEditMode]);
 
- const isFormValid = () => {
-  const hasRequiredFields =
-    formik.values.resignationReason &&
-    formik.values.detailedRemarks &&
-    formik.values.employeeDeclaration;
+  const isFormValid = () => {
+    const hasRequiredFields =
+      formik.values.resignationReason &&
+      formik.values.detailedRemarks &&
+      formik.values.employeeDeclaration;
 
-  const hasOtherReason =
-    formik.values.resignationReason !== "Other" ||
-    (formik.values.resignationReason === "Other" &&
-      formik.values.otherReason);
+    const hasOtherReason =
+      formik.values.resignationReason !== "Other" ||
+      (formik.values.resignationReason === "Other" &&
+        formik.values.otherReason);
 
-  const hasHRManager =
-    !loanDetails?.data?.anyActiveLoan ||
-    (loanDetails?.data?.anyActiveLoan && formik.values.applyToHR);
+    const hasHRManager =
+      !loanDetails?.data?.anyActiveLoan ||
+      (loanDetails?.data?.anyActiveLoan && formik.values.applyToHR);
 
-  return (
-    hasRequiredFields &&
-    hasOtherReason &&
-    hasHRManager &&
-    !Object.keys(formik.errors).length
-  );
-};
+    return (
+      hasRequiredFields &&
+      hasOtherReason &&
+      hasHRManager &&
+      !Object.keys(formik.errors).length
+    );
+  };
 
   if (loading) {
     return (
@@ -192,8 +192,8 @@ onSubmit: async (values) => {
       isSubmitting={isSubmitting}
       loading={loading}
       // empBasicDetail={nameDeptManager || loanDetails}
-       employee={nameDeptManager}
-       loan={loanDetails}
+      employee={nameDeptManager}
+      loan={loanDetails}
       id={id}
       navigate={navigate}
       isFormValid={isFormValid}
