@@ -41,12 +41,12 @@ const useEmpApplyLeave = () => {
         }
     };
 
-    const allLeaveTypes = async (empId) => {
+    const allLeaveTypes = async (empId,year) => {
         setLoading(true);
         try {
             const res = await fetchData({
                 method: "GET",
-                url: `${conf.apiBaseUrl}leave/getLeaveTypes?employeeId=${empId}`
+                url: `${conf.apiBaseUrl}leave/getLeaveTypes?employeeId=${empId}&year=${year}`
             })
 
             if (res) {
