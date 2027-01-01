@@ -20,8 +20,10 @@ import SidebarItem from "./SidebarItem";
 import SubMenuItem from "./SubMenuItem";
 import { IoChevronBackCircleSharp } from "react-icons/io5";
 
-function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+function Sidebar({ isMobileDrawer = false }) {
+  const [collapsedState, setCollapsedState] = useState(false);
+  // Mobile drawer is always fully expanded, regardless of the desktop rail state
+  const collapsed = isMobileDrawer ? false : collapsedState;
   const { theme } = useTheme();
   const [expandedItems, setExpandedItems] = useState([]);
   const [logoutClicked, setLogoutClicked] = useState(false);
@@ -182,7 +184,7 @@ function Sidebar() {
   );
 
   useEffect(() => {
-    const handleResize = () => setCollapsed(window.innerWidth < 768);
+    const handleResize = () => setCollapsedState(window.innerWidth < 768);
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -208,11 +210,11 @@ function Sidebar() {
   return (
     <div className="relative h-full">
       <div
-        className="absolute top-8 -right-1 z-[100] cursor-pointer"
+        className={`absolute top-8 -right-1 z-[100] cursor-pointer ${isMobileDrawer ? "hidden" : ""}`}
         style={{
           transform: 'translateX(50%)'
         }}
-        onClick={() => setCollapsed(!collapsed)}
+        onClick={() => setCollapsedState(!collapsedState)}
       >
         <IoChevronBackCircleSharp
           className={`transition-transform duration-300 ${collapsed ? "rotate-180" : "rotate-0"
@@ -228,7 +230,7 @@ function Sidebar() {
 
 
       <div
-        className={`${collapsed ? "w-[88px]" : "w-[300px]"} h-full overflow-y-auto scrollbar-hide flex justify-between flex-col gap-8 pt-4 shadow-xl`}
+        className={`${isMobileDrawer ? "w-full" : collapsed ? "w-[88px]" : "w-[300px]"} h-full overflow-y-auto scrollbar-hide flex justify-between flex-col gap-8 pt-4 shadow-xl`}
         style={{ backgroundColor: theme?.bgSidebar }}
       >
         <div className="flex flex-col px-3">

@@ -85,9 +85,9 @@ const YearlyEmpWise = () => {
           </div>
         ) : (
           <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-            <div className="md:flex">
+            <div className="flex flex-col md:flex-row">
               <div
-                className="md:w-1/4 p-6 flex flex-col items-center justify-center"
+                className="w-full md:w-1/4 p-4 md:p-6 flex flex-col items-center justify-center"
                 style={{ backgroundColor: theme.primaryColor }}
               >
                 {data.photo ? (
@@ -107,7 +107,7 @@ const YearlyEmpWise = () => {
                 </p>
               </div>
 
-              <div className="md:w-3/4 p-6">
+              <div className="w-full md:w-3/4 p-4 md:p-6">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-3">
                   <div>
                     <h1 className="text-2xl font-bold text-gray-800">
@@ -319,7 +319,7 @@ const YearlyEmpWise = () => {
                 </p>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full table-auto">
+                <table className="min-w-[760px] w-full table-auto">
                   <thead className="bg-gray-50">
                     <tr>
                       <th className="p-4 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">Month</th>

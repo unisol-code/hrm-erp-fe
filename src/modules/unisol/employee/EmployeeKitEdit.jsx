@@ -54,9 +54,9 @@ const EmployeeKitEdit = () => {
           { text: "Welocome Kit" },
         ]}
       />
-      <div className="relative mb-4 flex items-center gap-4 rounded-2xl border-b bg-white px-8 py-3 shadow-md">
+      <div className="relative mb-4 flex flex-wrap items-center gap-4 rounded-2xl border-b bg-white px-4 py-3 shadow-md md:px-8">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">
+          <h2 className="text-xl md:text-2xl font-bold text-gray-800">
             Welcome Kit Edit Page
           </h2>
         </div>
@@ -65,9 +65,9 @@ const EmployeeKitEdit = () => {
         {welcomeKitData?.welcomeKits?.map((kit) => (
           <div
             key={kit.welcomeKitId}
-            className="rounded-xl border bg-white p-5 shadow-sm"
+            className="rounded-xl border bg-white p-4 shadow-sm md:p-5"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <input
                 type="checkbox"
                 checked={selectedKits.includes(kit.welcomeKitId)}
@@ -92,7 +92,7 @@ const EmployeeKitEdit = () => {
             </div>
 
             {/* Images */}
-            <div className="mt-3 flex gap-3">
+            <div className="mt-3 flex flex-wrap gap-3">
               {kit.photos?.map((img, index) => (
                 <img
                   key={index}
@@ -107,7 +107,7 @@ const EmployeeKitEdit = () => {
           </div>
         ))}
       </div>
-      <div className="flex justify-center gap-6 mt-3">
+      <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-6 mt-3">
         {/* <button
           onClick={() => navigate(-1)}
           className="mt-4 rounded-md bg-blue-500 px-6 py-2 text-white hover:bg-blue-600 disabled:opacity-50"

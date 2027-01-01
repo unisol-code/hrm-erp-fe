@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { IoMdClose } from "react-icons/io";
+import { RiImageCircleLine } from "react-icons/ri";
 import useCoreHR from "../../hooks/unisol/coreHr/useCoreHR";
 import { useFormik } from "formik";
 import * as Yup from "yup";

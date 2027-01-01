@@ -1,7 +1,7 @@
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import useEmpApplyLeave from "./../../../hooks/unisol/empLeave/useEmpApplyLeave";
 import Breadcrumb from "../../../components/BreadCrumb";
 import {
@@ -77,18 +77,6 @@ const LeaveManagement = () => {
 
   const empId = sessionStorage.getItem("empId");
 
-  useEffect(() => {
-    userForLeaveApply();
-    totalLeaves(empId);
-    leavePending(empId);
-    leaveTaken(empId);
-  }, []);
-  useEffect(() => {
-    allLeaveTypes(empId);
-  }, [empId])
-
-  console.log("total", leavesTotal);
-  console.log(leaveType)
   const todayStr = new Date().toISOString().split("T")[0];
   const formik = useFormik({
     initialValues: {
@@ -120,9 +108,35 @@ const LeaveManagement = () => {
     },
   });
 
-  console.log("userForApply", userForApply)
+  // ✅ year derive from fromDate (fallback current year)
+  const year = useMemo(() => {
+    return formik.values.fromDate
+      ? new Date(formik.values.fromDate).getFullYear()
+      : new Date().getFullYear();
+  }, [formik.values.fromDate]);
+
+  useEffect(() => {
+    userForLeaveApply();
+    totalLeaves(empId);
+    leavePending(empId);
+    leaveTaken(empId);
+  }, []);
+
+  // ✅ pass year to allLeaveTypes
+  useEffect(() => {
+    if (empId) {
+      allLeaveTypes(empId, year);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [empId, year]);
+
+  console.log("total", leavesTotal);
+  console.log(leaveType);
   const applyToOptions =
-    userForApply?.map((name) => ({ value: name?._id, label:`${name?.fullName} ${name?.role ? "- " + "(Super Admin)" : ""}`})) || [];
+    userForApply?.map((name) => ({
+      value: name?._id,
+      label: `${name?.fullName} ${name?.role ? "- " + "(Super Admin)" : ""}`,
+    })) || [];
 
   const handleApplyToChange = (selectedOption) => {
     formik.setFieldValue("applyTo", selectedOption ? selectedOption.value : "");
@@ -211,22 +225,26 @@ const LeaveManagement = () => {
                       options={
                         Array.isArray(leaveType?.availableLeaveTypes)
                           ? leaveType.availableLeaveTypes.map((lt) => ({
-                            value: lt.type,
-                            label: lt.type
-                          }))
+                              value: lt.type,
+                              label: lt.type,
+                            }))
                           : []
                       }
-                      value={leaveType?.availableLeaveTypes
-                        ? {
-                          value: formik.values.leaveType,
-                          label: leaveType.availableLeaveTypes.find(
-                            (lt) => lt.type === formik.values.leaveType
-                          )?.type
-                        }
-                        : null
+                      value={
+                        leaveType?.availableLeaveTypes
+                          ? {
+                              value: formik.values.leaveType,
+                              label: leaveType.availableLeaveTypes.find(
+                                (lt) => lt.type === formik.values.leaveType
+                              )?.type,
+                            }
+                          : null
                       }
                       onChange={(selectedOption) =>
-                        formik.setFieldValue("leaveType", selectedOption?.value || "")
+                        formik.setFieldValue(
+                          "leaveType",
+                          selectedOption?.value || ""
+                        )
                       }
                       isClearable
                       placeholder="Select Leave Type"
@@ -377,7 +395,7 @@ const LeaveManagement = () => {
                       {card.data?.sickLeaves ?? "0"}
                     </span>
                   </div>
-                     <div className="flex justify-between">
+                  <div className="flex justify-between">
                     <span className="font-semibold">Vacation Leaves:</span>
                     <span className={`font-bold text-lg ${card.colors}`}>
                       {card.data?.vacationLeaves ?? "0"}

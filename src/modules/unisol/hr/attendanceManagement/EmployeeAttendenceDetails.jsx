@@ -201,7 +201,7 @@ const EmployeeAttendenceDetails = () => {
               {/* Yearly Attendance Summary */}
               <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
                 <div
-                  className="w-full h-[60px] flex items-center justify-between px-8"
+                  className="w-full h-[60px] flex items-center justify-between gap-2 px-4 md:px-8"
                   style={{ backgroundColor: theme.secondaryColor }}
                 >
                   <div className="flex items-center gap-3">
@@ -225,8 +225,8 @@ const EmployeeAttendenceDetails = () => {
                   <div className="px-4 py-4">
                     {employeeYearlyAttendanceDetails?.yearlySummaries?.length ? (
                       <div className="w-full">
-                        <div className="relative">
-                          <table className="w-full text-center table-fixed">
+                        <div className="relative w-full overflow-x-auto">
+                          <table className="min-w-[520px] w-full text-center table-fixed">
                             <thead className="bg-white sticky top-0 z-10">
                               <tr className="font-semibold text-gray-600 h-[40px] border-b-2 border-gray-300">
                                 <th className="px-4 w-1/4">Year</th>
@@ -237,7 +237,7 @@ const EmployeeAttendenceDetails = () => {
                             </thead>
                           </table>
                           <div style={{ maxHeight: 160, overflowY: "auto" }}>
-                            <table className="w-full text-center table-fixed">
+                            <table className="min-w-[520px] w-full text-center table-fixed">
                               <tbody>
                                 {employeeYearlyAttendanceDetails.yearlySummaries.map(
                                   (data) => (
@@ -290,7 +290,7 @@ const EmployeeAttendenceDetails = () => {
 
             <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
               <div
-                className="w-full h-[60px]  flex items-center justify-between px-8"
+                className="w-full h-[60px] flex items-center justify-between gap-2 px-4 md:px-8"
                 style={{ backgroundColor: theme.secondaryColor }}
               >
                 <div className="flex items-center gap-3">
@@ -299,7 +299,7 @@ const EmployeeAttendenceDetails = () => {
                     Attendance Summary
                   </h2>
                 </div>
-                <div className="flex gap-5">
+                <div className="flex flex-wrap gap-3 md:gap-5">
                   {!isSummaryCollapsed && (
                     <Select
                       options={yearOptions}
@@ -333,8 +333,8 @@ const EmployeeAttendenceDetails = () => {
               {!isSummaryCollapsed && (
                 <div className="px-4 py-4">
                   <div className="w-full">
-                    <div className="relative">
-                      <table className="w-full text-center table-fixed">
+                    <div className="relative w-full overflow-x-auto">
+                      <table className="min-w-[520px] w-full text-center table-fixed">
                         <thead className="bg-white sticky top-0 z-10">
                           <tr className="font-semibold text-gray-600 h-[40px] border-b-2 border-gray-300">
                             <th className="px-4 w-1/4">Month</th>
@@ -345,7 +345,7 @@ const EmployeeAttendenceDetails = () => {
                         </thead>
                       </table>
                       <div style={{ maxHeight: 160, overflowY: "auto" }}>
-                        <table className="w-full text-center table-fixed">
+                        <table className="min-w-[520px] w-full text-center table-fixed">
                           <tbody>
                             {twoMonthAttendence?.map((data) => {
                               const monthIndex = new Date(
@@ -393,7 +393,7 @@ const EmployeeAttendenceDetails = () => {
             {/* Weekly Overview */}
             <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
               <div
-                className="w-full h-[60px] bg-opacity-50 flex items-center justify-between px-8"
+                className="w-full h-[60px] bg-opacity-50 flex items-center justify-between gap-2 px-4 md:px-8"
                 style={{ backgroundColor: theme.secondaryColor }}
               >
                 <div className="flex items-center gap-3">
@@ -416,8 +416,8 @@ const EmployeeAttendenceDetails = () => {
               {!isWeeklyCollapsed && (
                 <div className="px-4 py-4">
                   <div className="w-full">
-                    <div className="relative">
-                      <table className="w-full text-center table-fixed">
+                    <div className="relative w-full overflow-x-auto">
+                      <table className="min-w-[520px] w-full text-center table-fixed">
                         <thead className="bg-white sticky top-0 z-10">
                           <tr className="font-semibold text-gray-600 h-[40px] border-b-2 border-gray-300">
                             <th className="px-4 w-1/4">Date</th>
@@ -428,7 +428,7 @@ const EmployeeAttendenceDetails = () => {
                         </thead>
                       </table>
                       <div style={{ maxHeight: 320, overflowY: "auto" }}>
-                        <table className="w-full text-center table-fixed">
+                        <table className="min-w-[520px] w-full text-center table-fixed">
                           <tbody>
                             {weeklyAttendence?.map((data) => (
                               <tr

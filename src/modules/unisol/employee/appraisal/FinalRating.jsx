@@ -243,8 +243,8 @@ const FinalRating = () => {
 
                                 {/* Rating Table */}
                                 <div className="p-6">
-                                    <div className="bg-white rounded-xl overflow-hidden border border-gray-200">
-                                        <table className="w-full text-left">
+                                    <div className="bg-white rounded-xl overflow-x-auto border border-gray-200">
+                                        <table className="w-full min-w-[600px] text-left">
                                             <thead>
                                                 <tr style={{ backgroundColor: `${theme?.primaryColor}20` }}>
                                                     <th className="px-6 py-4 text-sm font-semibold text-gray-700">Rating Type</th>

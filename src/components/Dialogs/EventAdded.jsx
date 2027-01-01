@@ -4,7 +4,7 @@ import ABSTRACT from '../../assets/images/background-abstract.png'
 const EventAdded = ({ onClose }) => {
     return (
         <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
-            <div className=" rounded-xl w-[641px] h-[419px] p-10 relative" style={{ backgroundImage: `url(${ABSTRACT})` }}>
+            <div className=" rounded-xl w-[95vw] max-w-[641px] h-auto min-h-[340px] p-6 md:p-10 relative" style={{ backgroundImage: `url(${ABSTRACT})` }}>
 
                 {/* Close Button */}
                 <button onClick={onClose} className="absolute top-6 right-8 text-black hover text-3xl">

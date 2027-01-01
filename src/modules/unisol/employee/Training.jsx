@@ -114,7 +114,7 @@ const Training = () => {
       <Breadcrumb linkText={[{ text: "Project" }]} />
       <div className="flex flex-col gap-4">
         {/* Header Section */}
-        <div className="text-2xl font-bold py-4 px-8 flex items-center rounded-2xl bg-white shadow-lg gap-3">
+        <div className="text-xl md:text-2xl font-bold py-4 px-4 md:px-8 flex flex-wrap items-center rounded-2xl bg-white shadow-lg gap-3">
           <FaBookOpen style={{ color: theme.primaryColor, fontSize: 32 }} />{" "}
           Project Overview
         </div>

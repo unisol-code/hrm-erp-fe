@@ -217,21 +217,21 @@ const EmpLoanRequestList = () => {
       <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
         {/* Header */}
         <div
-          className="px-6 py-4 border-b"
+          className="px-4 py-4 border-b md:px-6"
           style={{ backgroundColor: theme.secondaryColor }}
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
             {/* Left side: Title */}
             <div>
-              <h1 className="text-2xl font-bold">Employee Loan Requests</h1>
-              <p className="text-gray-600">
+              <h1 className="text-xl font-bold md:text-2xl">Employee Loan Requests</h1>
+              <p className="text-sm text-gray-600 md:text-base">
                 View and manage loan applications from employees
               </p>
             </div>
 
             {/* Right side: Search */}
-            <div className="relative">
+            <div className="relative w-full sm:w-auto">
               <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 value={search}
@@ -255,8 +255,8 @@ const EmpLoanRequestList = () => {
 
         {/* Table */}
         <Box>
-          <TableContainer>
-            <Table>
+          <TableContainer sx={{ overflowX: "auto" }}>
+            <Table sx={{ minWidth: 1000 }}>
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#f9fafb" }}>
                   {[

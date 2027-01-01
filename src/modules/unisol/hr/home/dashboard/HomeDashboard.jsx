@@ -18,7 +18,7 @@ import useDashboard from "../../../../../hooks/unisol/hrDashboard/useDashborad";
 import Calendar from "react-calendar";
 import "../../../../../css/calendar.css";
 import { HiBars2 } from "react-icons/hi2";
-import { Dialog, DialogContent, DialogTitle } from "@mui/material";
+import { Dialog, DialogContent, DialogTitle, useMediaQuery } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import useCoreHRAttendance from "../../../../../hooks/unisol/coreHr/useCoreHRAttendance";
 import Pagination from "../../../../../components/Pagination";
@@ -30,6 +30,7 @@ import LoaderSpinner from "../../../../../components/LoaderSpinner"
 const HrDashboard = () => {
   const { switchTheme } = useTheme();
   const { theme } = useTheme();
+  const isSmallScreen = useMediaQuery("(max-width: 767px)");
   const navigate = useNavigate();
   const compId = sessionStorage.getItem("companyId");
   const [companyId, setCompanyId] = useState(compId);
@@ -264,10 +265,10 @@ const HrDashboard = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
         {/* Total Employee Card */}
-        <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100">
-          <div className="flex items-center justify-between mb-4">
+        <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold text-gray-700">Total Employee</h2>
             <div className={`rounded-full px-3 py-1 flex items-center text-sm font-medium
               ${homeTotalEmpAttendance?.percentageChange > 0
@@ -311,8 +312,8 @@ const HrDashboard = () => {
         </div>
 
         {/* New Employees Card */}
-        <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100">
-          <div className="flex items-center justify-between mb-4">
+        <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold text-gray-700">New Employees</h2>
           </div>
           <h2 className="text-3xl font-bold text-gray-800 mb-2">
@@ -358,8 +359,8 @@ const HrDashboard = () => {
         </div>
 
         {/* Today's Attendance Card */}
-        <div className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100">
-          <div className="flex items-center justify-between mb-4">
+        <div className="bg-white rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold text-gray-700">Today's Attendance</h2>
             <div className={`rounded-full px-3 py-1 flex items-center text-sm font-medium
               ${homeTodaysEmpAttendance?.percentageIncrease > 0
@@ -419,9 +420,9 @@ const HrDashboard = () => {
       </div>
 
 
-      <div className="flex flex-wrap justify-between gap-2 w-full">
+      <div className="flex w-full flex-wrap justify-between gap-4 md:gap-2">
         {/* Event calendar */}
-        <div className="bg-white flex flex-col w-full md:w-[36%] rounded-md relative">
+        <div className="bg-white flex flex-col w-full min-w-0 md:w-[36%] rounded-md relative">
           <div className="h-[350px] w-full day-tile-wrapper">
             <Calendar
               value={value}
@@ -461,7 +462,7 @@ const HrDashboard = () => {
                 return null;
               }}
             />
-            <Dialog open={open} onClose={handleClose} fullWidth>
+            <Dialog open={open} onClose={handleClose} fullWidth fullScreen={isSmallScreen}>
               <DialogTitle className="flex items-center justify-between bg-[#CDEDF9]">
                 <span className=" flex">Meeting Details</span>
 
@@ -473,7 +474,7 @@ const HrDashboard = () => {
               <DialogContent>
                 {meetingInfo ? (
                   <div className="w-full flex flex-col gap-6 px-2">
-                    <div className="grid grid-cols-3 w-full">
+                    <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3 w-full">
                       <div className="col-span-1 font-semibold text-gray-500">
                         Field
                       </div>
@@ -483,13 +484,13 @@ const HrDashboard = () => {
                       </div>
                     </div>
                     {meetingInfo?.title && (
-                      <div className="grid grid-cols-3">
+                      <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3">
                         <div className="col-span-1">Meeting Title</div>
                         <div className="col-span-2">{meetingInfo?.title}</div>
                       </div>
                     )}
                     {meetingInfo?.date && (
-                      <div className="grid grid-cols-3 w-full">
+                      <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3 w-full">
                         <div className="col-span-1">Date</div>
                         <div className="col-span-2">
                           {" "}
@@ -498,13 +499,13 @@ const HrDashboard = () => {
                       </div>
                     )}
                     {meetingInfo?.time && (
-                      <div className="grid grid-cols-3 w-full">
+                      <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3 w-full">
                         <div className="col-span-1">Time</div>
                         <div className="col-span-2"> {meetingInfo?.time}</div>
                       </div>
                     )}
                     {meetingInfo?.location && (
-                      <div className="grid grid-cols-3 w-full">
+                      <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3 w-full">
                         <div className="col-span-1">Location</div>
                         <div className="col-span-2">
                           {" "}
@@ -513,7 +514,7 @@ const HrDashboard = () => {
                       </div>
                     )}
                     {meetingInfo?.participants && (
-                      <div className="grid grid-cols-3 w-full">
+                      <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3 w-full">
                         <div className="col-span-1">Attendees</div>
                         <div className="col-span-2">
                           <ul className="flex flex-col">
@@ -527,7 +528,7 @@ const HrDashboard = () => {
                       </div>
                     )}
                     {meetingInfo?.description && (
-                      <div className="grid grid-cols-3 w-full">
+                      <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3 w-full">
                         <div className="col-span-1">Description</div>
                         <div className="col-span-2">
                           {meetingInfo?.description}
@@ -535,7 +536,7 @@ const HrDashboard = () => {
                       </div>
                     )}
                     {meetingInfo?.organizer && (
-                      <div className="grid grid-cols-3 w-full">
+                      <div className="grid grid-cols-1 gap-x-2 sm:grid-cols-3 w-full">
                         <div className="col-span-1">Organizer</div>
                         <div className="col-span-2">
                           {" "}
@@ -568,7 +569,7 @@ const HrDashboard = () => {
         </div>
 
         {/* bar chart for attendance*/}
-        <div className="bg-white rounded-md py-4 px-4 flex flex-col w-full md:w-[36%]">
+        <div className="bg-white rounded-md py-4 px-4 flex flex-col w-full min-w-0 md:w-[36%]">
           <h2 className="text-[18px] px-4 py-2">Weekly Attendance</h2>
           <div className="w-full h-[310px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -614,7 +615,7 @@ const HrDashboard = () => {
 
         {/* Celebration events */}
         <div
-          className="w-full md:w-[24%] flex flex-col rounded-md"
+          className="w-full min-w-0 md:w-[24%] flex flex-col rounded-md"
           style={{ backgroundImage: `url(${EventTemplate})` }}
         >
           <div className="flex justify-end px-4 pt-2">
@@ -662,7 +663,7 @@ const HrDashboard = () => {
 
       {/* Employee Status Overview  */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200"
+        <div className="px-4 py-4 border-b border-gray-200 md:px-6"
           style={{ backgroundColor: theme.secondaryColor }}>
           <h2 className="font-semibold text-gray-700 text-lg">
             Company Overview
@@ -670,9 +671,9 @@ const HrDashboard = () => {
           <p className="text-sm text-gray-600">View company-wise attendance statistics</p>
         </div>
 
-        <div className="px-6 max-h-[400px] overflow-y-auto">
+        <div className="max-h-[400px] overflow-y-auto px-2 md:px-6">
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
+            <table className="w-full min-w-[640px] border-collapse">
               <thead className="sticky top-0 bg-white z-10 shadow-sm">
                 <tr className="h-12 border-b border-gray-200">
                   <th className="text-left px-4 py-3 text-sm font-medium text-gray-600 whitespace-nowrap">Company Name</th>
@@ -706,7 +707,7 @@ const HrDashboard = () => {
                     <td className="px-4 py-3 whitespace-nowrap">
                       <button
                         onClick={() => handleCompanyName(list)}
-                        className="text-white px-4 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm hover:shadow-md"
+                        className="text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm hover:shadow-md"
                         style={{ backgroundColor: theme.primaryColor }}
                       >
                         View More

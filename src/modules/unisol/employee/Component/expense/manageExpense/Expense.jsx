@@ -3,7 +3,7 @@ import { Tab, useMediaQuery } from "@mui/material";
 import { TabContext } from "@mui/lab";
 import { TabList } from "@mui/lab";
 import { TabPanel } from "@mui/lab";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFnsV3";
@@ -41,6 +41,42 @@ import Button from "../../../../../../components/Button";
 import ManageExpenseDA from "./ManageExpenseDA";
 import Select from "react-select";
 
+// Date-picker library detected: MUI X DatePicker (@mui/x-date-pickers) with AdapterDateFnsV3.
+// Allowed expense window: 1st day of current month through 2nd day of next month (local day-level).
+const getExpenseDateRange = (baseDate = new Date()) => {
+  const now = new Date(baseDate);
+  const minDate = new Date(now.getFullYear(), now.getMonth(), 1);
+  const maxDate = new Date(now.getFullYear(), now.getMonth() + 1, 2); // handles Dec -> Jan rollover
+  return { minDate, maxDate };
+};
+
+const toLocalDay = (value) => {
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+};
+
+const isDateWithinExpenseRange = (value, range = getExpenseDateRange()) => {
+  const day = toLocalDay(value);
+  if (!day) return false;
+  const min = toLocalDay(range.minDate);
+  const max = toLocalDay(range.maxDate);
+  return day >= min && day <= max;
+};
+
+const formatDateLabel = (value) => {
+  const day = toLocalDay(value);
+  if (!day) return "";
+  return day.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+};
+
+const getExpenseDateError = (value, range = getExpenseDateRange()) => {
+  if (!value) return "Date is required";
+  if (!isDateWithinExpenseRange(value, range)) {
+    return `Expense date must be between ${formatDateLabel(range.minDate)} and ${formatDateLabel(range.maxDate)}`;
+  }
+  return "";
+};
 
 const manageExpenseValidationSchema = Yup.object({
   date: Yup.date().required("Date is required"),
@@ -62,6 +98,9 @@ const Expense = () => {
   const [selectedCity, setSelectedCity] = useState("");
   const empId = sessionStorage.getItem("empId");
   const isSmallScreen = useMediaQuery("(max-width: 900px)");
+  const dateFieldRef = useRef(null);
+  const [dateRangeError, setDateRangeError] = useState("");
+  const { minDate: expenseMinDate, maxDate: expenseMaxDate } = getExpenseDateRange();
 
   const {
     loading,
@@ -113,7 +152,7 @@ const Expense = () => {
   const manageExpenseFormik = useFormik({
     initialValues: {
       employeeId: empId,
-      date: today,
+      date: isDateWithinExpenseRange(today) ? today : getExpenseDateRange().maxDate,
       city: "",
       category: "", // Default to empty string
       expenseDetails: {},
@@ -121,8 +160,18 @@ const Expense = () => {
     },
     validationSchema: manageExpenseValidationSchema,
 
-    onSubmit: async (values, { resetForm }) => {
+    onSubmit: async (values, { resetForm, setFieldTouched, setFieldError }) => {
       try {
+        // Block submission when date is outside allowed range (manual entry / stale value).
+        const dateError = getExpenseDateError(values.date);
+        if (dateError) {
+          setFieldTouched("date", true, false);
+          setFieldError("date", dateError);
+          setDateRangeError(dateError);
+          dateFieldRef.current?.querySelector("input")?.focus();
+          return;
+        }
+        setDateRangeError("");
         if (values.category === "Daily Allowance" && daLimit?.islimitExceeded) {
           if (!values.expenseDetails.receipts || values.expenseDetails.receipts.length === 0) {
             setFieldError('expenseDetails.receipts', 'At least one receipt is required');
@@ -135,9 +184,9 @@ const Expense = () => {
           return;
         }
         const { receipts, expenseDetails, date, ...rest } = values;
-        // Format date to YYYY-MM-DD
-        // const formattedDate = new Date(date).toISOString().split('T')[0];
-        const formattedDate = new Date(date).toLocaleDateString("en-CA");
+        // Format date to YYYY-MM-DD (local day, avoids UTC shift)
+        const localDay = toLocalDay(date);
+        const formattedDate = `${localDay.getFullYear()}-${String(localDay.getMonth() + 1).padStart(2, "0")}-${String(localDay.getDate()).padStart(2, "0")}`;
         const data = {
           ...rest,
           ...expenseDetails,
@@ -213,7 +262,17 @@ const Expense = () => {
     },
     enableReinitialize: true,
     validationSchema: Yup.object({
-      date: Yup.date().required("Date is required"),
+      date: Yup.mixed()
+        .required("Date is required")
+        .test("valid-date", "Date is required", (value) => !!toLocalDay(value))
+        .test("expense-date-range", function (value) {
+          const { minDate, maxDate } = getExpenseDateRange();
+          if (!value) return true; // required handles empty
+          if (isDateWithinExpenseRange(value, { minDate, maxDate })) return true;
+          return this.createError({
+            message: `Expense date must be between ${formatDateLabel(minDate)} and ${formatDateLabel(maxDate)}`,
+          });
+        }),
       amount: Yup.number()
         .required("Amount is required")
         .positive("Amount must be a positive number"),
@@ -313,6 +372,8 @@ const Expense = () => {
       />
       <Box sx={{ width: "100%", typography: "body1" }}>
         <TabContext value={value}>
+          
+          {/* ================= UPDATED RESPONSIVE TAB LIST ================= */}
           <Box
             sx={{
               width: "100%",
@@ -320,38 +381,29 @@ const Expense = () => {
               borderColor: "divider",
               borderRadius: 4,
               backgroundColor: "white",
-              overflowX: "auto",
-              "&::-webkit-scrollbar": {
-                height: 4,
-              },
-              "&::-webkit-scrollbar-thumb": {
-                backgroundColor: "#ccc",
-                borderRadius: 2,
-              },
+              overflow: "hidden", // Prevent border-radius break
             }}
           >
             <TabList
               onChange={handleChange}
-              variant={isSmallScreen ? "scrollable" : "standard"}
-              scrollButtons={isSmallScreen ? "auto" : false}
-              centered={!isSmallScreen}
+              variant="scrollable"
+              scrollButtons="auto"
+              allowScrollButtonsMobile
               sx={{
-                width: "100%",
-                display: "flex",
-                justifyContent: "flex-start",
-                alignItems: "center",
-                gap: { xs: 1, sm: 2 },
-                padding: { xs: 1, sm: 2 },
+                minHeight: "48px",
                 "& .MuiTabs-indicator": {
                   height: { xs: "3px", sm: "4px" },
                   borderRadius: "3px 3px 0 0",
-                  background:
-                    "linear-gradient(90deg, #6a11cb 0%, #2575fc 100%)",
+                  background: "linear-gradient(90deg, #6a11cb 0%, #2575fc 100%)",
                   transition: "all 0.3s",
                 },
                 "& .Mui-selected": {
                   color: "#2575fc",
                   fontWeight: "bold",
+                },
+                "& .MuiTabs-scroller": {
+                  "&::-webkit-scrollbar": { height: 4 },
+                  "&::-webkit-scrollbar-thumb": { backgroundColor: "#ccc", borderRadius: 2 },
                 },
               }}
             >
@@ -361,46 +413,59 @@ const Expense = () => {
                 label="Calendar"
                 value="1"
                 sx={{
-                  minWidth: { xs: 95, sm: 110, md: 120 },
-                  py: { xs: 1, sm: 1.5 },
                   flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0, // Prevents overlap/squishing
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
                 }}
               />
               <Tab
                 icon={<ReceiptLongIcon />}
                 iconPosition="start"
-                label="Manage Expense"
+                label={isSmallScreen ? "Manage" : "Manage Expense"} // Short name on mobile
                 value="2"
                 sx={{
-                  minWidth: { xs: 140, sm: 150, md: 160 },
-                  py: { xs: 1, sm: 1.5 },
                   flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
                 }}
               />
               <Tab
                 icon={<VisibilityIcon />}
                 iconPosition="start"
-                label="View Status"
+                label={isSmallScreen ? "Status" : "View Status"} // Short name on mobile
                 value="4"
                 sx={{
-                  minWidth: { xs: 110, sm: 120, md: 130 },
-                  py: { xs: 1, sm: 1.5 },
                   flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
                 }}
               />
               <Tab
                 icon={<HistoryIcon />}
                 iconPosition="start"
-                label="Expense History"
+                label={isSmallScreen ? "History" : "Expense History"} // Short name on mobile
                 value="5"
                 sx={{
-                  minWidth: { xs: 130, sm: 140, md: 150 },
-                  py: { xs: 1, sm: 1.5 },
                   flex: isSmallScreen ? "0 0 auto" : 1,
+                  minWidth: "max-content",
+                  flexShrink: 0,
+                  textTransform: "none",
+                  px: { xs: 2, sm: 3 },
+                  fontSize: { xs: "0.875rem", sm: "1rem" },
                 }}
               />
             </TabList>
           </Box>
+          {/* ================= UPDATED RESPONSIVE TAB LIST END ================= */}
 
           <TabPanel style={{ padding: 0 }} value="1" className="h-auto">
             <ExpenseCalender />
@@ -479,18 +544,30 @@ const Expense = () => {
                     <label className="text-base md:text-lg font-semibold text-[#3b4a5a] md:col-span-1 flex items-center gap-2">
                       <FaRegCalendarAlt className="text-red-500" /> Date
                     </label>
-                    <div className="w-full md:col-span-2">
+                    <div className="w-full md:col-span-2" ref={dateFieldRef}>
                       <LocalizationProvider dateAdapter={AdapterDateFns}>
                         <DatePicker
                           label="date"
                           format="dd/MM/yyyy"
                           value={manageExpenseFormik.values.date}
-                          maxDate={today}
-                          onChange={(value) =>
-                            manageExpenseFormik.setFieldValue("date", value)
-                          }
+                          minDate={expenseMinDate}
+                          maxDate={expenseMaxDate}
+                          onChange={(value) => {
+                            manageExpenseFormik.setFieldValue("date", value);
+                            const msg = getExpenseDateError(value);
+                            setDateRangeError(msg);
+                            if (msg) manageExpenseFormik.setFieldError("date", msg);
+                          }}
+                          onClose={() => {
+                            manageExpenseFormik.setFieldTouched("date", true, true);
+                            setDateRangeError(getExpenseDateError(manageExpenseFormik.values.date));
+                          }}
                           slotProps={{
                             textField: {
+                              onBlur: () => {
+                                manageExpenseFormik.setFieldTouched("date", true, true);
+                                setDateRangeError(getExpenseDateError(manageExpenseFormik.values.date));
+                              },
                               className:
                                 "w-full bg-gray-50 focus:bg-white focus:border-[#318bb1] focus:ring-2 focus:ring-[#b3d8ee] transition-all duration-200 shadow-sm hover:border-[#709EB1] outline-none",
                               fullWidth: true,
@@ -505,10 +582,10 @@ const Expense = () => {
                             },
                           }}
                         />
-                        {manageExpenseFormik.touched.date &&
-                          manageExpenseFormik.errors.date && (
-                            <div className="text-sm text-red-600 font-medium mt-1 animate-pulse">
-                              {manageExpenseFormik.errors.date}
+                        {(manageExpenseFormik.touched.date || dateRangeError) &&
+                          (dateRangeError || manageExpenseFormik.errors.date) && (
+                            <div className="text-sm text-red-600 font-medium mt-1">
+                              {dateRangeError || manageExpenseFormik.errors.date}
                             </div>
                           )}
                       </LocalizationProvider>

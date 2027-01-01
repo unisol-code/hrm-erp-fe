@@ -98,7 +98,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
         <div className="pb-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                 {/* Amount */}
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                     <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
                         <FaRupeeSign className="text-yellow-600" /> Amount
                     </label>
@@ -133,7 +133,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                         </div>
                     </div>
                 </div>
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                     <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
                         <FaStickyNote className="text-blue-400" /> Remark
                     </label>
@@ -174,7 +174,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                         </div> */}
 
                         {/* Bill number */}
-                        {/* <div className="grid grid-cols-3 items-center gap-4">
+                        {/* <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                             <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
                                 <FaFileInvoice className="text-orange-500" /> Bill Number
                             </label>
@@ -194,7 +194,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                         {/* Attach receipts */}
                         {/* {/* Attach receipts */}
                         {/* {daLimit?.islimitExceeded && (
-                            <div className="grid grid-cols-3 items-center gap-4">
+                            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                                 <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
                                     <FaPaperclip className="text-gray-500" /> Attach Receipt
                                 </label>
@@ -211,7 +211,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                                                 boxShadow: 1,
                                                 "&:hover": { backgroundColor: "#b3d8ee" },
                                             }}
-                                            className="w-[110px] h-[40px] px-2 rounded-xl !border-solid transition-all duration-200"
+                                            className="w-full max-w-[110px] h-[40px] px-2 rounded-xl !border-solid transition-all duration-200"
                                         >
                                             Upload
                                             <VisuallyHiddenInput
@@ -302,7 +302,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                         </div> */}
 
                         {/* Limit exceed explanation */}
-                        {/* <div className="grid grid-cols-3 items-start gap-4 mb-4">
+                        {/* <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-start mb-4">
                             <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2 pt-2">
                                 <FaExclamationTriangle className="text-red-500" /> Limit Exceed
                                 Explanation
@@ -323,7 +323,7 @@ const ManageExpenseDA = ({ formik, daLimit, handleDataChange }) => {
                         </div> */}
 
                         {/* Place */}
-                        {/* <div className="grid grid-cols-3 items-center gap-4">
+                        {/* <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
                             <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
                                 <FaMapMarkerAlt className="text-blue-500" /> Place
                             </label>

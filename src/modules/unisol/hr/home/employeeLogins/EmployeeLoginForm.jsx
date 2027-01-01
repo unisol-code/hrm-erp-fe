@@ -125,7 +125,7 @@ const EmployeeLoginForm = () => {
               <div className="flex flex-col md:flex-row gap-4 flex-grow px-2">
                 <div className="flex-1 space-y-4">
                   {/* Employee ID */}
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
                     <label
                       htmlFor="firstName"
                       className="text-lg md:text-xl font-medium text-gray-700 whitespace-nowrap w-32"
@@ -152,7 +152,7 @@ const EmployeeLoginForm = () => {
                   </div>
 
                   {/* Full Name */}
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
                     <label
                       htmlFor="lastName"
                       className="text-lg md:text-xl font-medium text-gray-700 whitespace-nowrap w-32"
@@ -178,7 +178,7 @@ const EmployeeLoginForm = () => {
                   </div>
 
                   {/* Email */}
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
                     <label
                       htmlFor="email"
                       className="text-lg md:text-xl font-medium text-gray-700 whitespace-nowrap w-32"
@@ -204,7 +204,7 @@ const EmployeeLoginForm = () => {
                   </div>
 
                   {/* Password */}
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
                     <label
                       htmlFor="empPassword"
                       className="text-lg md:text-xl font-medium text-gray-700 whitespace-nowrap w-32"
@@ -243,7 +243,7 @@ const EmployeeLoginForm = () => {
                   </div>
 
                   {/* Phone */}
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
                     <label
                       htmlFor="phoneNumber"
                       className="text-lg md:text-xl font-medium text-gray-700 whitespace-nowrap w-32"

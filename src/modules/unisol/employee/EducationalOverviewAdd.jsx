@@ -263,7 +263,7 @@ const EducationalOverviewAdd = () => {
           className="flex flex-col gap-4 w-full"
         >
           <div
-            className="text-2xl font-bold py-3 px-8 flex items-center rounded-2xl bg-white shadow-lg gap-3"
+            className="text-xl md:text-2xl font-bold py-3 px-4 md:px-8 flex items-center rounded-2xl bg-white shadow-lg gap-3"
             // style={{
             //   background: `linear-gradient(90deg, ${theme.highlightColor} 0%, #f5f9fc 100%)`,
             // }}
@@ -272,7 +272,7 @@ const EducationalOverviewAdd = () => {
               to="/emp/educationalOverview"
               className="flex items-center rounded-full p-1 transition-colors"
             >
-              <FiArrowLeftCircle className="text-4xl text-gray-500" />
+              <FiArrowLeftCircle className="text-3xl md:text-4xl text-gray-500" />
             </Link>
             <span
               // style={{ color: theme.primaryColor }}
@@ -281,121 +281,134 @@ const EducationalOverviewAdd = () => {
               Educational Overview
             </span>
           </div>
-          <section className="bg-white px-6 py-8 rounded-2xl w-full shadow-lg space-y-14">
+          <section className="bg-white px-3 py-6 md:px-6 md:py-8 rounded-2xl w-full shadow-lg space-y-8 md:space-y-14">
             {/* Experience Card */}
-            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-8 mb-8">
-              <h1 className="font-bold text-xl flex items-center gap-2 mb-6">
+            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-4 md:p-8 mb-8">
+              <h1 className="font-bold text-lg md:text-xl flex items-center gap-2 mb-6">
                 <FaBuilding className="text-[#709EB1]" /> Experience
               </h1>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 text-base">
-                <div className="flex flex-col gap-10 mt-3">
-                  <div className="flex gap-3">
-                    <h1 className="w-[40%] font-medium mt-1 ">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 text-sm md:text-base">
+                <div className="flex flex-col gap-6 md:gap-10 mt-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1 ">
                       Total year of professional Experience:
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter total experience"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="totalExperience"
-                      value={formik.values.totalExperience}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.totalExperience &&
-                    formik.errors.totalExperience ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.totalExperience}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter total experience"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="totalExperience"
+                        value={formik.values.totalExperience}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.totalExperience &&
+                      formik.errors.totalExperience ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.totalExperience}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                  <div className="flex gap-3">
-                    <h1 className="w-[40%] font-medium mt-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Last Employment:
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Company Name"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="lastEmployment"
-                      value={formik.values.lastEmployment}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.lastEmployment &&
-                    formik.errors.lastEmployment ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.lastEmployment}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Company Name"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="lastEmployment"
+                        value={formik.values.lastEmployment}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.lastEmployment &&
+                      formik.errors.lastEmployment ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.lastEmployment}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                  <div className="flex gap-3">
-                    <h1 className="w-[40%] font-medium mt-1 ">Last Profile:</h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Company Name"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="lastProfile"
-                      value={formik.values.lastProfile}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.lastProfile && formik.errors.lastProfile ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.lastProfile}
-                      </div>
-                    ) : null}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1 ">
+                      Last Profile:
+                    </h1>
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Company Name"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="lastProfile"
+                        value={formik.values.lastProfile}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.lastProfile &&
+                      formik.errors.lastProfile ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.lastProfile}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
-                <div className="flex flex-col gap-10 mt-3">
-                  <div className="flex gap-3">
-                    <h1 className="w-[40%] font-medium mt-1">
+                <div className="flex flex-col gap-6 md:gap-10 mt-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Companies worked with:
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="companiesWorkedWith"
-                      value={formik.values.companiesWorkedWith}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.companiesWorkedWith &&
-                    formik.errors.companiesWorkedWith ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.companiesWorkedWith}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="companiesWorkedWith"
+                        value={formik.values.companiesWorkedWith}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.companiesWorkedWith &&
+                      formik.errors.companiesWorkedWith ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.companiesWorkedWith}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                  <div className="flex gap-3">
-                    <h1 className="w-[40%] font-medium mt-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Last Designation:
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Achievement"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="lastDesignation"
-                      value={formik.values.lastDesignation}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.lastDesignation &&
-                    formik.errors.lastDesignation ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.lastDesignation}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Achievement"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="lastDesignation"
+                        value={formik.values.lastDesignation}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.lastDesignation &&
+                      formik.errors.lastDesignation ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.lastDesignation}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Additional Education and Qualification Card */}
-            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-8 mb-8">
-              <h1 className="font-bold text-xl flex items-center gap-2 mb-6">
+            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-4 md:p-8 mb-8">
+              <h1 className="font-bold text-lg md:text-xl flex items-center gap-2 mb-6">
                 <FaBook className="text-[#709EB1]" /> Additional Education &
                 Qualification
               </h1>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
                 {/* Left Column */}
-                <div className="flex flex-col gap-8 mt-3">
+                <div className="flex flex-col gap-6 md:gap-8 mt-3">
                   {/* Highest Degree */}
                   <div className="flex flex-col gap-1">
                     <label className="font-medium flex items-center gap-2 mb-1">
@@ -405,7 +418,7 @@ const EducationalOverviewAdd = () => {
                     <input
                       type="text"
                       placeholder="Enter Degree"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                      className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
                       name="highestDegree"
                       value={formik.values.highestDegree}
                       onChange={formik.handleChange}
@@ -423,9 +436,9 @@ const EducationalOverviewAdd = () => {
                     <label className="font-medium flex items-center gap-2 mb-1">
                       <IoLanguage className="text-[#709EB1]" /> Language Skills
                     </label>
-                    <div className="flex gap-2 mb-2">
+                    <div className="flex flex-col sm:flex-row gap-2 mb-2">
                       <select
-                        className="border border-gray-300 h-[40px] flex-1 px-2 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        className="border border-gray-300 h-[40px] flex-1 px-2 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition w-full"
                         name="newLanguage"
                         value={formik.values.newLanguage}
                         onChange={formik.handleChange}
@@ -439,7 +452,7 @@ const EducationalOverviewAdd = () => {
                       </select>
                       <button
                         type="button"
-                        className="bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] text-black px-4 rounded-lg shadow hover:from-blue-100 hover:to-purple-100 transition cursor-pointer"
+                        className="bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] text-black px-4 h-[40px] rounded-lg shadow hover:from-blue-100 hover:to-purple-100 transition cursor-pointer w-full sm:w-auto"
                         onClick={handleAddLanguage}
                         disabled={!formik.values.newLanguage}
                       >
@@ -450,7 +463,7 @@ const EducationalOverviewAdd = () => {
                       {formik.values.languageSkills?.map((lang, index) => (
                         <div
                           key={index}
-                          className="flex flex-col bg-white rounded-xl shadow p-3 min-w-[180px] max-w-xs relative group"
+                          className="flex flex-col bg-white rounded-xl shadow p-3 w-full sm:w-[calc(50%-0.5rem)] relative group"
                         >
                           <button
                             type="button"
@@ -464,7 +477,7 @@ const EducationalOverviewAdd = () => {
                             <LiaLanguageSolid className="text-[#709EB1]" />{" "}
                             {lang.language}
                           </div>
-                          <div className="flex gap-3">
+                          <div className="flex gap-3 text-sm">
                             <label className="flex items-center gap-1">
                               <input
                                 type="checkbox"
@@ -551,12 +564,12 @@ const EducationalOverviewAdd = () => {
                         (course, index) => (
                           <div
                             key={index}
-                            className="flex items-center bg-white rounded-full shadow px-4 py-2 gap-2 relative group"
+                            className="flex items-center bg-white rounded-full shadow px-4 py-2 gap-2 relative w-full sm:w-auto"
                           >
                             <input
                               type="text"
                               placeholder="Enter Course Name"
-                              className="bg-transparent outline-none w-32 text-base"
+                              className="bg-transparent outline-none flex-1 sm:w-32 text-sm md:text-base"
                               name={`professionalCourses[${index}]`}
                               value={course}
                               onChange={formik.handleChange}
@@ -578,14 +591,14 @@ const EducationalOverviewAdd = () => {
                     <button
                       type="button"
                       onClick={addProfessionalCourse}
-                      className="w-fit bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] text-black px-4 py-2 rounded-lg shadow hover:from-blue-100 hover:to-purple-100 transition"
+                      className="w-full sm:w-fit bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] text-black px-4 py-2 rounded-lg shadow hover:from-blue-100 hover:to-purple-100 transition text-sm md:text-base"
                     >
                       + Add Another Course
                     </button>
                   </div>
                 </div>
                 {/* Right Column */}
-                <div className="flex flex-col gap-8 mt-3">
+                <div className="flex flex-col gap-6 md:gap-8 mt-3">
                   {/* University / College */}
                   <div className="flex flex-col gap-1">
                     <label className="font-medium flex items-center gap-2 mb-1">
@@ -595,7 +608,7 @@ const EducationalOverviewAdd = () => {
                     <input
                       type="text"
                       placeholder="Enter University / college"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                      className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
                       name="university"
                       value={formik.values.university}
                       onChange={formik.handleChange}
@@ -615,7 +628,7 @@ const EducationalOverviewAdd = () => {
                     </label>
                     <button
                       type="button"
-                      className="w-full bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] text-black px-4 py-2 rounded-lg shadow hover:from-blue-100 hover:to-purple-100 hover:text-gray-500 transition mb-3"
+                      className="w-full bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] text-black px-4 py-2 rounded-lg shadow hover:from-blue-100 hover:to-purple-100 hover:text-gray-500 transition mb-3 text-sm md:text-base"
                       onClick={() => {
                         formik.setFieldValue("certifications", [
                           ...(formik.values.certifications || []),
@@ -625,12 +638,12 @@ const EducationalOverviewAdd = () => {
                     >
                       + Add Certification
                     </button>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4">
                       {(formik.values.certifications || []).map(
                         (cert, index) => (
                           <div
                             key={index}
-                            className="bg-white rounded-xl shadow p-4 flex flex-col gap-2 relative group"
+                            className="bg-white rounded-xl shadow p-4 flex flex-col gap-2 relative"
                           >
                             <button
                               type="button"
@@ -653,7 +666,7 @@ const EducationalOverviewAdd = () => {
                             <div className="flex justify-center mb-2">
                               {cert.imageOrDoc ? (
                                 <img
-                                  className="w-60 h-30 object-cover rounded shadow"
+                                  className="w-full max-w-[240px] h-auto aspect-video object-cover rounded shadow"
                                   src={
                                     typeof cert.imageOrDoc === "string"
                                       ? cert.imageOrDoc
@@ -662,18 +675,18 @@ const EducationalOverviewAdd = () => {
                                   alt="Certification preview"
                                 />
                               ) : (
-                                <div className="w-40 h-24 flex items-center justify-center bg-gray-100 rounded shadow text-gray-400">
+                                <div className="w-full max-w-[240px] h-24 flex items-center justify-center bg-gray-100 rounded shadow text-gray-400 text-sm">
                                   No Image
                                 </div>
                               )}
                             </div>
                             {/* Upload and Title Side by Side */}
-                            <div className="flex flex-row gap-2 items-center">
+                            <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
                               <div className="flex-1">
                                 <input
                                   type="text"
                                   placeholder="Enter Title"
-                                  className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition w-full"
+                                  className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition w-full text-sm"
                                   value={cert.title}
                                   onChange={(e) => {
                                     const updated = [
@@ -707,9 +720,10 @@ const EducationalOverviewAdd = () => {
                                 />
                                 <label
                                   htmlFor={`certification-upload-${index}`}
-                                  className="flex items-center justify-center border border-gray-300 h-[40px] w-[40px] rounded bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 cursor-pointer hover:bg-blue-50 transition"
+                                  className="flex items-center justify-center border border-gray-300 h-[40px] w-full sm:w-[40px] rounded bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 cursor-pointer hover:bg-blue-50 transition"
                                 >
-                                  <LuUpload className="text-gray-500 h-4 w-4" />
+                                  <LuUpload className="text-gray-500 h-4 w-4 sm:mr-0 mr-2" />
+                                  <span className="sm:hidden text-sm">Upload File</span>
                                 </label>
                               </div>
                             </div>
@@ -723,137 +737,148 @@ const EducationalOverviewAdd = () => {
             </div>
 
             {/* Aspiration and Goals Card */}
-            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-8 mb-8">
-              <h1 className="font-bold text-xl flex items-center gap-2 mb-6">
+            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-4 md:p-8 mb-8">
+              <h1 className="font-bold text-lg md:text-xl flex items-center gap-2 mb-6">
                 <GoGoal className="text-[#709EB1]" /> Aspiration & Goals
               </h1>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 text-base">
-                <div className="flex flex-col gap-10 mt-3">
-                  <div className="flex">
-                    <h1 className="w-[40%] font-medium mt-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 text-sm md:text-base">
+                <div className="flex flex-col gap-6 md:gap-10 mt-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Career Aspiration:
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Career Aspiration"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="careerAspiration"
-                      value={formik.values.careerAspiration}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.careerAspiration &&
-                    formik.errors.careerAspiration ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.careerAspiration}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Career Aspiration"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="careerAspiration"
+                        value={formik.values.careerAspiration}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.careerAspiration &&
+                      formik.errors.careerAspiration ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.careerAspiration}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
 
                   {/* Personal Goals */}
-                  <div className="flex">
-                    <h1 className="w-[40%] font-medium  mt-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Personal Goals:{" "}
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Personal Goals for 3 years"
-                      className="border border-gray-300 h-[40px] px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="personalGoals"
-                      value={formik.values.personalGoals}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.personalGoals &&
-                    formik.errors.personalGoals ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.personalGoals}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Personal Goals for 3 years"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="personalGoals"
+                        value={formik.values.personalGoals}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.personalGoals &&
+                      formik.errors.personalGoals ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.personalGoals}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
-                <div className="flex flex-col gap-10 mt-3">
+                <div className="flex flex-col gap-6 md:gap-10 mt-3">
                   {/* Professional Goals */}
-                  <div className="flex">
-                    <h1 className="w-[30%] font-medium mt-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Professional Goals:{" "}
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Professional Goals for 1 year"
-                      className="border border-gray-300 h-[40px] w-[60%] sm:mr-10 px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="professionalGoals"
-                      value={formik.values.professionalGoals}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.professionalGoals &&
-                    formik.errors.professionalGoals ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.professionalGoals}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Professional Goals for 1 year"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="professionalGoals"
+                        value={formik.values.professionalGoals}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.professionalGoals &&
+                      formik.errors.professionalGoals ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.professionalGoals}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Hobbies and Interests Card */}
-            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-8 mb-8">
-              <h1 className="font-bold text-xl flex items-center gap-2 mb-6">
+            <div className="flex flex-col bg-gradient-to-r from-[#f8fafc] to-[#e0e7ff] rounded-xl shadow p-4 md:p-8 mb-8">
+              <h1 className="font-bold text-lg md:text-xl flex items-center gap-2 mb-6">
                 <FaRunning className="text-[#709EB1]" /> Hobbies & Interest
               </h1>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 text-base">
-                <div className="flex flex-col gap-10 mt-3">
-                  <div className="flex">
-                    <h1 className="w-[40%] font-medium mt-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 text-sm md:text-base">
+                <div className="flex flex-col gap-6 md:gap-10 mt-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Personal hobbies:
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Personal Hobbies"
-                      className="border border-gray-300 h-[40px] w-[60%] sm:mr-10 px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="personalHobbies"
-                      value={formik.values.personalHobbies}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.personalHobbies &&
-                    formik.errors.personalHobbies ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.personalHobbies}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Personal Hobbies"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="personalHobbies"
+                        value={formik.values.personalHobbies}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.personalHobbies &&
+                      formik.errors.personalHobbies ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.personalHobbies}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
-                <div className="flex flex-col gap-10 mt-3">
-                  <div className="flex">
-                    <h1 className="w-[30%] font-medium mt-1">
+                <div className="flex flex-col gap-6 md:gap-10 mt-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <h1 className="w-full sm:w-[45%] font-medium mt-1">
                       Creative Interest:
                     </h1>
-                    <input
-                      type="text"
-                      placeholder="Enter Creative Interest"
-                      className="border border-gray-300 h-[40px] w-[60%] sm:mr-10 px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
-                      name="creativeInterests"
-                      value={formik.values.creativeInterests}
-                      onChange={formik.handleChange}
-                    />
-                    {formik.touched.creativeInterests &&
-                    formik.errors.creativeInterests ? (
-                      <div className="text-red-500 text-sm">
-                        {formik.errors.creativeInterests}
-                      </div>
-                    ) : null}
+                    <div className="w-full sm:w-[55%]">
+                      <input
+                        type="text"
+                        placeholder="Enter Creative Interest"
+                        className="border border-gray-300 h-[40px] w-full px-3 rounded-lg bg-white shadow-sm ring-1 ring-blue-200 focus:ring-1 focus:ring-blue-200 transition"
+                        name="creativeInterests"
+                        value={formik.values.creativeInterests}
+                        onChange={formik.handleChange}
+                      />
+                      {formik.touched.creativeInterests &&
+                      formik.errors.creativeInterests ? (
+                        <div className="text-red-500 text-sm mt-1">
+                          {formik.errors.creativeInterests}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex gap-6 justify-center items-center my-10 mr-0">
+            <div className="flex flex-col-reverse sm:flex-row gap-4 sm:gap-6 justify-center items-center my-6 md:my-10">
               <Button
                 variant={3}
                 type="button"
                 text="Cancel"
+                className="w-full sm:w-auto"
                 onClick={() => navigate("/emp/educationalOverview")}
               ></Button>
-              <Button variant={1} type="submit" text="Save"></Button>
+              <Button variant={1} type="submit" text="Save" className="w-full sm:w-auto"></Button>
             </div>
           </section>
         </form>

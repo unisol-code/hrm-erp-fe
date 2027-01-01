@@ -103,15 +103,15 @@ const EmployeesList = () => {
       />
       <div className="bg-white rounded-2xl">
         <div
-          className="flex flex-wrap items-center justify-between gap-4 mt-2 py-4 px-8 rounded-t-xl"
+          className="flex flex-wrap items-center justify-between gap-4 mt-2 py-4 px-4 md:px-8 rounded-t-xl"
           style={{ backgroundColor: theme.secondaryColor }}
         >
-          <h2 className="text-[#252C58] text-xl whitespace-nowrap">
+          <h2 className="text-[#252C58] text-base md:text-xl md:whitespace-nowrap">
             Status of Candidate Document Submissions
           </h2>
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <input
-              className="h-[40px] rounded-[10px]  pl-3 pr-4 py-2 border border-gray-500 outline-none"
+              className="h-[44px] w-full rounded-[10px] pl-3 pr-4 py-2 border border-gray-500 outline-none sm:w-[260px]"
               type="text"
               value={formik.values.fullName}
               onChange={handleSearchChange}
@@ -122,11 +122,12 @@ const EmployeesList = () => {
         <Box
           sx={{ borderRadius: 2, overflow: "hidden", backgroundColor: "white" }}
         >
-          <TableContainer sx={{ maxHeight: 540 }}>
+          <TableContainer sx={{ maxHeight: 540, overflowX: "auto" }}>
             <Table
               stickyHeader
               aria-label="sticky table"
               className="overflow-y-scroll"
+              sx={{ minWidth: 900 }}
             >
               <TableHead>
                 <TableRow>

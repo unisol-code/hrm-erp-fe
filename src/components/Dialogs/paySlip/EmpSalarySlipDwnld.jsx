@@ -7,6 +7,7 @@ import { RiImageCircleLine } from "react-icons/ri";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { FaRegFilePdf } from "react-icons/fa";
 import DownloadSalarySlip from "./DownloadSalarySlip";
+import PaySlip from "./Payslip";
 import { useTheme } from "../../../hooks/theme/useTheme";
 import useEmpAttendence from "../../../hooks/unisol/empAttendence/useEmpAttendence";
 import { Avatar } from "@mui/material";

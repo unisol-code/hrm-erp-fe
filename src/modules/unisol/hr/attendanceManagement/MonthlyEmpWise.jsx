@@ -212,9 +212,9 @@ const MonthlyEmpWise = () => {
             {/* Employee Profile Card */}
             <div className="mb-4" ref={pdfTableRef}>
                 <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                    <div className="md:flex">
+                    <div className="flex flex-col md:flex-row">
                         {/* Profile Image Section */}
-                        <div className="md:w-1/4 p-6 flex flex-col items-center justify-center"
+                        <div className="w-full md:w-1/4 p-4 md:p-6 flex flex-col items-center justify-center"
                             style={{ backgroundColor: theme.primaryColor }}
                         >
                             {monthlyAttendanceOfEmployee?.data?.photo ? (
@@ -233,8 +233,8 @@ const MonthlyEmpWise = () => {
                         </div>
 
                         {/* Profile Details Section */}
-                        <div className="md:w-3/4 p-6">
-                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                        <div className="w-full md:w-3/4 p-4 md:p-6">
+                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-3">
                                 <div>
                                     <h1 className="text-2xl font-bold text-gray-800">
                                         {monthlyAttendanceOfEmployee?.data?.month} {monthlyAttendanceOfEmployee?.data?.year} Attendance
@@ -432,7 +432,7 @@ const MonthlyEmpWise = () => {
                 {/* Attendance Table Card */}
                 <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 mt-4">
                     {/* Table Header */}
-                    <div className="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+                    <div className="px-4 py-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white md:px-6">
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                             <div>
                                 <h2 className="text-xl font-bold text-gray-800">Daily Attendance Details</h2>
@@ -443,7 +443,7 @@ const MonthlyEmpWise = () => {
 
                     {/* Table Content */}
                     <div className="overflow-x-auto">
-                        <table className="w-full table-auto">
+                        <table className="min-w-[700px] w-full table-auto">
                             <thead className="bg-gray-50">
                                 <tr>
                                     {/* Sr. No. - Left aligned, minimal width */}
@@ -578,7 +578,7 @@ const MonthlyEmpWise = () => {
                     </div>
                     {/* Pagination */}
                     {!loading && monthlyAttendanceOfEmployee?.data?.dailyAttendance?.length > 0 && (
-                        <div className="px-6 py-4 border-t border-gray-200 bg-gray-50">
+                        <div className="px-4 py-4 border-t border-gray-200 bg-gray-50 md:px-6">
                             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                                 <Pagination
                                     currentPage={monthlyAttendanceOfEmployee.data.pagination.currentPage}
@@ -596,7 +596,7 @@ const MonthlyEmpWise = () => {
             </div>
 
             {/* Legend */}
-            <div className="mt-4 bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <div className="mt-4 bg-white rounded-xl shadow-sm p-4 md:p-6 border border-gray-200">
                 <div className="flex flex-wrap gap-4">
                     <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full bg-green-500"></div>

@@ -177,10 +177,10 @@ useEffect(() => {
       />
 
       {/* Header Card */}
-      <div className="py-4 px-8 flex flex-col md:flex-row md:items-center justify-between rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
+      <div className="py-4 px-4 md:px-8 flex flex-col md:flex-row md:items-center justify-between rounded-2xl bg-white shadow-lg gap-3 mb-4 w-full">
         <div className="flex items-center gap-3 flex-1">
           <UserMinus style={{ color: theme.primaryColor, fontSize: 32 }} />
-          <span className="text-2xl font-bold">Resignation Details</span>
+          <span className="text-xl md:text-2xl font-bold">Resignation Details</span>
         </div>
         <div>
           <StatusBadge status={new Date(resignationData.updatedAt).toLocaleDateString()} />

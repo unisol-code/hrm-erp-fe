@@ -84,22 +84,22 @@ const AttendenceDashboard = () => {
       <Breadcrumb
         linkText={[
           { text: "Attendance Management" },
-          { text: "Attendance Dashboard"},
+          { text: "Attendance Dashboard" },
         ]}
       />
       {/* Top Container */}
       <div className="bg-white rounded-2xl">
-        <div className="flex flex-col lg:flex-row p-2 gap-4 ml-2">
+        <div className="flex flex-col lg:flex-row gap-4 p-2 md:p-3">
           {/* Real Time Insight */}
-          <div className="bg-[#F1F3FF] rounded-lg p-4 flex flex-col items-center w-full lg:w-1/5 h-[352px] overflow-x-auto">
-            <div className="flex mt-10">
-              <FaSun className="text-yellow-400 text-4xl mb-4" />
+          <div className="bg-[#F1F3FF] rounded-lg p-4 flex flex-col items-center justify-center w-full lg:w-1/4 xl:w-1/5 min-h-[200px] lg:min-h-[352px] overflow-x-auto">
+            <div className="flex items-start gap-4 mt-0 lg:mt-10">
+              <FaSun className="text-yellow-400 text-4xl mb-4 shrink-0" />
               <div>
                 <h2 className="text-lg text-gray-500 font-medium">
                   {currentTime.toLocaleTimeString()}
                 </h2>
                 <p className="text-lg text-gray-600 font-medium">Realtime Insight</p>
-                <div className="mt-20">
+                <div className="mt-10 lg:mt-20">
                   <h3 className="text-lg text-[#252C58] font-medium">Today:</h3>
                   <p className="text-lg text-[#252C58] font-medium">
                     {todayDate.toLocaleDateString()}
@@ -108,10 +108,13 @@ const AttendenceDashboard = () => {
               </div>
             </div>
           </div>
+
           {/* Attendance Comparison */}
-          <div className="w-full overflow-x-auto">
-            <div className="flex justify-between items-center">
-              <h2 className="ml-4 mt-2 text-xl font-semibold">Attendance Comparison Chart</h2>
+          <div className="w-full lg:flex-1 min-w-0 overflow-x-auto">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="ml-4 mt-2 text-xl font-semibold">
+                Attendance Comparison Chart
+              </h2>
               <div className="flex items-center space-x-4 mr-4 text-sm">
                 <label className="flex items-center">
                   <input
@@ -136,27 +139,34 @@ const AttendenceDashboard = () => {
                 </label>
               </div>
             </div>
-            <div className="min-w-[1000px] h-[300px]">
+            <div className="h-[260px] w-full md:h-[300px] lg:h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                <LineChart
+                  data={data}
+                  margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="label" interval={0} />
                   <YAxis domain={[0, 100]} tickFormatter={(tick) => `${tick}%`} />
                   <Tooltip formatter={(value) => `${value}%`} />
                   <Legend />
-                  <Line type="monotone" dataKey="value" stroke="#8884d8" dot={false} />
+                  <Line
+                    type="monotone"
+                    dataKey="value"
+                    stroke="#8884d8"
+                    dot={false}
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           </div>
         </div>
       </div>
-
       {/* Attendance Table */}
       <div className="w-full rounded-2xl bg-[#FFFFFF]">
         {/* Search Header */}
         <div
-          className="flex flex-wrap items-center justify-between gap-4 mt-2 py-4 px-8 rounded-t-xl"
+          className="flex flex-wrap items-center justify-between gap-4 mt-2 py-4 px-4 md:px-8 rounded-t-xl"
           style={{ backgroundColor: theme.secondaryColor }}
         >
           <h1 className="text-[#252C58] text-xl whitespace-nowrap">Attendance Overview</h1>
@@ -167,7 +177,7 @@ const AttendenceDashboard = () => {
 
         {/* Table */}
         <div className="w-full bg-white rounded-b-2xl overflow-hidden">
-          <div className="max-h-[495px] overflow-y-scroll w-full">
+          <div className="max-h-[495px] w-full overflow-auto">
             <table className="min-w-[650px] w-full text-left">
               <thead className="bg-gray-100">
                 <tr>

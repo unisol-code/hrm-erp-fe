@@ -6,6 +6,7 @@ import paySlipSuccessfully from "../../../assets/images/payment-succcessfully.pn
 import { useReactToPrint } from "react-to-print";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
+import PaySlip from "./Payslip";
 const SuccessfullPaySlipGenerate = ({
   onClose,
   employeeDetails,

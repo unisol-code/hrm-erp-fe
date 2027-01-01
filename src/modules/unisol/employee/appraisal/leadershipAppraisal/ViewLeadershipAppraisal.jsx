@@ -69,7 +69,7 @@ const ViewLeadershipAppraisal = () => {
         />
         
         {/* Header with status badge */}
-        <div className="px-8 py-4 flex items-center justify-between bg-white rounded-2xl shadow-md">
+        <div className="px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl shadow-md">
           <div className="flex items-center gap-4">
             <Link to="/emp/appraisal/leadershipappraisal">
               <FaRegArrowAltCircleLeft size={20} />
@@ -94,7 +94,7 @@ const ViewLeadershipAppraisal = () => {
         
         {/*------------------Leadership-Appraisal--Table------------------ */}
         <div className="mt-4 bg-white w-full rounded-2xl overflow-x-auto shadow-md">
-          <table className="w-full bg-white rounded-2xl">
+          <table className="w-full min-w-[800px] bg-white rounded-2xl">
             <thead
               className="bg-gray-100 text-gray-700 text-md py-10 font-semibold"
               style={{ backgroundColor: theme.primaryColor }}

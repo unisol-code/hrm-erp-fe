@@ -10,13 +10,15 @@ import { MdGroups } from "react-icons/md";
 import { LayoutDashboard } from "lucide-react";
 import { IoChevronBackCircleSharp } from "react-icons/io5";
 
-const HomeSidebar = ({ setActiveTab }) => {
+const HomeSidebar = ({ setActiveTab, isMobileDrawer = false }) => {
   const { resetSuperAdmin } = useSignIn();
   const setUserInfo = useSetRecoilState(userAuthState);
   const navigate = useNavigate();
   const { theme } = useTheme();
   const [logoutClicked, setLogoutClicked] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsedState, setCollapsedState] = useState(false);
+  // Mobile drawer is always fully expanded, regardless of the desktop rail state
+  const collapsed = isMobileDrawer ? false : collapsedState;
   const [expandedItems, setExpandedItems] = useState([]);
 
   const handleTabClick = (tabName) => {
@@ -36,7 +38,7 @@ const HomeSidebar = ({ setActiveTab }) => {
 
   useEffect(() => {
     const handleResize = () => {
-      setCollapsed(window.innerWidth < 768);
+      setCollapsedState(window.innerWidth < 768);
     };
 
     handleResize(); // Call once to set initial state
@@ -56,11 +58,11 @@ const HomeSidebar = ({ setActiveTab }) => {
 
     <div className="relative h-full">
       <div 
-        className="absolute top-8 -right-1 z-[100]  cursor-pointer"
+        className={`absolute top-8 -right-1 z-[100] cursor-pointer ${isMobileDrawer ? "hidden" : ""}`}
         style={{ 
           transform: 'translateX(50%)'
         }}
-        onClick={() => setCollapsed(!collapsed)}
+        onClick={() => setCollapsedState(!collapsedState)}
       >
         <IoChevronBackCircleSharp
           className={`transition-transform duration-300 ${
@@ -75,7 +77,7 @@ const HomeSidebar = ({ setActiveTab }) => {
         />
       </div>
     <div
-      className={`${collapsed ? "w-[88px] " : "w-[300px]"
+      className={`${isMobileDrawer ? "w-full" : collapsed ? "w-[88px] " : "w-[300px]"
         } h-full overflow-y-auto scrollbar-hide flex justify-between flex-col gap-8 pt-4 shadow-xl`}
       style={{ backgroundColor: theme?.bgSidebar }}
     >

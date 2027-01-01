@@ -317,7 +317,7 @@ const BusinessAppraisal = () => {
       />
 
       {/* Header Section */}
-      <div className="px-8 py-4 flex items-center justify-between bg-white rounded-2xl shadow-md mb-4">
+      <div className="px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl shadow-md mb-4">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-3">
             <FaChartLine style={{ color: theme.primaryColor, fontSize: 28 }} />
@@ -356,7 +356,7 @@ const BusinessAppraisal = () => {
         {/* Main Table Section */}
         <div className="bg-white rounded-t-2xl shadow-lg overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full min-w-[900px]">
               <thead
                 className="text-white font-semibold"
                 style={{ backgroundColor: theme.primaryColor }}
@@ -428,7 +428,7 @@ const BusinessAppraisal = () => {
 
         {/* Action Buttons */}
         <div
-          className="bg-white border-t-4 px-8 py-4 flex justify-center gap-8 rounded-b-2xl shadow-md"
+          className="bg-white border-t-4 px-4 md:px-8 py-4 flex flex-col sm:flex-row justify-center gap-3 sm:gap-8 rounded-b-2xl shadow-md"
           style={{ borderColor: theme.secondaryColor }}
         >
           <Button

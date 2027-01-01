@@ -3,6 +3,7 @@ import { FaBell } from "react-icons/fa";
 import { IoIosSettings } from "react-icons/io";
 import { IoLogOut } from "react-icons/io5";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
+import { FiMenu } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import useDashboard from "../../hooks/unisol/hrDashboard/useDashborad";
 import Profile from "../../assets/images/profile-image.png";
@@ -10,7 +11,7 @@ import { useSignIn } from "../../hooks/auth/useSignIn";
 import { useSetRecoilState } from "recoil";
 import { userAuthState } from "../../state/isAuthenticatedAtom";
 
-const Header = () => {
+const Header = ({ onMenuClick }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [notificationCount, setNotificationCount] = useState(3); // Example count
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
@@ -74,9 +75,19 @@ const Header = () => {
   }, []);
 
   return (
-    <div className="bg-gradient-to-r from-white to-gray-50 h-[70px] px-6 flex justify-end items-center sticky top-0 z-50 shadow-lg border-b border-gray-100 min-w-0 overflow-x-auto">
+    <div className="bg-gradient-to-r from-white to-gray-50 h-16 md:h-[70px] px-4 md:px-6 flex justify-between items-center gap-2 sticky top-0 z-50 shadow-lg border-b border-gray-100 min-w-0">
+      {/* Mobile menu toggle */}
+      <button
+        type="button"
+        onClick={onMenuClick}
+        className="md:hidden p-2.5 -ml-1 rounded-xl text-gray-700 hover:bg-white hover:shadow-md border border-transparent hover:border-gray-100 transition-all flex-shrink-0"
+        aria-label="Open sidebar menu"
+      >
+        <FiMenu className="text-2xl" />
+      </button>
+
       {/* Right Side: Icons and Profile */}
-      <div className="flex items-center space-x-6 min-w-0">
+      <div className="ml-auto flex items-center gap-3 sm:gap-6 min-w-0 shrink-0">
         {/* Notification Bell with Badge */}
         <div className="relative">
           <button
@@ -111,7 +122,7 @@ const Header = () => {
               <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
             </div>
 
-            <div className="flex flex-col items-start">
+            <div className="hidden sm:flex flex-col items-start">
               <span className="text-sm font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">
                 {name || "Admin"}
               </span>

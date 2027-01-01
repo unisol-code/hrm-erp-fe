@@ -97,9 +97,9 @@ const HolidayList = () => {
     );
   }
   return (
-    <div className="w-full rounded-2xl mt-4 h-[570px] bg-white shadow-lg border border-gray-200 flex flex-col">
+    <div className="w-full rounded-2xl mt-4 h-[60vh] min-h-[360px] md:h-[570px] bg-white shadow-lg border border-gray-200 flex flex-col">
       <div
-        className="flex justify-between items-center w-full px-8 py-5 rounded-t-2xl"
+        className="flex flex-wrap justify-between items-center gap-2 w-full px-4 py-4 rounded-t-2xl md:px-8 md:py-5"
         style={{ backgroundColor: theme.secondaryColor }}
       >
         <h1 className="text-black text-xl font-semibold tracking-wide">
@@ -108,8 +108,8 @@ const HolidayList = () => {
         <Button variant={1} text="Export" onClick={handleExportPDF} />
       </div>
       {/* Holiday Table */}
-      <div className="flex-1 overflow-y-auto">
-        <table className="w-full border-collapse border border-gray-300">
+      <div className="flex-1 overflow-auto">
+        <table className="min-w-[560px] w-full border-collapse border border-gray-300">
           {/* Table Header */}
           <thead className="sticky top-0 bg-gray-200 z-10">
             <tr className="text-left">

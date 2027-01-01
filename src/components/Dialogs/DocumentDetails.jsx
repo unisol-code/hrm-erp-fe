@@ -150,7 +150,7 @@ const DocumentDetails = ({ openDialog, closeDialog, data, onReupload }) => {
           background: "#f8fafc",
         }}
       >
-        <div className="grid grid-cols-5 px-4 py-8 mb-6 gap-8">
+        <div className="grid grid-cols-1 gap-4 px-4 py-8 mb-6 sm:grid-cols-5 sm:gap-8">
           <div className="col-span-3 flex flex-col gap-6 justify-center">
             <h2 className="text-lg font-semibold">
               <span className="font-bold text-black">Uploaded By :</span>{" "}

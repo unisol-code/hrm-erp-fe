@@ -114,7 +114,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
   return (
     <div className="pt-6 mt-2 pb-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaRegCalendarAlt className="text-blue-500" /> Travel Date
           </label>
@@ -144,7 +144,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             />
           </LocalizationProvider>
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaArrowCircleLeft className="text-green-600" /> From (Departure)
           </label>
@@ -157,7 +157,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaArrowCircleRight className="text-blue-600" /> To (Destination)
           </label>
@@ -170,7 +170,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaMapMarkerAlt className="text-purple-500" /> Place Visited
           </label>
@@ -183,7 +183,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaCarSide className="text-orange-500" /> Mode of Transportation
           </label>
@@ -219,7 +219,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
           </div>
         </div>
         {travelData?.modeOfTransport === "Other" && (
-          <div className="grid grid-cols-3 items-center gap-4">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
             <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
               <FaEllipsisH className="text-gray-500" /> Other
             </label>
@@ -233,7 +233,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             />
           </div>
         )}
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaRupeeSign className="text-yellow-600" /> Amount
           </label>
@@ -273,7 +273,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             <div className="text-red-500 font-semibold flex justify-center mt-4 mb-2 text-lg">
               ***Limit Exceeded***
             </div>
-            <div className="grid grid-cols-3 items-start gap-4 mb-4">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-start mb-4">
               <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
                 <FaExclamationTriangle className="text-red-500" /> Limit Exceed
                 Explanation
@@ -288,7 +288,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             </div>
           </>
         )}
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaFileInvoice className="text-orange-500" /> Bill Number
           </label>
@@ -302,7 +302,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             onWheel={(e) => e.target.blur()}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaRegStickyNote className="text-blue-400" /> Working Remark
           </label>
@@ -315,7 +315,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             onChange={handleInputChange}
           />
         </div>
-        <div className="grid grid-cols-3 items-center gap-4">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <FaPaperclip className="text-gray-500" /> Attach Receipt
           </label>
@@ -331,7 +331,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
                 boxShadow: 1,
                 "&:hover": { backgroundColor: "#b3d8ee" },
               }}
-              className="w-[110px] h-[40px] px-2 rounded-xl !border-solid transition-all duration-200"
+              className="w-full max-w-[110px] h-[40px] px-2 rounded-xl !border-solid transition-all duration-200"
             >
               Upload
               <VisuallyHiddenInput
@@ -367,7 +367,7 @@ const ManageExpenseTravel = ({ formik, handleDataChange, travelLimit }) => {
             )}
           </div>
         </div>
-<div className="grid grid-cols-3 items-center gap-4">
+<div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 items-center">
           <label className="text-lg font-semibold text-[#3b4a5a] flex items-center gap-2">
             <IoIosPaper className="text-indigo-500" /> Apply to HR
           </label>

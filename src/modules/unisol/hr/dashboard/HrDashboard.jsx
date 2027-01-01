@@ -8,7 +8,7 @@ import { useTheme } from "../../../../hooks/theme/useTheme";
 import useDashboard from "../../../../hooks/unisol/hrDashboard/useDashborad";
 import Calendar from "react-calendar";
 import "../../../../css/calendar.css";
-import { Dialog, DialogContent, DialogTitle } from "@mui/material";
+import { Dialog, DialogContent, DialogTitle, useMediaQuery } from "@mui/material";
 import { ResponsiveContainer } from "recharts";
 import CloseIcon from "@mui/icons-material/Close";
 import useCoreHRAttendance from "../../../../hooks/unisol/coreHr/useCoreHRAttendance";
@@ -201,6 +201,9 @@ const HrDashboard = () => {
   const [specialTab, setSpecialTab] = useState("special"); // null = auto
   const { isHR } = useRoles();
 
+  // Full-screen event dialog on phones (UI only, mirrors MUI responsive dialog guidance)
+  const isMobileViewport = useMediaQuery("(max-width: 767px)");
+
   // 👇 ref + highlight state for "Employee Status Overview"
   const employeeStatusRef = useRef(null);
   const [highlightStatus, setHighlightStatus] = useState(false);
@@ -387,7 +390,7 @@ const HrDashboard = () => {
   return (
     <div>
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col justify-end gap-1">
             <p className="font-medium">Hi, Welcome !</p>
           </div>
@@ -396,7 +399,7 @@ const HrDashboard = () => {
             <Select
               name="companyList"
               id="companyList"
-              className="react-select-container w-full md:w-[200px]"
+              className="react-select-container w-full sm:w-[200px]"
               classNamePrefix="react-select"
               options={companyOptions}
               value={
@@ -409,7 +412,7 @@ const HrDashboard = () => {
         </div>
 
         {/* KPI CARDS */}
-        <div className="grid h-[110px] gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {coreHRLoading ? (
             <p>loading</p>
           ) : (
@@ -486,9 +489,9 @@ const HrDashboard = () => {
           )}
         </div>
 
-        <div className="flex w-full flex-wrap justify-between gap-2">
+        <div className="flex w-full flex-col gap-4 lg:flex-row lg:flex-nowrap lg:items-start lg:justify-between lg:gap-2">
           {/* CALENDAR */}
-          <div className="flex w-full flex-col rounded-xl bg-white p-4 shadow-lg lg:w-[30%]">
+          <div className="flex w-full min-w-0 flex-col rounded-xl bg-white p-4 shadow-lg lg:w-[30%]">
             <div className="h-[350px] w-full overflow-hidden rounded-md border">
               <Calendar
                 value={value}
@@ -535,7 +538,7 @@ const HrDashboard = () => {
               ].map((item, i) => (
                 <Link key={i} to={`/hrDashboard/${item.path}`}>
                   <h2
-                    className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition-all duration-300 hover:scale-105"
+                    className="flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:scale-105"
                     style={{ backgroundColor: theme.primaryColor }}
                   >
                     <div className={`h-3 w-3 rounded-full ${item.color}`}></div>
@@ -546,7 +549,7 @@ const HrDashboard = () => {
             </div>
 
             {Array.isArray(meetingInfo) && meetingInfo.length > 0 && (
-              <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
+              <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm" fullScreen={isMobileViewport}>
                 <DialogTitle
                   className="flex items-center justify-between px-4 py-2 text-base font-semibold text-gray-800"
                   style={{ backgroundColor: theme?.secondaryColor || "#f3f4f6" }}
@@ -699,11 +702,11 @@ const HrDashboard = () => {
           </div>
 
           {/* WEEKLY ATTENDANCE CHART */}
-          <div className="w-full rounded-2xl bg-white shadow-xl lg:w-[43%]">
+          <div className="w-full min-w-0 rounded-2xl bg-white shadow-xl lg:w-[43%]">
             <h2 className="mb-4 p-3 text-xl font-semibold text-gray-800">
               📊 Weekly Attendance
             </h2>
-            <div className="h-[400px] w-full">
+            <div className="h-[300px] w-full md:h-[400px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={weeklydeptAttendance}
@@ -752,7 +755,7 @@ const HrDashboard = () => {
 
           {/* SPECIAL DAYS & OFFICE EVENTS */}
           <div
-            className="relative flex w-full flex-col overflow-hidden rounded-2xl px-5 py-5 shadow-lg lg:w-[24%]"
+            className="relative flex w-full min-w-0 flex-col overflow-hidden rounded-2xl px-4 py-5 shadow-lg md:px-5 lg:w-[24%]"
             style={{ backgroundColor: theme.secondaryColor }}
           >
             {/* Decorative blobs */}
@@ -773,7 +776,7 @@ const HrDashboard = () => {
                 <button
                   aria-label="Event settings"
                   onClick={() => setShowPopUp(true)}
-                  className="rounded-lg bg-white/70 p-2 text-slate-600 ring-1 ring-white/80 transition hover:bg-white hover:text-slate-800 hover:shadow-sm"
+                  className="rounded-lg bg-white/70 p-3 text-slate-600 ring-1 ring-white/80 transition hover:bg-white hover:text-slate-800 hover:shadow-sm"
                 >
                   <SettingsIcon style={{ fontSize: 18 }} />
                 </button>
@@ -793,7 +796,7 @@ const HrDashboard = () => {
                     />
                     <button
                       onClick={() => setSpecialTab("office")}
-                      className={`relative z-10 flex-1 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
+                      className={`relative z-10 flex-1 rounded-lg px-3 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                         resolvedTab === "office" ? "text-white" : "text-slate-600"
                       }`}
                     >
@@ -804,7 +807,7 @@ const HrDashboard = () => {
                     </button>
                     <button
                       onClick={() => setSpecialTab("special")}
-                      className={`relative z-10 flex-1 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
+                      className={`relative z-10 flex-1 rounded-lg px-3 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                         resolvedTab === "special"
                           ? "text-white"
                           : "text-slate-600"
@@ -949,16 +952,16 @@ const HrDashboard = () => {
             highlightStatus ? "ring-2 ring-indigo-400 ring-offset-2" : ""
           }`}
         >
-          <div className="flex w-full items-center rounded-xl bg-opacity-50">
-            <h1 className="px-4 py-2 text-lg font-semibold text-gray-800">
+          <div className="flex w-full flex-wrap items-center rounded-xl bg-opacity-50">
+            <h1 className="px-4 py-2 text-base font-semibold text-gray-800 md:text-lg">
               Employee Status Overview
             </h1>
             <span className="flex-1"></span>
           </div>
-          <div className="px-8">
-            <div className="max-h-[500px] w-full overflow-y-scroll">
+          <div className="px-2 md:px-8">
+            <div className="max-h-[500px] w-full overflow-auto">
               <table
-                className="w-full border-separate"
+                className="w-full min-w-[760px] border-separate"
                 style={{ borderSpacing: 0 }}
               >
                 <thead className="sticky top-0 z-10 bg-white">
