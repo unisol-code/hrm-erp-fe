@@ -45,8 +45,8 @@ import Select from "react-select";
 // Allowed expense window: 1st day of current month through 2nd day of next month (local day-level).
 const getExpenseDateRange = (baseDate = new Date()) => {
   const now = new Date(baseDate);
-  const minDate = new Date(now.getFullYear(), now.getMonth(), 1);
-  const maxDate = new Date(now.getFullYear(), now.getMonth() + 1, 2); // handles Dec -> Jan rollover
+  const minDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const maxDate = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // current date (no future dates)
   return { minDate, maxDate };
 };
 
